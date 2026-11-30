@@ -19,7 +19,9 @@ from typing import Any, Optional
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..intelligence import freshness, verdict
+from datetime import timedelta
+
+from ..intelligence import freshness, target, verdict
 from ..models import Listing, Search, Settings
 from . import deals, pipeline, telegram
 
@@ -40,12 +42,21 @@ def search_label(search: Optional[Search]) -> str:
     return (what.upper() if search.gpu else what) or search.name or f"Search {search.id}"
 
 
+SESSION = timedelta(minutes=30)  # an ad seen in the last 30 minutes keeps its place while you browse
+
+
+def _unseen(listing: Listing, now) -> bool:
+    return listing.tg_seen_at is None or now - listing.tg_seen_at < SESSION
+
+
 def queue(
     db: Session, settings: Settings, search_id: int, mode: str = "g"
 ) -> tuple[list[tuple[Listing, Search, Optional[dict[str, Any]]]], dict[str, int]]:
     """The ads of a search in browsing order, and counts of what was left out.
 
-    Best profit at the asking price first, then the newest. Mode "g" keeps only ads with a profit.
+    New offers first: ads at or near your own price (cheapest expected price first), then ads with a resale
+    profit (best first); then the ones you have already seen, in the same order. Mode "g" keeps only those two
+    kinds; mode "a" adds losing and unpriced ads at the end.
     """
     search = db.get(Search, search_id) if search_id else None
     pairs, pickup = deals.fresh_pairs(db, settings, search)
@@ -53,20 +64,36 @@ def queue(
     rows = []
     for listing, owner in pairs.values():
         rows.append((listing, owner, verdict.compute_numbers(settings, listing)))
-    good = [r for r in rows if r[2] is not None and r[2]["profit_ask_eur"] > 0]
-    losing = sum(1 for r in rows if r[2] is not None and r[2]["profit_ask_eur"] <= 0)
-    unpriced = sum(1 for r in rows if r[2] is None)
 
-    def rank(row: tuple[Listing, Search, Optional[dict[str, Any]]]) -> tuple[int, float, float]:
-        listing, _, numbers = row
+    def in_target(row) -> bool:
+        return target.good(target.rate(row[1], row[0]))
+
+    def profitable(row) -> bool:
+        return row[2] is not None and row[2]["profit_ask_eur"] > 0
+
+    good = [r for r in rows if in_target(r) or profitable(r)]
+    losing = sum(1 for r in rows if r[2] is not None and r[2]["profit_ask_eur"] <= 0 and not in_target(r))
+    unpriced = sum(1 for r in rows if r[2] is None and not in_target(r))
+
+    def rank(row: tuple[Listing, Search, Optional[dict[str, Any]]]) -> tuple[int, int, float, float]:
+        listing, owner, numbers = row
         age = freshness.age_hours(listing, now)
-        if numbers is None:
-            return (1, 0.0, age if age is not None else 1e9)
-        return (0, -numbers["profit_ask_eur"], age if age is not None else 1e9)
+        age = age if age is not None else 1e9
+        seen = 0 if _unseen(listing, now) else 1
+        rating = target.rate(owner, listing)
+        if target.good(rating):
+            return (seen, 0, rating["expected_eur"], age)
+        if numbers is not None and numbers["profit_ask_eur"] > 0:
+            return (seen, 1, -numbers["profit_ask_eur"], age)
+        if numbers is not None:
+            return (2, 2, -numbers["profit_ask_eur"], age)
+        return (2, 3, 0.0, age)
 
     chosen = good if mode == "g" else rows
     chosen.sort(key=rank)
+    targeted = [r for r in rows if in_target(r)]
     counts = {"good": len(good), "losing": losing, "unpriced": unpriced, "pickup": pickup,
+              "target": len(targeted), "new_target": sum(1 for r in targeted if r[0].tg_seen_at is None),
               "new_good": sum(1 for r in good if r[0].tg_seen_at is None),
               "new": sum(1 for r in rows if r[0].tg_seen_at is None)}
     return chosen, counts
@@ -74,23 +101,25 @@ def queue(
 
 def menu(db: Session, settings: Settings) -> tuple[str, list[tuple[str, str]]]:
     searches = db.execute(select(Search).order_by(Search.id)).scalars().all()
-    lines = ["📋 <b>Your searches</b>", "Tap one to go through its deals, best profit first.", ""]
+    lines = ["📋 <b>Your searches</b>", "Tap one: new offers at your price come first, then the best profits.", ""]
     buttons: list[tuple[str, str]] = []
     total_good = 0
     for search in searches:
         _, counts = queue(db, settings, search.id, "g")
         total_good += counts["good"]
-        fire = "🔥 " if counts["new_good"] else ""
+        fire = "🎯 " if counts["new_target"] else "🔥 " if counts["new_good"] else ""
+        at_price = f"{counts['target']} at your price ({counts['new_target']} new) · " if target.has_target(search) else ""
         lines.append(
-            f"{fire}<b>{_esc(search_label(search))}</b>: {counts['good']} good ({counts['new_good']} new) · "
+            f"{fire}<b>{_esc(search_label(search))}</b>: {at_price}{counts['good']} good ({counts['new_good']} new) · "
             f"{counts['new']} unseen ads"
             + (f" · {counts['unpriced']} not priced yet" if counts["unpriced"] else "")
         )
-        buttons += [(f"{fire}{search_label(search)} · {counts['good']} good · {counts['new']} new", f"cb:o:{search.id}:g"), ROW]
+        short = f"{counts['target']} at price · " if target.has_target(search) else ""
+        buttons += [(f"{fire}{search_label(search)} · {short}{counts['good']} good · {counts['new']} new", f"cb:o:{search.id}:g"), ROW]
     if not searches:
         lines.append("No search yet. Create one in the app.")
     buttons.append((f"⭐ Best of all searches ({total_good})", "cb:o:0:g"))
-    lines += ["", "Good = profit when you pay the asking price. Pickup-only ads are left out."]
+    lines += ["", "Good = at or near your price, or a profit when you pay the asking price. Pickup-only ads are left out."]
     return "\n".join(lines), buttons
 
 
@@ -101,10 +130,14 @@ def card(
     if not label and numbers:
         label = verdict.label_for(numbers["margin_pct"], numbers["dz_confidence"])
     new = " · 🆕" if listing.tg_seen_at is None else ""
+    rating = target.rate(owner, listing)
+    head = target.LABELS[rating["status"]] if target.good(rating) else f"{deals.EMOJI.get(label, '⏳')} {label.upper() or 'NOT PRICED'}"
     lines = [
-        f"{deals.EMOJI.get(label, '⏳')} <b>{_esc(label.upper() or 'NOT PRICED')}</b> · {position} · {_esc(search_label(owner))}{new}",
+        f"<b>{_esc(head)}</b> · {position} · {_esc(search_label(owner))}{new}",
         f"<b>{_esc(listing.subject)[:100]}</b>",
     ]
+    if rating:
+        lines.append(f"🤝 {_esc(target.describe(rating))}")
     spec = deals._spec_line(listing)
     if spec:
         lines.append(spec[:160])
@@ -150,7 +183,7 @@ def _empty(db: Session, settings: Settings, search_id: int, mode: str) -> tuple[
         hidden.append(f"{counts['unpriced']} not priced yet")
     if counts["pickup"]:
         hidden.append(f"{counts['pickup']} pickup-only")
-    text = (f"✅ <b>{_esc(name)}</b>: no deal with a profit right now." if mode == "g" else f"<b>{_esc(name)}</b>: no fresh ad right now.")
+    text = (f"✅ <b>{_esc(name)}</b>: nothing at your price or with a profit right now." if mode == "g" else f"<b>{_esc(name)}</b>: no fresh ad right now.")
     if hidden:
         text += "\nLeft out: " + ", ".join(hidden) + " ad(s)."
     buttons = [("↩ Searches", "cb:m")]

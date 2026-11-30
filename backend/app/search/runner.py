@@ -177,6 +177,48 @@ def upsert_ads(
     }
 
 
+def drop_expired(ads: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    from ..intelligence import freshness
+    from ..notify.cleanup import EXPIRE_DAYS
+
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    kept = []
+    for ad in ads:
+        published = freshness.parse_paris(ad.get("first_publication_date") or "")
+        if published is None or (now - published).total_seconds() <= EXPIRE_DAYS * 86400:
+            kept.append(ad)
+    return kept
+
+
+def count_missing(db: Session, search: Search, unique: list[dict[str, Any]]) -> int:
+    """Ads of this search published inside the time window this scan covered but absent from its results were
+    probably deleted or sold: count the misses so the availability re-check looks at them first."""
+    from ..intelligence import freshness
+
+    found = {str(ad.get("list_id")) for ad in unique if ad.get("list_id")}
+    dates = [freshness.parse_paris(ad.get("first_publication_date") or "") for ad in unique]
+    dates = [d for d in dates if d is not None]
+    if not found or not dates:
+        return 0
+    oldest = min(dates)
+    rows = db.execute(
+        select(Listing).join(SearchListing, SearchListing.listing_id == Listing.id).where(SearchListing.search_id == search.id)
+    ).scalars().all()
+    missed = 0
+    for listing in rows:
+        if not listing.list_id or listing.gone_at is not None or listing.is_active is False:
+            continue
+        if listing.list_id in found:
+            listing.missing_scans = 0
+            continue
+        published = freshness.parse_paris(listing.first_publication_date or "")
+        if published is not None and published >= oldest:
+            listing.missing_scans = int(listing.missing_scans or 0) + 1
+            missed += 1
+    db.commit()
+    return missed
+
+
 def run_search(
     db: Session,
     search_id: int,
@@ -248,6 +290,7 @@ def run_search(
 
         unique = dedupe_ads(ads)
         run.results_total = len(unique)
+        unique = drop_expired(unique)  # older than 15 days: the cleanup would only delete them again
         progress.update_run(run_id, stage="saving", detail=f"{len(unique)} ads", ads_found=len(unique))
 
         counts = upsert_ads(db, settings, search, run, unique)
@@ -270,6 +313,25 @@ def run_search(
                     progress.log("alert", f"{stats['sent']} Telegram alert(s) sent for {search.name}", level="success")
             except Exception as exc:  # alerts must never break a run
                 print(f"[notify] search {search.id}: {type(exc).__name__}: {exc}")
+
+        if settings.telegram_enabled and search.notify_telegram:
+            try:
+                from ..notify import deals
+
+                targeted = deals.notify_targets(db, settings, search)
+                run.alerts_sent = int(run.alerts_sent or 0) + targeted["sent"]
+                if targeted["sent"]:
+                    progress.log("alert", f"{targeted['sent']} 'at your price' alert(s) sent for {search.name}", level="success")
+            except Exception as exc:  # alerts must never break a run
+                db.rollback()
+                print(f"[notify] target alerts, search {search.id}: {type(exc).__name__}: {exc}")
+
+        if unique and not blocked and not error:
+            try:
+                count_missing(db, search, unique)
+            except Exception as exc:  # only a hint for the availability re-check
+                db.rollback()
+                print(f"[runner] missing-ad count, search {search.id}: {type(exc).__name__}: {exc}")
 
         if blocked and not unique:
             run.status = "blocked"

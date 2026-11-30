@@ -28,6 +28,10 @@ const EMPTY: SearchInput = {
   interval: "15m",
   kind: "laptop",
   notify_telegram: true,
+  target_min_eur: null,
+  target_max_eur: null,
+  nego_discount_pct: 15,
+  near_margin_pct: 15,
 };
 
 function toNumber(value: string): number | null {
@@ -249,6 +253,39 @@ export default function SearchForm() {
             <Switch checked={form.shipping_available} onChange={(value) => set("shipping_available", value)} label="Seller ships" />
             <Switch checked={form.include_missing_specs} onChange={(value) => set("include_missing_specs", value)} label="Include listings with missing specs" />
           </div>
+        </div>
+      </Card>
+
+      <Card>
+        <CardHeader
+          title="My good price"
+          subtitle="Ads whose price after negotiation lands in this range (or near it) are sent to Telegram as a special alert and shown first"
+        />
+        <div className="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Label htmlFor="target_min_eur">From (€)</Label>
+            <Input id="target_min_eur" type="number" min={0} placeholder="200" value={form.target_min_eur ?? ""} onChange={(event) => set("target_min_eur", toNumber(event.target.value))} />
+          </div>
+          <div>
+            <Label htmlFor="target_max_eur">Up to (€)</Label>
+            <Input id="target_max_eur" type="number" min={0} placeholder="250" value={form.target_max_eur ?? ""} onChange={(event) => set("target_max_eur", toNumber(event.target.value))} />
+          </div>
+          <div>
+            <Label htmlFor="nego_discount_pct">Negotiation discount (%)</Label>
+            <Input id="nego_discount_pct" type="number" min={0} max={60} value={form.nego_discount_pct ?? ""} onChange={(event) => set("nego_discount_pct", toNumber(event.target.value))} />
+          </div>
+          <div>
+            <Label htmlFor="near_margin_pct">"Near" margin (%)</Label>
+            <Input id="near_margin_pct" type="number" min={0} max={60} value={form.near_margin_pct ?? ""} onChange={(event) => set("near_margin_pct", toNumber(event.target.value))} />
+          </div>
+          {form.target_max_eur ? (
+            <p className="text-xs text-ink-muted sm:col-span-2 lg:col-span-4">
+              Example: an ad at {Math.round(form.target_max_eur / (1 - (form.nego_discount_pct ?? 15) / 100))} € is expected to end near{" "}
+              {form.target_max_eur} € after a {form.nego_discount_pct ?? 15}% negotiation. Ads up to{" "}
+              {Math.round((form.target_max_eur * (1 + (form.near_margin_pct ?? 15) / 100)) / (1 - (form.nego_discount_pct ?? 15) / 100))} € asking count as "near".
+              Leave "Up to" empty to switch this off.
+            </p>
+          ) : null}
         </div>
       </Card>
 

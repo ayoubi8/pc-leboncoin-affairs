@@ -110,6 +110,10 @@ class SearchCreate(BaseModel):
     interval: Literal["10m", "15m", "30m", "1h", "6h", "12h", "daily"] = "daily"
     kind: Literal["laptop", "gpu"] = "laptop"
     notify_telegram: bool = True
+    target_min_eur: Optional[float] = Field(default=None, ge=0)
+    target_max_eur: Optional[float] = Field(default=None, ge=0)
+    nego_discount_pct: Optional[float] = Field(default=None, ge=0, le=60)
+    near_margin_pct: Optional[float] = Field(default=None, ge=0, le=60)
 
 
 class SearchUpdate(BaseModel):
@@ -135,6 +139,10 @@ class SearchUpdate(BaseModel):
     interval: Optional[str] = None
     kind: Optional[str] = None
     notify_telegram: Optional[bool] = None
+    target_min_eur: Optional[float] = Field(default=None, ge=0)
+    target_max_eur: Optional[float] = Field(default=None, ge=0)
+    nego_discount_pct: Optional[float] = Field(default=None, ge=0, le=60)
+    near_margin_pct: Optional[float] = Field(default=None, ge=0, le=60)
 
 
 class SearchOut(ORMModel):
@@ -158,6 +166,10 @@ class SearchOut(ORMModel):
     category: str = ""
     auto_check_enabled: bool = False
     interval: str = "daily"
+    target_min_eur: Optional[float] = None
+    target_max_eur: Optional[float] = None
+    nego_discount_pct: Optional[float] = None
+    near_margin_pct: Optional[float] = None
     kind: str = "laptop"
     notify_telegram: bool = True
     created_at: Optional[datetime] = None
@@ -300,6 +312,9 @@ class ListingCard(BaseModel):
     pipeline_status: str = ""
     is_new: bool = False
     found_at: Optional[datetime] = None
+    target_status: Optional[str] = None  # in | near | above (only when the search has a good-price range)
+    target_expected_eur: Optional[float] = None
+    target_note: str = ""
 
 
 class ResultsResponse(BaseModel):

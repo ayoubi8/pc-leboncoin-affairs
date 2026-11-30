@@ -149,6 +149,30 @@ def _check_online(listing: Listing) -> str:
         return "unknown"
 
 
+def _buyable(settings: Settings, listing: Listing, search: Optional[Search] = None) -> bool:
+    """Free checks shared by every alert: on-search, live, priced in EUR, shippable, fresh, not sold."""
+    if search is not None and match.hard_fail(search, listing):
+        return False
+    if listing.screen_skip or listing.gone_at is not None or listing.is_active is False or not listing.price_eur:
+        return False
+    if listing.ship_ok == "no" and not settings.alert_pickup_only:
+        return False
+    info = freshness.compute(listing)
+    max_age = float(settings.max_ad_age_hours or freshness.FRESH_HOURS)
+    if info["age_hours"] is not None and info["age_hours"] > max_age:
+        return False
+    return not freshness.sold_flags(listing)
+
+
+def remember(db: Session, listing: Listing, result: dict[str, Any]) -> None:
+    """Keep the id of a message sent about an ad, so it can be removed when the ad expires or disappears."""
+    from ..models import TgMessage
+
+    message = result.get("result") if result.get("ok") else None
+    if isinstance(message, dict) and message.get("message_id"):
+        db.add(TgMessage(listing_id=listing.id, message_id=int(message["message_id"]), is_photo="photo" in message, sent_at=_now()))
+
+
 def _gate(settings: Settings, listing: Listing, realert: bool, search: Optional[Search] = None) -> bool:
     """Free checks. True when the ad may be considered for an alert."""
     if search is not None and match.hard_fail(search, listing):
@@ -157,6 +181,8 @@ def _gate(settings: Settings, listing: Listing, realert: bool, search: Optional[
         return False
     if not listing.price_eur or not listing.dz_price_median_dzd:
         return False
+    if not realert and listing.target_alerted_at is not None:
+        return False  # already on your phone as an "at your price" alert
     if any("suspiciously" in f for f in (listing.risk_flags or [])):
         return False
     if listing.ship_ok == "no" and not settings.alert_pickup_only:
@@ -252,13 +278,14 @@ def notify_run(
         if not first["ok"]:
             print(f"[notify] telegram send failed: {first['error']}")
             break  # bad token/chat: stop spamming errors, retry next run
-        telegram.send_message(
+        remember(db, listing, first)
+        remember(db, listing, telegram.send_message(
             settings,
             "✍️ <b>Message to send</b> (tap to copy):\n<code>"
             + _esc(negotiation_text(db, settings, listing, result["numbers"]))
             + "</code>",
             reply_to=telegram.message_id(first),
-        )
+        ))
         listing.notified_at = _now()
         listing.tg_seen_at = listing.tg_seen_at or listing.notified_at  # already on your phone: not "new" in /deals
         listing.price_alerted_eur = listing.price_eur
@@ -276,6 +303,105 @@ def notify_run(
             buttons=[("Go through them", f"cb:o:{search.id}:g")],
         )
     return stats
+
+
+# --- "at / near your price" alerts: your own target range, plain maths ---
+
+
+def target_message(listing: Listing, search: Search, rating: dict[str, Any], verified: str, previous: Optional[float]) -> str:
+    from ..intelligence import target
+    from .browser import search_label
+
+    head = "📉 PRICE DROP · " + target.LABELS[rating["status"]] if previous else target.LABELS[rating["status"]]
+    online = {"active": "✅ still online (checked)", "unknown": "⚠️ availability not verified"}.get(verified, "")
+    lines = [
+        f"<b>{_esc(head)}</b> · {_esc(search_label(search))}",
+        f"<b>{_esc(listing.subject)[:140]}</b>",
+        _spec_line(listing),
+        f"💶 <b>Asking:</b> {_eur(listing.price_eur)}" + (f" (was {_eur(previous)})" if previous else ""),
+        f"🤝 {_esc(target.describe(rating))}",
+        f"🕒 {_esc(freshness.age_label(freshness.age_hours(listing)))} · {_ship_line(listing)}" + (f" · {online}" if online else ""),
+    ]
+    if listing.profit_ask_eur is not None:
+        lines.append(f"📈 Resale in Algeria: {_signed(listing.profit_ask_eur)} at asking price")
+    flags = [f for f in (listing.risk_flags or []) if "positive" not in f][:3]
+    if flags:
+        lines.append("⚠️ " + _esc(" · ".join(flags)))
+    return "\n".join(line for line in lines if line)[:1020]
+
+
+def notify_targets(db: Session, settings: Settings, search: Search, limit: Optional[int] = None) -> dict[str, int]:
+    """Alert ads at or near your own price range, cheapest expected price first. Every fresh ad of the search is
+    considered, so ads held back by quiet hours go out afterwards. Once per ad, again after a 5 % price drop."""
+    from ..intelligence import target
+
+    stats = {"candidates": 0, "sent": 0, "gone": 0}
+    if not target.has_target(search) or not settings.telegram_enabled or in_quiet_hours(settings):
+        return stats
+    limit = limit or max(1, int(settings.notify_max_per_run or 5))
+    rows = db.execute(
+        select(Listing).join(SearchListing, SearchListing.listing_id == Listing.id).where(SearchListing.search_id == search.id)
+    ).scalars().all()
+    pool = []
+    for listing in rows:
+        if not _buyable(settings, listing, search) or (listing.pipeline_status or "") in CLOSED_STATUSES:
+            continue
+        rating = target.rate(search, listing)
+        if not target.good(rating):
+            continue
+        dropped = bool(listing.target_alerted_eur) and listing.price_eur <= listing.target_alerted_eur * PRICE_DROP_REALERT
+        if listing.target_alerted_at is not None and not dropped:
+            continue
+        if listing.target_alerted_at is None and listing.notified_at is not None:
+            listing.target_alerted_at, listing.target_alerted_eur = listing.notified_at, listing.price_eur  # already sent
+            continue
+        pool.append((rating["expected_eur"], listing, rating, dropped))
+    stats["candidates"] = len(pool)
+    pool.sort(key=lambda item: item[0])
+
+    checks = 0
+    for _, listing, rating, dropped in pool:
+        if stats["sent"] >= limit or checks >= limit * 2:
+            break
+        checks += 1
+        state = _check_online(listing)
+        listing.last_checked_at = _now()
+        if state == "gone":
+            listing.is_active, listing.gone_at, listing.freshness_score = False, _now(), 0.0
+            stats["gone"] += 1
+            continue
+        previous = listing.target_alerted_eur if dropped else None
+        first = telegram.send_message(
+            settings, target_message(listing, search, rating, state, previous), photo_url=_photo(listing), buttons=alert_buttons(listing)
+        )
+        if not first["ok"]:
+            print(f"[notify] target alert failed: {first['error']}")
+            break
+        remember(db, listing, first)
+        offer = target.offer_eur(search, listing)
+        remember(db, listing, telegram.send_message(
+            settings,
+            "✍️ <b>Message to send</b> (tap to copy):\n<code>" + _esc(_offer_text(db, settings, listing, offer)) + "</code>",
+            reply_to=telegram.message_id(first),
+        ))
+        listing.target_alerted_at = listing.tg_seen_at = _now()
+        listing.target_alerted_eur = listing.price_eur
+        stats["sent"] += 1
+    db.commit()
+    return stats
+
+
+def _photo(listing: Listing) -> Optional[str]:
+    images = listing.images or []
+    return images[0] if images and isinstance(images[0], str) else None
+
+
+def _offer_text(db: Session, settings: Settings, listing: Listing, offer: float) -> str:
+    try:
+        return negotiation.build(db, settings, listing, tone="friendly", offer_override=offer, use_ai=False)["message_fr"]
+    except Exception:
+        return (f"Bonjour, votre annonce « {listing.subject[:80]} » est-elle toujours disponible ? "
+                f"Je peux vous proposer {offer:.0f} €, paiement rapide. Merci.")
 
 
 # --- /deals command and scan summaries: free, they only read what is already stored ---

@@ -143,6 +143,25 @@ def edit_buttons(settings: Settings, message_id: int, buttons: Optional[list[tup
                  {"chat_id": (settings.telegram_chat_id or "").strip(), "message_id": message_id, "reply_markup": markup})
 
 
+DELETE_WINDOW_HOURS = 47  # Telegram lets a bot delete its own messages for 48 hours only
+
+
+def retire_message(settings: Settings, message_id: int, is_photo: bool, age_hours: float, note: str) -> str:
+    """Remove a message about an ad that is gone or expired: deleted while Telegram allows it, otherwise replaced
+    by ``note`` with its buttons removed. Returns "deleted", "edited" or "failed"."""
+    if age_hours < DELETE_WINDOW_HOURS and delete_message(settings, message_id)["ok"]:
+        return "deleted"
+    chat_id = (settings.telegram_chat_id or "").strip()
+    empty = {"inline_keyboard": []}
+    if is_photo:
+        result = _call(settings.telegram_bot_token, "editMessageCaption",
+                       {"chat_id": chat_id, "message_id": message_id, "caption": note, "parse_mode": "HTML", "reply_markup": empty})
+    else:
+        result = _call(settings.telegram_bot_token, "editMessageText",
+                       {"chat_id": chat_id, "message_id": message_id, "text": note, "parse_mode": "HTML", "reply_markup": empty})
+    return "edited" if result["ok"] or "not modified" in result.get("error", "") else "failed"
+
+
 def delete_message(settings: Settings, message_id: int) -> dict[str, Any]:
     return _call(settings.telegram_bot_token, "deleteMessage",
                  {"chat_id": (settings.telegram_chat_id or "").strip(), "message_id": message_id})

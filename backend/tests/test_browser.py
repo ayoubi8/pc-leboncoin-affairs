@@ -121,7 +121,7 @@ def test_losing_ads_are_hidden_until_asked(monkeypatch):
     settings, laptops, cards, ads = _world(db)
     phone = Phone(monkeypatch)
     _tap(db, settings, f"o:{cards.id}:g")
-    assert "no deal with a profit" in phone.last()["text"]
+    assert "nothing at your price or with a profit" in phone.last()["text"]
 
     for name in ("best", "ok"):
         ads[name].pipeline_status = "skipped"

@@ -50,6 +50,7 @@ export default function Results() {
     new_only: false,
     new_within: "24h",
     good_only: false,
+    target_only: false,
     relevant_only: true,
     show_gone: false,
     max_age_hours: "336",
@@ -69,6 +70,7 @@ export default function Results() {
       new_only: filters.new_only || undefined,
       new_within: filters.new_only ? filters.new_within : undefined,
       good_only: filters.good_only || undefined,
+      target_only: filters.target_only || undefined,
       relevant_only: filters.relevant_only || undefined,
       hide_gone: filters.show_gone ? "false" : undefined,
       max_age_hours: filters.max_age_hours || undefined,
@@ -306,6 +308,17 @@ export default function Results() {
               />
               Good deals only
             </label>
+            {search.data?.target_max_eur ? (
+              <label className="flex items-end gap-2 pb-2 text-xs text-ink-label">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-primary"
+                  checked={filters.target_only}
+                  onChange={(event) => editFilters((current) => ({ ...current, target_only: event.target.checked }))}
+                />
+                At or near my price
+              </label>
+            ) : null}
             <label className="flex items-end gap-2 pb-2 text-xs text-ink-label">
               <input
                 type="checkbox"

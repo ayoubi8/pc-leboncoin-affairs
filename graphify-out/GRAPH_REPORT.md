@@ -1,16 +1,16 @@
-# Graph Report - pc-leboncoin-affairs  (2026-11-26)
+# Graph Report - pc-leboncoin-affairs  (2026-11-30)
 
 ## Corpus Check
-- 105 files · ~61,786 words
+- 108 files · ~65,596 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1125 nodes · 2806 edges · 59 communities (56 shown, 3 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 49 edges (avg confidence: 0.57)
+- 1186 nodes · 2994 edges · 50 communities (49 shown, 1 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 57 edges (avg confidence: 0.57)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7a756614`
+- Built from commit: `13a87ac5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -52,33 +52,24 @@
 - [[_COMMUNITY_Community 41|Community 41]]
 - [[_COMMUNITY_Community 42|Community 42]]
 - [[_COMMUNITY_Community 43|Community 43]]
-- [[_COMMUNITY_Community 44|Community 44]]
 - [[_COMMUNITY_Community 45|Community 45]]
 - [[_COMMUNITY_Community 46|Community 46]]
 - [[_COMMUNITY_Community 47|Community 47]]
-- [[_COMMUNITY_Community 48|Community 48]]
 - [[_COMMUNITY_Community 49|Community 49]]
-- [[_COMMUNITY_Community 50|Community 50]]
-- [[_COMMUNITY_Community 51|Community 51]]
-- [[_COMMUNITY_Community 52|Community 52]]
-- [[_COMMUNITY_Community 53|Community 53]]
 - [[_COMMUNITY_Community 56|Community 56]]
 - [[_COMMUNITY_Community 57|Community 57]]
-- [[_COMMUNITY_Community 58|Community 58]]
-- [[_COMMUNITY_Community 59|Community 59]]
-- [[_COMMUNITY_Community 61|Community 61]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `Settings` - 57 edges
-2. `Listing` - 53 edges
-3. `Search` - 44 edges
+1. `Settings` - 60 edges
+2. `Listing` - 58 edges
+3. `Search` - 48 edges
 4. `get_settings()` - 38 edges
 5. `cn()` - 26 edges
-6. `FastAPI` - 19 edges
-7. `SearchListing` - 19 edges
-8. `DzPrice` - 19 edges
-9. `Sink` - 19 edges
-10. `lookup()` - 18 edges
+6. `SearchListing` - 22 edges
+7. `Base` - 19 edges
+8. `FastAPI` - 19 edges
+9. `DzPrice` - 19 edges
+10. `Sink` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `test_leboncoin_detects_reader_captcha()` --calls--> `detect_block()`  [INFERRED]
@@ -87,9 +78,9 @@
   backend/app/models.py → backend/app/db.py
 - `DzPrice` --uses--> `Base`  [INFERRED]
   backend/app/models.py → backend/app/db.py
-- `Listing` --uses--> `Base`  [INFERRED]
+- `ImportBatch` --uses--> `Base`  [INFERRED]
   backend/app/models.py → backend/app/db.py
-- `LlmCache` --uses--> `Base`  [INFERRED]
+- `Listing` --uses--> `Base`  [INFERRED]
   backend/app/models.py → backend/app/db.py
 
 ## Import Cycles
@@ -104,6 +95,7 @@
 - 1-file cycle: `backend/app/intelligence/verdict.py -> backend/app/intelligence/verdict.py`
 - 1-file cycle: `backend/app/notify/pipeline.py -> backend/app/notify/pipeline.py`
 - 1-file cycle: `backend/app/notify/deals.py -> backend/app/notify/deals.py`
+- 1-file cycle: `backend/app/notify/cleanup.py -> backend/app/notify/cleanup.py`
 - 2-file cycle: `backend/app/api/cron.py -> backend/app/main.py -> backend/app/api/cron.py`
 - 2-file cycle: `backend/app/api/dashboard.py -> backend/app/main.py -> backend/app/api/dashboard.py`
 - 2-file cycle: `backend/app/api/imports.py -> backend/app/main.py -> backend/app/api/imports.py`
@@ -113,31 +105,31 @@
 - 2-file cycle: `backend/app/api/settings.py -> backend/app/main.py -> backend/app/api/settings.py`
 - 2-file cycle: `backend/app/auth.py -> backend/app/main.py -> backend/app/auth.py`
 
-## Communities (59 total, 3 thin omitted)
+## Communities (50 total, 1 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.14
 Nodes (26): ageLabel(), freshnessTone(), ListingCard(), ScoreRing(), Textarea(), LandedCost, PriceBookRow, QuoteResponse (+18 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.12
-Nodes (34): run_out(), search_out(), search_result_count(), alert_now(), create_search(), delete_search(), enrich_status(), export_csv() (+26 more)
+Cohesion: 0.14
+Nodes (30): search_out(), alert_now(), create_search(), delete_search(), enrich_status(), export_csv(), _get_search(), _latest_run_id() (+22 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.05
-Nodes (73): Listing, Search, Settings, _db(), Phone, Telegram deal browser: /deals menu, one card per search with Next / Prev / Skip,, Fake Telegram: records what was sent, edited, deleted and answered., _tap() (+65 more)
+Cohesion: 0.06
+Nodes (72): DzPrice, Listing, Cached Algerian market price per laptop configuration (one Gemini lookup each)., Search, Settings, FastAPI, _db(), Phone (+64 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.12
-Nodes (25): Any, Listing, Search, Any, Search, compute_match(), _contains(), hard_fail() (+17 more)
+Cohesion: 0.06
+Nodes (63): ImportBatch, PriceSnapshot, Run, Any, Listing, Search, Any, Any (+55 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.11
-Nodes (36): Any, Listing, Search, Session, Settings, Any, datetime, Listing (+28 more)
+Cohesion: 0.07
+Nodes (47): Any, Listing, Search, Session, Settings, Any, Any, Listing (+39 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.09
-Nodes (44): Any, Session, Settings, Any, datetime, Session, Settings, Any (+36 more)
+Cohesion: 0.16
+Nodes (24): Any, Session, Settings, Any, datetime, Session, Settings, _chat_ok() (+16 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.21
@@ -152,16 +144,16 @@ Cohesion: 0.15
 Nodes (28): Any, Session, RuntimeError, _attr_map(), build_url(), check_ad_status(), classify_ad_page(), detect_block() (+20 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.08
-Nodes (54): DzPrice, Cached Algerian market price per laptop configuration (one Gemini lookup each)., Any, datetime, DzPrice, Listing, Session, Settings (+46 more)
+Cohesion: 0.09
+Nodes (52): Any, datetime, DzPrice, Listing, Session, Settings, Any, ad_context() (+44 more)
 
 ### Community 10 - "Community 10"
 Cohesion: 0.08
 Nodes (25): dependencies, clsx, lucide-react, react, react-dom, react-router-dom, recharts, tailwind-merge (+17 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.10
-Nodes (60): Any, Listing, Search, Session, Settings, Any, datetime, Listing (+52 more)
+Cohesion: 0.14
+Nodes (45): Any, datetime, Listing, Search, Session, Settings, A readable name: the searched card or CPU says more than names like "pc portable, search_label() (+37 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.18
@@ -176,8 +168,8 @@ Cohesion: 0.10
 Nodes (19): compilerOptions, allowImportingTsExtensions, isolatedModules, jsx, lib, module, moduleDetection, moduleResolution (+11 more)
 
 ### Community 15 - "Community 15"
-Cohesion: 0.20
-Nodes (10): dashboard(), listing_card(), best_deals(), Listings with an AI verdict that are still online, ranked by profit weighted by, Session, datetime, Listing, ListingCard (+2 more)
+Cohesion: 0.21
+Nodes (13): dashboard(), listing_card(), run_out(), search_result_count(), DashboardKPIs, ListingCard, Session, datetime (+5 more)
 
 ### Community 16 - "Community 16"
 Cohesion: 0.25
@@ -190,6 +182,10 @@ Nodes (17): Acceptance criteria (MVP), Architecture, Change log, Current state, 
 ### Community 18 - "Community 18"
 Cohesion: 0.27
 Nodes (21): SearchListing, _db(), _linked(), _listing(), _paris(), Scans do no AI by themselves; the alert step prices and judges the freshest new, Leboncoin-style timestamp (Paris time, UTC+1 in winter) for an ad published `hou, _setup() (+13 more)
+
+### Community 19 - "Community 19"
+Cohesion: 0.13
+Nodes (38): Any, Listing, Search, Any, Listing, Search, Session, Settings (+30 more)
 
 ### Community 20 - "Community 20"
 Cohesion: 0.15
@@ -213,15 +209,15 @@ Nodes (13): Badge(), Search, emit(), items, Listener, listeners, toast(), ToastI
 
 ### Community 25 - "Community 25"
 Cohesion: 0.17
-Nodes (23): VerdictRequest, BulkNegotiationRequest, DashboardKPIs, DashboardOut, ImportResult, ListingCard, ListingDetail, ListingOut (+15 more)
+Nodes (20): BulkNegotiationRequest, DashboardOut, ImportResult, ListingDetail, ListingOut, NegotiationOut, NegotiationRequest, ORMModel (+12 more)
 
 ### Community 26 - "Community 26"
-Cohesion: 0.11
-Nodes (22): Endpoint an external scheduler (GitHub Actions, cron-job.org) calls to run due s, tick(), Vercel entry point: exposes the FastAPI app as a serverless function., _normalize_db_url(), Accept the postgres:// URLs Supabase hands out and use the psycopg 3 driver., init_db(), lifespan(), check_due_searches() (+14 more)
+Cohesion: 0.06
+Nodes (33): Endpoint an external scheduler (GitHub Actions, cron-job.org) calls to run due s, tick(), Vercel entry point: exposes the FastAPI app as a serverless function., auth_middleware(), is_authenticated(), login(), LoginBody, logout() (+25 more)
 
 ### Community 27 - "Community 27"
-Cohesion: 0.50
-Nodes (7): _listing(), _settings(), test_conservative_profit_and_default_discount(), test_model_cannot_beat_the_numbers(), test_no_algerian_price_means_no_numbers(), test_numbers_convert_dzd_to_eur_and_compute_profit(), test_rules_fallback_when_model_down()
+Cohesion: 0.06
+Nodes (51): Base, Negotiation, A Telegram message sent about an ad, so it can be removed when the ad expires or, TgMessage, utcnow(), Settings, datetime, DeclarativeBase (+43 more)
 
 ### Community 28 - "Community 28"
 Cohesion: 0.25
@@ -249,87 +245,55 @@ Nodes (17): ActNow, ApiError, Dashboard, EnrichItem, EnrichStatus, EnrichStep, L
 
 ### Community 41 - "Community 41"
 Cohesion: 0.21
-Nodes (13): _add_missing_columns(), Base, get_db(), Tiny SQLite-friendly migration: add columns new models declare but the table lac, ImportBatch, Negotiation, PriceSnapshot, Run (+5 more)
+Nodes (22): Any, Settings, answer_callback(), build_markup(), _call(), delete_message(), detect_chat(), edit_buttons() (+14 more)
 
 ### Community 42 - "Community 42"
 Cohesion: 0.25
 Nodes (8): useEnrich(), RunningScan(), NegotiationOut, SortKey, Preset, PRESETS, Results(), SORTS
 
 ### Community 43 - "Community 43"
-Cohesion: 0.24
-Nodes (10): end_run(), events(), log(), _now_iso(), _public(), What the backend is doing right now, kept in memory for the live UI.  Nothing, running(), start_run() (+2 more)
-
-### Community 44 - "Community 44"
-Cohesion: 0.70
-Nodes (4): _l(), test_flags_and_price_drop_and_scam_price(), test_ship_signal_uses_leboncoin_fields_then_text(), test_sold_pending_broken_and_accessories_are_skipped()
+Cohesion: 0.13
+Nodes (26): end_run(), events(), log(), _now_iso(), _public(), What the backend is doing right now, kept in memory for the live UI.  Nothing, running(), start_run() (+18 more)
 
 ### Community 45 - "Community 45"
-Cohesion: 0.13
-Nodes (34): Any, Any, Listing, Search, Session, Settings, payload(), savings() (+26 more)
+Cohesion: 0.20
+Nodes (30): Any, Listing, Search, Session, Settings, enrich_listing(), fill_from_book(), _freshest_needing_ai() (+22 more)
 
 ### Community 47 - "Community 47"
-Cohesion: 0.19
-Nodes (18): bulk_negotiation(), create_negotiation(), generate_verdict(), _get_listing(), _kind(), quote(), Force a fresh Gemini lookup of the Algerian price and re-score this listing., Honest resale verdict (Claude Haiku) from the Algerian price and all landed cost (+10 more)
-
-### Community 48 - "Community 48"
-Cohesion: 0.62
-Nodes (6): _now(), _search(), _setup(), test_cadence_stays_close_to_interval(), test_due_searches_run_and_others_wait(), test_global_switch_off_runs_nothing()
+Cohesion: 0.17
+Nodes (22): best_deals(), bulk_negotiation(), create_negotiation(), generate_verdict(), _get_listing(), _kind(), quote(), Listings with an AI verdict that are still online, ranked by profit weighted by (+14 more)
 
 ### Community 49 - "Community 49"
 Cohesion: 0.13
 Nodes (23): Any, Settings, Any, Settings, Any, datetime, Listing, Session (+15 more)
-
-### Community 50 - "Community 50"
-Cohesion: 0.35
-Nodes (14): Any, Listing, Run, Search, Session, Settings, price_changed(), GeneratedQuery (+6 more)
-
-### Community 51 - "Community 51"
-Cohesion: 0.40
-Nodes (9): Any, dedupe_ads(), fingerprint(), listing_fingerprint(), _merge(), normalize_text(), Identity of an ad across re-posts: same title + same seller (or same city). Pric, Deduplicate within a single run: list_id, then URL, then fingerprint. (+1 more)
-
-### Community 52 - "Community 52"
-Cohesion: 0.71
-Nodes (6): _db(), _patch(), _raw(), test_repost_is_linked_and_not_alerted_twice(), test_sold_and_broken_ads_skip_the_paid_lookup(), test_stops_paging_when_page_is_already_known()
-
-### Community 53 - "Community 53"
-Cohesion: 0.53
-Nodes (4): Settings, convert(), rates(), to_dzd()
 
 ### Community 56 - "Community 56"
 Cohesion: 0.22
 Nodes (9): REASONS, STEP_LABEL, StepChip(), STEPS, SetupChecklist(), Button(), Card(), DealBadge() (+1 more)
 
 ### Community 57 - "Community 57"
-Cohesion: 0.17
-Nodes (12): upload_csv(), Session, Any, Search, Session, Settings, ImportBatch, ImportResult (+4 more)
-
-### Community 58 - "Community 58"
-Cohesion: 0.33
-Nodes (10): auth_middleware(), is_authenticated(), login(), LoginBody, logout(), me(), Optional shared-password login, enabled when APP_PASSWORD is set (public deploym, _token() (+2 more)
-
-### Community 61 - "Community 61"
-Cohesion: 0.46
-Nodes (7): Any, Listing, Session, compute_market(), market_payload(), _percentile(), _prices_for()
+Cohesion: 0.22
+Nodes (6): upload_csv(), get_db(), Session, ImportResult, Copy the local SQLite database into Postgres (Supabase).  Usage (from backend/):, UploadFile
 
 ## Knowledge Gaps
-- **145 isolated node(s):** `Session`, `DashboardOut`, `Settings`, `Search`, `SearchOut` (+140 more)
+- **146 isolated node(s):** `Session`, `DashboardOut`, `Settings`, `Search`, `SearchOut` (+141 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Listing` connect `Community 2` to `Community 1`, `Community 3`, `Community 4`, `Community 5`, `Community 7`, `Community 9`, `Community 11`, `Community 12`, `Community 13`, `Community 15`, `Community 16`, `Community 18`, `Community 22`, `Community 25`, `Community 26`, `Community 27`, `Community 41`, `Community 44`, `Community 45`, `Community 49`, `Community 50`, `Community 61`?**
+- **Why does `Listing` connect `Community 2` to `Community 1`, `Community 3`, `Community 4`, `Community 5`, `Community 7`, `Community 9`, `Community 11`, `Community 12`, `Community 13`, `Community 15`, `Community 16`, `Community 18`, `Community 19`, `Community 22`, `Community 26`, `Community 27`, `Community 43`, `Community 45`, `Community 47`, `Community 49`?**
   _High betweenness centrality (0.075) - this node is a cross-community bridge._
-- **Why does `Settings` connect `Community 2` to `Community 32`, `Community 4`, `Community 5`, `Community 41`, `Community 9`, `Community 11`, `Community 12`, `Community 45`, `Community 15`, `Community 48`, `Community 49`, `Community 50`, `Community 18`, `Community 52`, `Community 53`, `Community 26`, `Community 27`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
-- **Why does `get_settings()` connect `Community 32` to `Community 1`, `Community 2`, `Community 41`, `Community 13`, `Community 45`, `Community 15`, `Community 47`, `Community 57`, `Community 26`, `Community 25`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
-- **Are the 4 inferred relationships involving `Settings` (e.g. with `Base` and `Phone`) actually correct?**
-  _`Settings` has 4 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 5 inferred relationships involving `Listing` (e.g. with `Base` and `datetime`) actually correct?**
-  _`Listing` has 5 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 5 inferred relationships involving `Search` (e.g. with `Base` and `datetime`) actually correct?**
-  _`Search` has 5 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `Settings` connect `Community 2` to `Community 32`, `Community 3`, `Community 4`, `Community 5`, `Community 9`, `Community 41`, `Community 43`, `Community 12`, `Community 45`, `Community 11`, `Community 15`, `Community 49`, `Community 18`, `Community 19`, `Community 57`, `Community 26`, `Community 27`?**
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+- **Why does `get_settings()` connect `Community 32` to `Community 1`, `Community 2`, `Community 13`, `Community 45`, `Community 47`, `Community 15`, `Community 57`, `Community 26`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+- **Are the 5 inferred relationships involving `Settings` (e.g. with `Base` and `Phone`) actually correct?**
+  _`Settings` has 5 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 6 inferred relationships involving `Listing` (e.g. with `Base` and `datetime`) actually correct?**
+  _`Listing` has 6 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 6 inferred relationships involving `Search` (e.g. with `Base` and `datetime`) actually correct?**
+  _`Search` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Vercel entry point: exposes the FastAPI app as a serverless function.`, `Endpoint an external scheduler (GitHub Actions, cron-job.org) calls to run due s`, `Session` to the rest of the system?**
-  _284 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _298 weakly-connected nodes found - possible documentation gaps or missing edges._

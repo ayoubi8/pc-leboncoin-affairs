@@ -10,7 +10,7 @@ from sqlalchemy import select
 from . import progress
 from .db import SessionLocal
 from .models import Listing, Search
-from .notify import poller, system
+from .notify import cleanup, poller, system
 from .search.runner import run_search
 
 scheduler = None  # created in start_scheduler (apscheduler is not installed on serverless)
@@ -22,39 +22,12 @@ TICK_MINUTES = 2  # how often due searches are looked for (short, so a 10-minute
 
 
 SEARCH_GAP_SECONDS = (20, 40)  # pause between searches due together, so the reader does not rate limit us
-RECHECK_EVERY = timedelta(hours=6)
-RECHECK_PER_TICK = 5
-
-
-def recheck_watchlist(db, now: datetime) -> int:
-    """Re-verify ads we already alerted about (or you acted on) so dead ads drop out of the lists."""
-    from .scraping import leboncoin
-
-    due = db.execute(
-        select(Listing)
-        .where(Listing.notified_at.is_not(None), Listing.gone_at.is_(None))
-        .where(Listing.pipeline_status.notin_(["bought", "shipped", "sold", "skipped"]))
-        .where((Listing.last_checked_at.is_(None)) | (Listing.last_checked_at < now - RECHECK_EVERY))
-        .order_by(Listing.last_checked_at.asc())
-        .limit(RECHECK_PER_TICK)
-    ).scalars().all()
-    if not due:
-        return 0
-    session = leboncoin.make_session()
-    for listing in due:
-        state = leboncoin.check_ad_status(session, listing.url or "")
-        listing.last_checked_at = now
-        if state == "gone":
-            listing.is_active, listing.gone_at, listing.freshness_score = False, now, 0.0
-    db.commit()
-    return len(due)
-
-
 def housekeeping(db, settings, now: datetime) -> None:
     """Cheap upkeep done on every tick; never raises."""
     for name, func in (
         ("system alerts", lambda: system.check_and_alert(db, settings)),
-        ("availability re-check", lambda: recheck_watchlist(db, now)),
+        ("availability re-check", lambda: cleanup.recheck(db, settings, now)),  # deleted / sold ads on Leboncoin
+        ("expired and gone ads", lambda: cleanup.clean(db, settings, now)),  # older than 15 days, or gone
         # the long-polling thread reads Telegram when it runs; two readers at once would make Telegram refuse both
         ("telegram updates", lambda: None if polling() else poller.process_updates(db, settings)),
     ):

@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..intelligence import freshness, match
+from ..intelligence import freshness, match, target
 from ..logistics import landed
 from ..models import Listing, Run, Search, SearchListing
 from ..schemas import (
@@ -224,6 +224,7 @@ def search_results(
     new_only: bool = False,
     new_within: str = "24h",
     good_only: bool = False,
+    target_only: bool = False,
     relevant_only: bool = False,
     hide_gone: bool = True,
     max_age_hours: Optional[int] = None,
@@ -283,12 +284,18 @@ def search_results(
         found = link.found_at
         if new_only and not (found and found >= filter_cutoff):
             continue
+        rating = target.rate(search, listing)
+        if target_only and not target.good(rating):
+            continue
         if good_only:
             label = listing.ai_verdict_label or listing.deal_label
-            if label not in ("great", "good", "excellent"):
+            if label not in ("great", "good", "excellent") and not target.good(rating):
                 continue
         is_new = bool(found and found >= badge_cutoff)
-        cards.append(listing_card(listing, found_at=link.found_at, is_new=is_new))
+        card = listing_card(listing, found_at=link.found_at, is_new=is_new)
+        if rating:
+            card.target_status, card.target_expected_eur, card.target_note = rating["status"], rating["expected_eur"], target.describe(rating)
+        cards.append(card)
         listing_by_id[listing.id] = listing
 
     landed_totals: dict[int, float] = {}

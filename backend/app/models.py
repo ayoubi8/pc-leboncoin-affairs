@@ -124,6 +124,11 @@ class Search(Base):
     auto_check_enabled = Column(Boolean, default=False)
     interval = Column(String(20), default="daily")  # 1h | 6h | 12h | daily
     notify_telegram = Column(Boolean, default=True)
+    # your own good-price range for this search (EUR, after negotiation); see intelligence/target.py
+    target_min_eur = Column(Float, nullable=True)
+    target_max_eur = Column(Float, nullable=True)
+    nego_discount_pct = Column(Float, nullable=True)  # expected discount from negotiating (default 15)
+    near_margin_pct = Column(Float, nullable=True)  # "near" = up to this % above the top of the range (default 15)
     created_at = Column(DateTime, default=utcnow)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
     last_run_at = Column(DateTime, nullable=True)
@@ -208,6 +213,9 @@ class Listing(Base):
     ai_profit_eur = Column(Float, nullable=True)
     notified_at = Column(DateTime, nullable=True)  # Telegram alert sent
     tg_seen_at = Column(DateTime, nullable=True)  # its card was shown in Telegram (alert or browser)
+    target_alerted_at = Column(DateTime, nullable=True)  # "at / near your price" alert sent
+    target_alerted_eur = Column(Float, nullable=True)  # its price then (a later drop alerts again)
+    missing_scans = Column(Integer, default=0)  # scans in a row where it should have appeared but did not
     price_alerted_eur = Column(Float, nullable=True)  # price when the last alert went out (price-drop re-alert)
 
     # freshness / availability (see intelligence/freshness.py)
@@ -239,6 +247,7 @@ class Listing(Base):
     links = relationship("SearchListing", back_populates="listing", cascade="all, delete-orphan")
     snapshots = relationship("PriceSnapshot", back_populates="listing", cascade="all, delete-orphan")
     negotiations = relationship("Negotiation", back_populates="listing", cascade="all, delete-orphan")
+    tg_messages = relationship("TgMessage", back_populates="listing", cascade="all, delete-orphan")
 
 
 class SearchListing(Base):
@@ -327,3 +336,17 @@ class DzPrice(Base):
     manual = Column(Boolean, default=False)  # user-entered price: never overwritten by Gemini
     kind = Column(String(10), default="laptop")
     fetched_at = Column(DateTime, default=utcnow)
+
+
+class TgMessage(Base):
+    """A Telegram message sent about an ad, so it can be removed when the ad expires or leaves Leboncoin."""
+
+    __tablename__ = "tg_messages"
+
+    id = Column(Integer, primary_key=True)
+    listing_id = Column(Integer, ForeignKey("listings.id", ondelete="CASCADE"), nullable=False, index=True)
+    message_id = Column(Integer, nullable=False)
+    is_photo = Column(Boolean, default=False)
+    sent_at = Column(DateTime, default=utcnow, index=True)
+
+    listing = relationship("Listing", back_populates="tg_messages")

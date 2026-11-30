@@ -116,6 +116,21 @@ export default function ListingCard({
           </p>
         )}
 
+        {card.target_status && card.target_note ? (
+          <p
+            className={cn(
+              "rounded-md border px-2 py-1.5 text-xs",
+              card.target_status === "above"
+                ? "border-border-subtle bg-surface-muted text-ink-muted"
+                : "border-primary/40 bg-primary/10 text-ink",
+            )}
+            title="Your good-price range for this search"
+          >
+            {card.target_status === "in" ? "🎯 " : card.target_status === "near" ? "🟢 " : ""}
+            {card.target_note}
+          </p>
+        ) : null}
+
         {card.screen_skip ? (
           <p className="flex items-center gap-1 text-[11px] text-danger-ink">
             <AlertTriangle className="h-3 w-3" /> {card.screen_skip}

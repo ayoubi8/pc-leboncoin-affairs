@@ -33,6 +33,10 @@ export interface Search {
   interval: string;
   kind: "laptop" | "gpu";
   notify_telegram: boolean;
+  target_min_eur: number | null;
+  target_max_eur: number | null;
+  nego_discount_pct: number | null;
+  near_margin_pct: number | null;
   created_at: string | null;
   updated_at: string | null;
   last_run_at: string | null;
@@ -100,6 +104,9 @@ export interface ListingCard {
   pipeline_status: string;
   is_new: boolean;
   found_at: string | null;
+  target_status?: "in" | "near" | "above" | null;
+  target_expected_eur?: number | null;
+  target_note?: string;
 }
 
 export interface ResultsResponse {

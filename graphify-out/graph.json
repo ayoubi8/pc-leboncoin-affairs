@@ -80,7 +80,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_dashboard",
-      "community": 41,
+      "community": 15,
       "norm_label": "dashboard.py"
     },
     {
@@ -140,7 +140,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "backend_app_api_helpers_py_session",
-      "community": 1,
+      "community": 15,
       "norm_label": "session"
     },
     {
@@ -160,7 +160,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "api_helpers_search_result_count",
-      "community": 1,
+      "community": 15,
       "norm_label": "search_result_count()"
     },
     {
@@ -200,7 +200,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "api_helpers_run_out",
-      "community": 1,
+      "community": 15,
       "norm_label": "run_out()"
     },
     {
@@ -210,7 +210,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "backend_app_api_helpers_py_run",
-      "community": 1,
+      "community": 15,
       "norm_label": "run"
     },
     {
@@ -270,7 +270,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_imports",
-      "community": 41,
+      "community": 57,
       "norm_label": "imports.py"
     },
     {
@@ -320,7 +320,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_listings",
-      "community": 25,
+      "community": 47,
       "norm_label": "listings.py"
     },
     {
@@ -400,7 +400,7 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "api_listings_verdictrequest",
-      "community": 25,
+      "community": 47,
       "norm_label": "verdictrequest"
     },
     {
@@ -430,7 +430,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "api_listings_best_deals",
-      "community": 15,
+      "community": 47,
       "norm_label": "best_deals()"
     },
     {
@@ -440,7 +440,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "backend_app_api_listings_py_listingcard",
-      "community": 15,
+      "community": 47,
       "norm_label": "listingcard"
     },
     {
@@ -550,7 +550,7 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "api_listings_rationale_113",
-      "community": 15,
+      "community": 47,
       "norm_label": "listings with an ai verdict that are still online, ranked by profit weighted by"
     },
     {
@@ -1017,7 +1017,7 @@
       "label": "preview_queries()",
       "file_type": "code",
       "source_file": "backend/app/api/searches.py",
-      "source_location": "L342",
+      "source_location": "L349",
       "_origin": "ast",
       "id": "api_searches_preview_queries",
       "community": 1,
@@ -1027,7 +1027,7 @@
       "label": "QueryPreview",
       "file_type": "code",
       "source_file": "backend/app/api/searches.py",
-      "source_location": "L342",
+      "source_location": "L349",
       "_origin": "ast",
       "id": "querypreview",
       "community": 1,
@@ -1037,7 +1037,7 @@
       "label": "export_csv()",
       "file_type": "code",
       "source_file": "backend/app/api/searches.py",
-      "source_location": "L361",
+      "source_location": "L368",
       "_origin": "ast",
       "id": "api_searches_export_csv",
       "community": 1,
@@ -1064,14 +1064,14 @@
       "norm_label": "run the ai steps (specs, algerian price, verdict) on the first 5 ads that still"
     },
     {
-      "label": "Send the best fresh deals of this search to Telegram right now.      Takes the",
+      "label": "Send the best fresh deals of this search to Telegram right now.      Takes the a",
       "file_type": "rationale",
       "source_file": "backend/app/api/searches.py",
       "source_location": "L170",
       "_origin": "ast",
       "id": "api_searches_rationale_170",
       "community": 1,
-      "norm_label": "send the best fresh deals of this search to telegram right now.      takes the"
+      "norm_label": "send the best fresh deals of this search to telegram right now.      takes the a"
     },
     {
       "label": "settings.py",
@@ -1220,7 +1220,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_auth",
-      "community": 58,
+      "community": 26,
       "norm_label": "auth.py"
     },
     {
@@ -1230,7 +1230,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "app_auth_token",
-      "community": 58,
+      "community": 26,
       "norm_label": "_token()"
     },
     {
@@ -1240,7 +1240,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "app_auth_is_authenticated",
-      "community": 58,
+      "community": 26,
       "norm_label": "is_authenticated()"
     },
     {
@@ -1250,7 +1250,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "request",
-      "community": 58,
+      "community": 26,
       "norm_label": "request"
     },
     {
@@ -1260,7 +1260,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_auth_auth_middleware",
-      "community": 58,
+      "community": 26,
       "norm_label": "auth_middleware()"
     },
     {
@@ -1270,7 +1270,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_auth_loginbody",
-      "community": 58,
+      "community": 26,
       "norm_label": "loginbody"
     },
     {
@@ -1280,7 +1280,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "app_auth_me",
-      "community": 58,
+      "community": 26,
       "norm_label": "me()"
     },
     {
@@ -1290,7 +1290,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "app_auth_login",
-      "community": 58,
+      "community": 26,
       "norm_label": "login()"
     },
     {
@@ -1300,7 +1300,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "backend_app_auth_py_response",
-      "community": 58,
+      "community": 26,
       "norm_label": "response"
     },
     {
@@ -1310,7 +1310,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "app_auth_logout",
-      "community": 58,
+      "community": 26,
       "norm_label": "logout()"
     },
     {
@@ -1320,7 +1320,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_auth_rationale_1",
-      "community": 58,
+      "community": 26,
       "norm_label": "optional shared-password login, enabled when app_password is set (public deploym"
     },
     {
@@ -1370,7 +1370,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_db",
-      "community": 41,
+      "community": 57,
       "norm_label": "db.py"
     },
     {
@@ -1380,7 +1380,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "app_db_base",
-      "community": 41,
+      "community": 27,
       "norm_label": "base"
     },
     {
@@ -1390,7 +1390,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "declarativebase",
-      "community": 41,
+      "community": 27,
       "norm_label": "declarativebase"
     },
     {
@@ -1400,7 +1400,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "app_db_get_db",
-      "community": 41,
+      "community": 57,
       "norm_label": "get_db()"
     },
     {
@@ -1420,7 +1420,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "app_db_add_missing_columns",
-      "community": 41,
+      "community": 26,
       "norm_label": "_add_missing_columns()"
     },
     {
@@ -1430,7 +1430,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "app_db_rationale_57",
-      "community": 41,
+      "community": 26,
       "norm_label": "tiny sqlite-friendly migration: add columns new models declare but the table lac"
     },
     {
@@ -1850,7 +1850,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "intelligence_init",
-      "community": 45,
+      "community": 4,
       "norm_label": "__init__.py"
     },
     {
@@ -1860,7 +1860,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "intelligence_analyze",
-      "community": 45,
+      "community": 4,
       "norm_label": "analyze.py"
     },
     {
@@ -1980,7 +1980,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "intelligence_deal",
-      "community": 45,
+      "community": 4,
       "norm_label": "deal.py"
     },
     {
@@ -1990,7 +1990,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "intelligence_deal_classify",
-      "community": 45,
+      "community": 4,
       "norm_label": "classify()"
     },
     {
@@ -2000,7 +2000,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "intelligence_deal_score_from_ratio",
-      "community": 45,
+      "community": 4,
       "norm_label": "score_from_ratio()"
     },
     {
@@ -2010,7 +2010,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "intelligence_deal_acquisition_score",
-      "community": 45,
+      "community": 4,
       "norm_label": "acquisition_score()"
     },
     {
@@ -2020,7 +2020,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "intelligence_deal_savings",
-      "community": 45,
+      "community": 4,
       "norm_label": "savings()"
     },
     {
@@ -2030,7 +2030,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "intelligence_deal_savings_pct",
-      "community": 45,
+      "community": 4,
       "norm_label": "savings_pct()"
     },
     {
@@ -2040,7 +2040,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "intelligence_deal_payload",
-      "community": 45,
+      "community": 4,
       "norm_label": "payload()"
     },
     {
@@ -2050,7 +2050,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "backend_app_intelligence_deal_py_any",
-      "community": 45,
+      "community": 4,
       "norm_label": "any"
     },
     {
@@ -3090,7 +3090,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "intelligence_market",
-      "community": 61,
+      "community": 4,
       "norm_label": "market.py"
     },
     {
@@ -3100,7 +3100,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "intelligence_market_percentile",
-      "community": 61,
+      "community": 4,
       "norm_label": "_percentile()"
     },
     {
@@ -3110,7 +3110,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "intelligence_market_prices_for",
-      "community": 61,
+      "community": 4,
       "norm_label": "_prices_for()"
     },
     {
@@ -3120,7 +3120,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "backend_app_intelligence_market_py_session",
-      "community": 61,
+      "community": 4,
       "norm_label": "session"
     },
     {
@@ -3130,7 +3130,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "backend_app_intelligence_market_py_listing",
-      "community": 61,
+      "community": 4,
       "norm_label": "listing"
     },
     {
@@ -3140,7 +3140,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "intelligence_market_compute_market",
-      "community": 61,
+      "community": 4,
       "norm_label": "compute_market()"
     },
     {
@@ -3150,7 +3150,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "backend_app_intelligence_market_py_any",
-      "community": 61,
+      "community": 4,
       "norm_label": "any"
     },
     {
@@ -3160,7 +3160,7 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "intelligence_market_market_payload",
-      "community": 61,
+      "community": 4,
       "norm_label": "market_payload()"
     },
     {
@@ -3714,6 +3714,146 @@
       "norm_label": "true when the price is so far below the reference it is probably a scam or a bro"
     },
     {
+      "label": "target.py",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "intelligence_target",
+      "community": 19,
+      "norm_label": "target.py"
+    },
+    {
+      "label": "has_target()",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "intelligence_target_has_target",
+      "community": 19,
+      "norm_label": "has_target()"
+    },
+    {
+      "label": "Search",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "backend_app_intelligence_target_py_search",
+      "community": 19,
+      "norm_label": "search"
+    },
+    {
+      "label": "_pct()",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L25",
+      "_origin": "ast",
+      "id": "intelligence_target_pct",
+      "community": 19,
+      "norm_label": "_pct()"
+    },
+    {
+      "label": "rate()",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L29",
+      "_origin": "ast",
+      "id": "intelligence_target_rate",
+      "community": 19,
+      "norm_label": "rate()"
+    },
+    {
+      "label": "Listing",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L29",
+      "_origin": "ast",
+      "id": "backend_app_intelligence_target_py_listing",
+      "community": 19,
+      "norm_label": "listing"
+    },
+    {
+      "label": "Any",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L29",
+      "_origin": "ast",
+      "id": "backend_app_intelligence_target_py_any",
+      "community": 19,
+      "norm_label": "any"
+    },
+    {
+      "label": "good()",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L52",
+      "_origin": "ast",
+      "id": "intelligence_target_good",
+      "community": 19,
+      "norm_label": "good()"
+    },
+    {
+      "label": "describe()",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L56",
+      "_origin": "ast",
+      "id": "intelligence_target_describe",
+      "community": 19,
+      "norm_label": "describe()"
+    },
+    {
+      "label": "offer_eur()",
+      "file_type": "code",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L69",
+      "_origin": "ast",
+      "id": "intelligence_target_offer_eur",
+      "community": 19,
+      "norm_label": "offer_eur()"
+    },
+    {
+      "label": "Your own good-price range per search.  An ad's expected price is its asking pric",
+      "file_type": "rationale",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "intelligence_target_rationale_1",
+      "community": 19,
+      "norm_label": "your own good-price range per search.  an ad's expected price is its asking pric"
+    },
+    {
+      "label": "None when the search has no target or the ad has no price.",
+      "file_type": "rationale",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L30",
+      "_origin": "ast",
+      "id": "intelligence_target_rationale_30",
+      "community": 19,
+      "norm_label": "none when the search has no target or the ad has no price."
+    },
+    {
+      "label": "Expected after negotiation 255 \u20ac \u00b7 5 \u20ac above your 200\u2013250 \u20ac'.",
+      "file_type": "rationale",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L57",
+      "_origin": "ast",
+      "id": "intelligence_target_rationale_57",
+      "community": 19,
+      "norm_label": "expected after negotiation 255 \u20ac \u00b7 5 \u20ac above your 200\u2013250 \u20ac'."
+    },
+    {
+      "label": "The opening offer for a target alert: the top of your range, never above the ask",
+      "file_type": "rationale",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L70",
+      "_origin": "ast",
+      "id": "intelligence_target_rationale_70",
+      "community": 19,
+      "norm_label": "the opening offer for a target alert: the top of your range, never above the ask"
+    },
+    {
       "label": "verdict.py",
       "file_type": "code",
       "source_file": "backend/app/intelligence/verdict.py",
@@ -3990,7 +4130,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "logistics_currency",
-      "community": 53,
+      "community": 27,
       "norm_label": "currency.py"
     },
     {
@@ -4000,7 +4140,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "logistics_currency_rates",
-      "community": 53,
+      "community": 27,
       "norm_label": "rates()"
     },
     {
@@ -4010,7 +4150,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "backend_app_logistics_currency_py_settings",
-      "community": 53,
+      "community": 27,
       "norm_label": "settings"
     },
     {
@@ -4020,7 +4160,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "logistics_currency_to_dzd",
-      "community": 53,
+      "community": 27,
       "norm_label": "to_dzd()"
     },
     {
@@ -4030,7 +4170,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "logistics_currency_to_eur",
-      "community": 53,
+      "community": 27,
       "norm_label": "to_eur()"
     },
     {
@@ -4040,7 +4180,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "logistics_currency_convert",
-      "community": 53,
+      "community": 27,
       "norm_label": "convert()"
     },
     {
@@ -4190,7 +4330,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "fastapi",
-      "community": 26,
+      "community": 2,
       "norm_label": "fastapi"
     },
     {
@@ -4220,7 +4360,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models",
-      "community": 41,
+      "community": 27,
       "norm_label": "models.py"
     },
     {
@@ -4230,7 +4370,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "app_models_utcnow",
-      "community": 41,
+      "community": 27,
       "norm_label": "utcnow()"
     },
     {
@@ -4240,7 +4380,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "backend_app_models_py_datetime",
-      "community": 41,
+      "community": 27,
       "norm_label": "datetime"
     },
     {
@@ -4267,17 +4407,17 @@
       "label": "Run",
       "file_type": "code",
       "source_file": "backend/app/models.py",
-      "source_location": "L136",
+      "source_location": "L141",
       "_origin": "ast",
       "id": "app_models_run",
-      "community": 41,
+      "community": 3,
       "norm_label": "run"
     },
     {
       "label": "Listing",
       "file_type": "code",
       "source_file": "backend/app/models.py",
-      "source_location": "L156",
+      "source_location": "L161",
       "_origin": "ast",
       "id": "app_models_listing",
       "community": 2,
@@ -4287,7 +4427,7 @@
       "label": "SearchListing",
       "file_type": "code",
       "source_file": "backend/app/models.py",
-      "source_location": "L244",
+      "source_location": "L253",
       "_origin": "ast",
       "id": "app_models_searchlisting",
       "community": 18,
@@ -4297,37 +4437,37 @@
       "label": "PriceSnapshot",
       "file_type": "code",
       "source_file": "backend/app/models.py",
-      "source_location": "L258",
+      "source_location": "L267",
       "_origin": "ast",
       "id": "app_models_pricesnapshot",
-      "community": 41,
+      "community": 3,
       "norm_label": "pricesnapshot"
     },
     {
       "label": "Negotiation",
       "file_type": "code",
       "source_file": "backend/app/models.py",
-      "source_location": "L270",
+      "source_location": "L279",
       "_origin": "ast",
       "id": "app_models_negotiation",
-      "community": 41,
+      "community": 27,
       "norm_label": "negotiation"
     },
     {
       "label": "ImportBatch",
       "file_type": "code",
       "source_file": "backend/app/models.py",
-      "source_location": "L288",
+      "source_location": "L297",
       "_origin": "ast",
       "id": "app_models_importbatch",
-      "community": 41,
+      "community": 3,
       "norm_label": "importbatch"
     },
     {
       "label": "LlmCache",
       "file_type": "code",
       "source_file": "backend/app/models.py",
-      "source_location": "L302",
+      "source_location": "L311",
       "_origin": "ast",
       "id": "app_models_llmcache",
       "community": 12,
@@ -4337,21 +4477,41 @@
       "label": "DzPrice",
       "file_type": "code",
       "source_file": "backend/app/models.py",
-      "source_location": "L312",
+      "source_location": "L321",
       "_origin": "ast",
       "id": "app_models_dzprice",
-      "community": 9,
+      "community": 2,
       "norm_label": "dzprice"
+    },
+    {
+      "label": "TgMessage",
+      "file_type": "code",
+      "source_file": "backend/app/models.py",
+      "source_location": "L341",
+      "_origin": "ast",
+      "id": "app_models_tgmessage",
+      "community": 27,
+      "norm_label": "tgmessage"
     },
     {
       "label": "Cached Algerian market price per laptop configuration (one Gemini lookup each).",
       "file_type": "rationale",
       "source_file": "backend/app/models.py",
-      "source_location": "L313",
+      "source_location": "L322",
       "_origin": "ast",
-      "id": "app_models_rationale_313",
-      "community": 9,
+      "id": "app_models_rationale_322",
+      "community": 2,
       "norm_label": "cached algerian market price per laptop configuration (one gemini lookup each)."
+    },
+    {
+      "label": "A Telegram message sent about an ad, so it can be removed when the ad expires or",
+      "file_type": "rationale",
+      "source_file": "backend/app/models.py",
+      "source_location": "L342",
+      "_origin": "ast",
+      "id": "app_models_rationale_342",
+      "community": 27,
+      "norm_label": "a telegram message sent about an ad, so it can be removed when the ad expires or"
     },
     {
       "label": "__init__.py",
@@ -4370,34 +4530,34 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "notify_browser",
-      "community": 11,
+      "community": 19,
       "norm_label": "browser.py"
     },
     {
       "label": "_esc()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L31",
+      "source_location": "L33",
       "_origin": "ast",
       "id": "notify_browser_esc",
-      "community": 11,
+      "community": 19,
       "norm_label": "_esc()"
     },
     {
       "label": "Any",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L31",
+      "source_location": "L33",
       "_origin": "ast",
       "id": "backend_app_notify_browser_py_any",
-      "community": 11,
+      "community": 19,
       "norm_label": "any"
     },
     {
       "label": "search_label()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L35",
+      "source_location": "L37",
       "_origin": "ast",
       "id": "notify_browser_search_label",
       "community": 11,
@@ -4407,170 +4567,180 @@
       "label": "Search",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L35",
+      "source_location": "L37",
       "_origin": "ast",
       "id": "backend_app_notify_browser_py_search",
-      "community": 11,
+      "community": 19,
       "norm_label": "search"
+    },
+    {
+      "label": "_unseen()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L48",
+      "_origin": "ast",
+      "id": "notify_browser_unseen",
+      "community": 19,
+      "norm_label": "_unseen()"
+    },
+    {
+      "label": "Listing",
+      "file_type": "code",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L48",
+      "_origin": "ast",
+      "id": "backend_app_notify_browser_py_listing",
+      "community": 19,
+      "norm_label": "listing"
     },
     {
       "label": "queue()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L43",
+      "source_location": "L52",
       "_origin": "ast",
       "id": "notify_browser_queue",
-      "community": 11,
+      "community": 19,
       "norm_label": "queue()"
     },
     {
       "label": "Session",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L43",
+      "source_location": "L52",
       "_origin": "ast",
       "id": "backend_app_notify_browser_py_session",
-      "community": 11,
+      "community": 19,
       "norm_label": "session"
     },
     {
       "label": "Settings",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L43",
+      "source_location": "L52",
       "_origin": "ast",
       "id": "backend_app_notify_browser_py_settings",
-      "community": 11,
+      "community": 19,
       "norm_label": "settings"
-    },
-    {
-      "label": "Listing",
-      "file_type": "code",
-      "source_file": "backend/app/notify/browser.py",
-      "source_location": "L43",
-      "_origin": "ast",
-      "id": "backend_app_notify_browser_py_listing",
-      "community": 11,
-      "norm_label": "listing"
     },
     {
       "label": "menu()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L75",
+      "source_location": "L102",
       "_origin": "ast",
       "id": "notify_browser_menu",
-      "community": 11,
+      "community": 19,
       "norm_label": "menu()"
     },
     {
       "label": "card()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L97",
+      "source_location": "L126",
       "_origin": "ast",
       "id": "notify_browser_card",
-      "community": 11,
+      "community": 19,
       "norm_label": "card()"
     },
     {
       "label": "_card_buttons()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L129",
+      "source_location": "L162",
       "_origin": "ast",
       "id": "notify_browser_card_buttons",
-      "community": 11,
+      "community": 19,
       "norm_label": "_card_buttons()"
     },
     {
       "label": "_empty()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L143",
+      "source_location": "L176",
       "_origin": "ast",
       "id": "notify_browser_empty",
-      "community": 11,
+      "community": 19,
       "norm_label": "_empty()"
     },
     {
       "label": "_put()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L162",
+      "source_location": "L195",
       "_origin": "ast",
       "id": "notify_browser_put",
-      "community": 11,
+      "community": 19,
       "norm_label": "_put()"
     },
     {
       "label": "_photo()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L172",
+      "source_location": "L205",
       "_origin": "ast",
       "id": "notify_browser_photo",
-      "community": 11,
+      "community": 19,
       "norm_label": "_photo()"
     },
     {
       "label": "show()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L177",
+      "source_location": "L210",
       "_origin": "ast",
       "id": "notify_browser_show",
-      "community": 11,
+      "community": 19,
       "norm_label": "show()"
     },
     {
       "label": "_show_one()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L188",
+      "source_location": "L221",
       "_origin": "ast",
       "id": "notify_browser_show_one",
-      "community": 11,
+      "community": 19,
       "norm_label": "_show_one()"
     },
     {
       "label": "send_menu()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L195",
+      "source_location": "L228",
       "_origin": "ast",
       "id": "notify_browser_send_menu",
-      "community": 11,
+      "community": 19,
       "norm_label": "send_menu()"
     },
     {
       "label": "open_search()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L200",
+      "source_location": "L233",
       "_origin": "ast",
       "id": "notify_browser_open_search",
-      "community": 11,
+      "community": 19,
       "norm_label": "open_search()"
     },
     {
       "label": "_position()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L207",
+      "source_location": "L240",
       "_origin": "ast",
       "id": "notify_browser_position",
-      "community": 11,
+      "community": 19,
       "norm_label": "_position()"
     },
     {
       "label": "handle()",
       "file_type": "code",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L211",
+      "source_location": "L244",
       "_origin": "ast",
       "id": "notify_browser_handle",
-      "community": 11,
+      "community": 19,
       "norm_label": "handle()"
     },
     {
@@ -4580,58 +4750,228 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "notify_browser_rationale_1",
-      "community": 11,
+      "community": 19,
       "norm_label": "telegram deal browser.  /deals lists your searches with their good and unseen de"
     },
     {
       "label": "A readable name: the searched card or CPU says more than names like \"pc portable",
       "file_type": "rationale",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L36",
+      "source_location": "L38",
       "_origin": "ast",
-      "id": "notify_browser_rationale_36",
+      "id": "notify_browser_rationale_38",
       "community": 11,
       "norm_label": "a readable name: the searched card or cpu says more than names like \"pc portable"
     },
     {
-      "label": "The ads of a search in browsing order, and counts of what was left out.      Bes",
+      "label": "The ads of a search in browsing order, and counts of what was left out.      New",
       "file_type": "rationale",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L46",
+      "source_location": "L55",
       "_origin": "ast",
-      "id": "notify_browser_rationale_46",
-      "community": 11,
-      "norm_label": "the ads of a search in browsing order, and counts of what was left out.      bes"
+      "id": "notify_browser_rationale_55",
+      "community": 19,
+      "norm_label": "the ads of a search in browsing order, and counts of what was left out.      new"
     },
     {
       "label": "Show ``text`` in place of ``message`` when Telegram allows it, otherwise as a ne",
       "file_type": "rationale",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L163",
+      "source_location": "L196",
       "_origin": "ast",
-      "id": "notify_browser_rationale_163",
-      "community": 11,
+      "id": "notify_browser_rationale_196",
+      "community": 19,
       "norm_label": "show ``text`` in place of ``message`` when telegram allows it, otherwise as a ne"
     },
     {
       "label": "Start at the first deal you have not seen yet (or the best one when you have see",
       "file_type": "rationale",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L201",
+      "source_location": "L234",
       "_origin": "ast",
-      "id": "notify_browser_rationale_201",
-      "community": 11,
+      "id": "notify_browser_rationale_234",
+      "community": 19,
       "norm_label": "start at the first deal you have not seen yet (or the best one when you have see"
     },
     {
       "label": "Handle a browser button. Returns a short note for Telegram's pop-up (\"\" for none",
       "file_type": "rationale",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L212",
+      "source_location": "L245",
       "_origin": "ast",
-      "id": "notify_browser_rationale_212",
-      "community": 11,
+      "id": "notify_browser_rationale_245",
+      "community": 19,
       "norm_label": "handle a browser button. returns a short note for telegram's pop-up (\"\" for none"
+    },
+    {
+      "label": "cleanup.py",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "notify_cleanup",
+      "community": 43,
+      "norm_label": "cleanup.py"
+    },
+    {
+      "label": "_now()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L36",
+      "_origin": "ast",
+      "id": "notify_cleanup_now",
+      "community": 43,
+      "norm_label": "_now()"
+    },
+    {
+      "label": "datetime",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L36",
+      "_origin": "ast",
+      "id": "backend_app_notify_cleanup_py_datetime",
+      "community": 43,
+      "norm_label": "datetime"
+    },
+    {
+      "label": "too_old()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L40",
+      "_origin": "ast",
+      "id": "notify_cleanup_too_old",
+      "community": 43,
+      "norm_label": "too_old()"
+    },
+    {
+      "label": "Listing",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L40",
+      "_origin": "ast",
+      "id": "backend_app_notify_cleanup_py_listing",
+      "community": 43,
+      "norm_label": "listing"
+    },
+    {
+      "label": "retire_messages()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L45",
+      "_origin": "ast",
+      "id": "notify_cleanup_retire_messages",
+      "community": 43,
+      "norm_label": "retire_messages()"
+    },
+    {
+      "label": "Session",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L45",
+      "_origin": "ast",
+      "id": "backend_app_notify_cleanup_py_session",
+      "community": 43,
+      "norm_label": "session"
+    },
+    {
+      "label": "Settings",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L45",
+      "_origin": "ast",
+      "id": "backend_app_notify_cleanup_py_settings",
+      "community": 43,
+      "norm_label": "settings"
+    },
+    {
+      "label": "clean()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L59",
+      "_origin": "ast",
+      "id": "notify_cleanup_clean",
+      "community": 43,
+      "norm_label": "clean()"
+    },
+    {
+      "label": "_candidates()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L86",
+      "_origin": "ast",
+      "id": "notify_cleanup_candidates",
+      "community": 43,
+      "norm_label": "_candidates()"
+    },
+    {
+      "label": "recheck()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L105",
+      "_origin": "ast",
+      "id": "notify_cleanup_recheck",
+      "community": 43,
+      "norm_label": "recheck()"
+    },
+    {
+      "label": "Any",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L105",
+      "_origin": "ast",
+      "id": "backend_app_notify_cleanup_py_any",
+      "community": 43,
+      "norm_label": "any"
+    },
+    {
+      "label": "telegram_escape()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L135",
+      "_origin": "ast",
+      "id": "notify_cleanup_telegram_escape",
+      "community": 43,
+      "norm_label": "telegram_escape()"
+    },
+    {
+      "label": "Keep the database and the Telegram chat clean.  - Ads older than 15 days, and ad",
+      "file_type": "rationale",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "notify_cleanup_rationale_1",
+      "community": 43,
+      "norm_label": "keep the database and the telegram chat clean.  - ads older than 15 days, and ad"
+    },
+    {
+      "label": "Delete (under 48 h) or overwrite every Telegram message about the ad, then forge",
+      "file_type": "rationale",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L46",
+      "_origin": "ast",
+      "id": "notify_cleanup_rationale_46",
+      "community": 43,
+      "norm_label": "delete (under 48 h) or overwrite every telegram message about the ad, then forge"
+    },
+    {
+      "label": "Remove expired and gone ads (every 15 minutes at most). Returns counts.",
+      "file_type": "rationale",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L60",
+      "_origin": "ast",
+      "id": "notify_cleanup_rationale_60",
+      "community": 43,
+      "norm_label": "remove expired and gone ads (every 15 minutes at most). returns counts."
+    },
+    {
+      "label": "Look at a few ads' pages on Leboncoin. Gone ones are marked (and removed by ``cl",
+      "file_type": "rationale",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L106",
+      "_origin": "ast",
+      "id": "notify_cleanup_rationale_106",
+      "community": 43,
+      "norm_label": "look at a few ads' pages on leboncoin. gone ones are marked (and removed by ``cl"
     },
     {
       "label": "deals.py",
@@ -4824,10 +5164,30 @@
       "norm_label": "_check_online()"
     },
     {
-      "label": "_gate()",
+      "label": "_buyable()",
       "file_type": "code",
       "source_file": "backend/app/notify/deals.py",
       "source_location": "L152",
+      "_origin": "ast",
+      "id": "notify_deals_buyable",
+      "community": 11,
+      "norm_label": "_buyable()"
+    },
+    {
+      "label": "remember()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L167",
+      "_origin": "ast",
+      "id": "notify_deals_remember",
+      "community": 11,
+      "norm_label": "remember()"
+    },
+    {
+      "label": "_gate()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L176",
       "_origin": "ast",
       "id": "notify_deals_gate",
       "community": 11,
@@ -4837,17 +5197,57 @@
       "label": "notify_run()",
       "file_type": "code",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L175",
+      "source_location": "L201",
       "_origin": "ast",
       "id": "notify_deals_notify_run",
       "community": 11,
       "norm_label": "notify_run()"
     },
     {
+      "label": "target_message()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L311",
+      "_origin": "ast",
+      "id": "notify_deals_target_message",
+      "community": 11,
+      "norm_label": "target_message()"
+    },
+    {
+      "label": "notify_targets()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L333",
+      "_origin": "ast",
+      "id": "notify_deals_notify_targets",
+      "community": 11,
+      "norm_label": "notify_targets()"
+    },
+    {
+      "label": "_photo()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L394",
+      "_origin": "ast",
+      "id": "notify_deals_photo",
+      "community": 11,
+      "norm_label": "_photo()"
+    },
+    {
+      "label": "_offer_text()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L399",
+      "_origin": "ast",
+      "id": "notify_deals_offer_text",
+      "community": 11,
+      "norm_label": "_offer_text()"
+    },
+    {
       "label": "fresh_pairs()",
       "file_type": "code",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L286",
+      "source_location": "L412",
       "_origin": "ast",
       "id": "notify_deals_fresh_pairs",
       "community": 11,
@@ -4857,7 +5257,7 @@
       "label": "top_fresh()",
       "file_type": "code",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L317",
+      "source_location": "L443",
       "_origin": "ast",
       "id": "notify_deals_top_fresh",
       "community": 11,
@@ -4867,7 +5267,7 @@
       "label": "send_scan_summary()",
       "file_type": "code",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L334",
+      "source_location": "L460",
       "_origin": "ast",
       "id": "notify_deals_send_scan_summary",
       "community": 11,
@@ -4877,7 +5277,7 @@
       "label": "send_round_digest()",
       "file_type": "code",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L358",
+      "source_location": "L484",
       "_origin": "ast",
       "id": "notify_deals_send_round_digest",
       "community": 11,
@@ -4924,12 +5324,32 @@
       "norm_label": "active' | 'gone' | 'unknown' from the live ad page (one request, never raises)."
     },
     {
-      "label": "Free checks. True when the ad may be considered for an alert.",
+      "label": "Free checks shared by every alert: on-search, live, priced in EUR, shippable, fr",
       "file_type": "rationale",
       "source_file": "backend/app/notify/deals.py",
       "source_location": "L153",
       "_origin": "ast",
       "id": "notify_deals_rationale_153",
+      "community": 11,
+      "norm_label": "free checks shared by every alert: on-search, live, priced in eur, shippable, fr"
+    },
+    {
+      "label": "Keep the id of a message sent about an ad, so it can be removed when the ad expi",
+      "file_type": "rationale",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L168",
+      "_origin": "ast",
+      "id": "notify_deals_rationale_168",
+      "community": 11,
+      "norm_label": "keep the id of a message sent about an ad, so it can be removed when the ad expi"
+    },
+    {
+      "label": "Free checks. True when the ad may be considered for an alert.",
+      "file_type": "rationale",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L177",
+      "_origin": "ast",
+      "id": "notify_deals_rationale_177",
       "community": 11,
       "norm_label": "free checks. true when the ad may be considered for an alert."
     },
@@ -4937,19 +5357,29 @@
       "label": "Send the best fresh deals of a run. A listing is alerted once, plus once more if",
       "file_type": "rationale",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L182",
+      "source_location": "L208",
       "_origin": "ast",
-      "id": "notify_deals_rationale_182",
+      "id": "notify_deals_rationale_208",
       "community": 11,
       "norm_label": "send the best fresh deals of a run. a listing is alerted once, plus once more if"
+    },
+    {
+      "label": "Alert ads at or near your own price range, cheapest expected price first. Every",
+      "file_type": "rationale",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L334",
+      "_origin": "ast",
+      "id": "notify_deals_rationale_334",
+      "community": 11,
+      "norm_label": "alert ads at or near your own price range, cheapest expected price first. every"
     },
     {
       "label": "Actionable fresh ads (with the search that found them), and how many pickup-only",
       "file_type": "rationale",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L289",
+      "source_location": "L415",
       "_origin": "ast",
-      "id": "notify_deals_rationale_289",
+      "id": "notify_deals_rationale_415",
       "community": 11,
       "norm_label": "actionable fresh ads (with the search that found them), and how many pickup-only"
     },
@@ -4957,9 +5387,9 @@
       "label": "Actionable fresh ads, losing ones included. ``order``: \"newest\" first, or \"profi",
       "file_type": "rationale",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L320",
+      "source_location": "L446",
       "_origin": "ast",
-      "id": "notify_deals_rationale_320",
+      "id": "notify_deals_rationale_446",
       "community": 11,
       "norm_label": "actionable fresh ads, losing ones included. ``order``: \"newest\" first, or \"profi"
     },
@@ -4967,9 +5397,9 @@
       "label": "A short note after a scan you started yourself.",
       "file_type": "rationale",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L342",
+      "source_location": "L468",
       "_origin": "ast",
-      "id": "notify_deals_rationale_342",
+      "id": "notify_deals_rationale_468",
       "community": 11,
       "norm_label": "a short note after a scan you started yourself."
     },
@@ -4977,9 +5407,9 @@
       "label": "One message for a whole automatic round. Silent when nothing new happened, so ho",
       "file_type": "rationale",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L359",
+      "source_location": "L485",
       "_origin": "ast",
-      "id": "notify_deals_rationale_359",
+      "id": "notify_deals_rationale_485",
       "community": 11,
       "norm_label": "one message for a whole automatic round. silent when nothing new happened, so ho"
     },
@@ -5390,7 +5820,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "notify_telegram",
-      "community": 5,
+      "community": 41,
       "norm_label": "telegram.py"
     },
     {
@@ -5400,7 +5830,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "notify_telegram_call",
-      "community": 5,
+      "community": 41,
       "norm_label": "_call()"
     },
     {
@@ -5410,7 +5840,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "backend_app_notify_telegram_py_any",
-      "community": 5,
+      "community": 41,
       "norm_label": "any"
     },
     {
@@ -5420,7 +5850,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "notify_telegram_build_markup",
-      "community": 5,
+      "community": 41,
       "norm_label": "build_markup()"
     },
     {
@@ -5430,7 +5860,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "notify_telegram_send_message",
-      "community": 5,
+      "community": 41,
       "norm_label": "send_message()"
     },
     {
@@ -5440,7 +5870,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "backend_app_notify_telegram_py_settings",
-      "community": 5,
+      "community": 41,
       "norm_label": "settings"
     },
     {
@@ -5450,7 +5880,7 @@
       "source_location": "L101",
       "_origin": "ast",
       "id": "notify_telegram_message_id",
-      "community": 5,
+      "community": 41,
       "norm_label": "message_id()"
     },
     {
@@ -5460,7 +5890,7 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "notify_telegram_get_updates",
-      "community": 5,
+      "community": 41,
       "norm_label": "get_updates()"
     },
     {
@@ -5470,7 +5900,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "notify_telegram_answer_callback",
-      "community": 5,
+      "community": 41,
       "norm_label": "answer_callback()"
     },
     {
@@ -5480,7 +5910,7 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "notify_telegram_edit_card",
-      "community": 5,
+      "community": 41,
       "norm_label": "edit_card()"
     },
     {
@@ -5490,47 +5920,57 @@
       "source_location": "L140",
       "_origin": "ast",
       "id": "notify_telegram_edit_buttons",
-      "community": 5,
+      "community": 41,
       "norm_label": "edit_buttons()"
+    },
+    {
+      "label": "retire_message()",
+      "file_type": "code",
+      "source_file": "backend/app/notify/telegram.py",
+      "source_location": "L149",
+      "_origin": "ast",
+      "id": "notify_telegram_retire_message",
+      "community": 41,
+      "norm_label": "retire_message()"
     },
     {
       "label": "delete_message()",
       "file_type": "code",
       "source_file": "backend/app/notify/telegram.py",
-      "source_location": "L146",
+      "source_location": "L165",
       "_origin": "ast",
       "id": "notify_telegram_delete_message",
-      "community": 5,
+      "community": 41,
       "norm_label": "delete_message()"
     },
     {
       "label": "set_commands()",
       "file_type": "code",
       "source_file": "backend/app/notify/telegram.py",
-      "source_location": "L160",
+      "source_location": "L179",
       "_origin": "ast",
       "id": "notify_telegram_set_commands",
-      "community": 5,
+      "community": 41,
       "norm_label": "set_commands()"
     },
     {
       "label": "detect_chat()",
       "file_type": "code",
       "source_file": "backend/app/notify/telegram.py",
-      "source_location": "L165",
+      "source_location": "L184",
       "_origin": "ast",
       "id": "notify_telegram_detect_chat",
-      "community": 5,
+      "community": 41,
       "norm_label": "detect_chat()"
     },
     {
       "label": "send_test()",
       "file_type": "code",
       "source_file": "backend/app/notify/telegram.py",
-      "source_location": "L179",
+      "source_location": "L198",
       "_origin": "ast",
       "id": "notify_telegram_send_test",
-      "community": 5,
+      "community": 41,
       "norm_label": "send_test()"
     },
     {
@@ -5540,7 +5980,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "notify_telegram_rationale_1",
-      "community": 5,
+      "community": 41,
       "norm_label": "minimal telegram bot api client (httpx only). never raises: returns {\"ok\": bool,"
     },
     {
@@ -5550,7 +5990,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "notify_telegram_rationale_34",
-      "community": 5,
+      "community": 41,
       "norm_label": "buttons are (label, url) or (label, \"cb:<data>\") for a callback button.      url"
     },
     {
@@ -5560,7 +6000,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "notify_telegram_rationale_107",
-      "community": 5,
+      "community": 41,
       "norm_label": "``wait`` > 0 is long polling: telegram holds the request until an update arrives"
     },
     {
@@ -5570,27 +6010,37 @@
       "source_location": "L124",
       "_origin": "ast",
       "id": "notify_telegram_rationale_124",
-      "community": 5,
+      "community": 41,
       "norm_label": "change a message in place. a text message cannot become a photo (or the reverse)"
+    },
+    {
+      "label": "Remove a message about an ad that is gone or expired: deleted while Telegram all",
+      "file_type": "rationale",
+      "source_file": "backend/app/notify/telegram.py",
+      "source_location": "L150",
+      "_origin": "ast",
+      "id": "notify_telegram_rationale_150",
+      "community": 41,
+      "norm_label": "remove a message about an ad that is gone or expired: deleted while telegram all"
     },
     {
       "label": "Show the commands in Telegram's / menu.",
       "file_type": "rationale",
       "source_file": "backend/app/notify/telegram.py",
-      "source_location": "L161",
+      "source_location": "L180",
       "_origin": "ast",
-      "id": "notify_telegram_rationale_161",
-      "community": 5,
+      "id": "notify_telegram_rationale_180",
+      "community": 41,
       "norm_label": "show the commands in telegram's / menu."
     },
     {
       "label": "Find the most recent chat that wrote to the bot (user pressed Start / sent a mes",
       "file_type": "rationale",
       "source_file": "backend/app/notify/telegram.py",
-      "source_location": "L166",
+      "source_location": "L185",
       "_origin": "ast",
-      "id": "notify_telegram_rationale_166",
-      "community": 5,
+      "id": "notify_telegram_rationale_185",
+      "community": 41,
       "norm_label": "find the most recent chat that wrote to the bot (user pressed start / sent a mes"
     },
     {
@@ -5610,7 +6060,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "processing_dedup",
-      "community": 51,
+      "community": 3,
       "norm_label": "dedup.py"
     },
     {
@@ -5620,7 +6070,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "processing_dedup_normalize_text",
-      "community": 51,
+      "community": 3,
       "norm_label": "normalize_text()"
     },
     {
@@ -5630,7 +6080,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "processing_dedup_fingerprint",
-      "community": 51,
+      "community": 3,
       "norm_label": "fingerprint()"
     },
     {
@@ -5640,7 +6090,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "backend_app_processing_dedup_py_any",
-      "community": 51,
+      "community": 3,
       "norm_label": "any"
     },
     {
@@ -5650,7 +6100,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "processing_dedup_listing_fingerprint",
-      "community": 51,
+      "community": 3,
       "norm_label": "listing_fingerprint()"
     },
     {
@@ -5660,7 +6110,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "processing_dedup_dedupe_ads",
-      "community": 51,
+      "community": 3,
       "norm_label": "dedupe_ads()"
     },
     {
@@ -5670,7 +6120,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "processing_dedup_score",
-      "community": 51,
+      "community": 3,
       "norm_label": "_score()"
     },
     {
@@ -5680,7 +6130,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "processing_dedup_merge",
-      "community": 51,
+      "community": 3,
       "norm_label": "_merge()"
     },
     {
@@ -5690,7 +6140,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "processing_dedup_price_changed",
-      "community": 50,
+      "community": 3,
       "norm_label": "price_changed()"
     },
     {
@@ -5700,7 +6150,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "processing_dedup_rationale_22",
-      "community": 51,
+      "community": 3,
       "norm_label": "identity of an ad across re-posts: same title + same seller (or same city). pric"
     },
     {
@@ -5710,7 +6160,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "processing_dedup_rationale_31",
-      "community": 51,
+      "community": 3,
       "norm_label": "deduplicate within a single run: list_id, then url, then fingerprint."
     },
     {
@@ -5864,40 +6314,30 @@
       "norm_label": "scheduler.py"
     },
     {
-      "label": "recheck_watchlist()",
-      "file_type": "code",
-      "source_file": "backend/app/scheduler.py",
-      "source_location": "L29",
-      "_origin": "ast",
-      "id": "app_scheduler_recheck_watchlist",
-      "community": 26,
-      "norm_label": "recheck_watchlist()"
-    },
-    {
-      "label": "datetime",
-      "file_type": "code",
-      "source_file": "backend/app/scheduler.py",
-      "source_location": "L29",
-      "_origin": "ast",
-      "id": "backend_app_scheduler_py_datetime",
-      "community": 26,
-      "norm_label": "datetime"
-    },
-    {
       "label": "housekeeping()",
       "file_type": "code",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L53",
+      "source_location": "L25",
       "_origin": "ast",
       "id": "app_scheduler_housekeeping",
       "community": 26,
       "norm_label": "housekeeping()"
     },
     {
+      "label": "datetime",
+      "file_type": "code",
+      "source_file": "backend/app/scheduler.py",
+      "source_location": "L25",
+      "_origin": "ast",
+      "id": "backend_app_scheduler_py_datetime",
+      "community": 26,
+      "norm_label": "datetime"
+    },
+    {
       "label": "polling()",
       "file_type": "code",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L73",
+      "source_location": "L46",
       "_origin": "ast",
       "id": "app_scheduler_polling",
       "community": 26,
@@ -5907,7 +6347,7 @@
       "label": "poll_telegram()",
       "file_type": "code",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L77",
+      "source_location": "L50",
       "_origin": "ast",
       "id": "app_scheduler_poll_telegram",
       "community": 26,
@@ -5917,7 +6357,7 @@
       "label": "_poll_forever()",
       "file_type": "code",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L90",
+      "source_location": "L63",
       "_origin": "ast",
       "id": "app_scheduler_poll_forever",
       "community": 26,
@@ -5927,7 +6367,7 @@
       "label": "check_due_searches()",
       "file_type": "code",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L115",
+      "source_location": "L88",
       "_origin": "ast",
       "id": "app_scheduler_check_due_searches",
       "community": 26,
@@ -5937,7 +6377,7 @@
       "label": "start_scheduler()",
       "file_type": "code",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L173",
+      "source_location": "L146",
       "_origin": "ast",
       "id": "app_scheduler_start_scheduler",
       "community": 26,
@@ -5947,29 +6387,19 @@
       "label": "stop_scheduler()",
       "file_type": "code",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L197",
+      "source_location": "L170",
       "_origin": "ast",
       "id": "app_scheduler_stop_scheduler",
       "community": 26,
       "norm_label": "stop_scheduler()"
     },
     {
-      "label": "Re-verify ads we already alerted about (or you acted on) so dead ads drop out of",
-      "file_type": "rationale",
-      "source_file": "backend/app/scheduler.py",
-      "source_location": "L30",
-      "_origin": "ast",
-      "id": "app_scheduler_rationale_30",
-      "community": 26,
-      "norm_label": "re-verify ads we already alerted about (or you acted on) so dead ads drop out of"
-    },
-    {
       "label": "Cheap upkeep done on every tick; never raises.",
       "file_type": "rationale",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L54",
+      "source_location": "L26",
       "_origin": "ast",
-      "id": "app_scheduler_rationale_54",
+      "id": "app_scheduler_rationale_26",
       "community": 26,
       "norm_label": "cheap upkeep done on every tick; never raises."
     },
@@ -5977,9 +6407,9 @@
       "label": "Button presses and commands. With ``wait``, Telegram holds the request until som",
       "file_type": "rationale",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L78",
+      "source_location": "L51",
       "_origin": "ast",
-      "id": "app_scheduler_rationale_78",
+      "id": "app_scheduler_rationale_51",
       "community": 26,
       "norm_label": "button presses and commands. with ``wait``, telegram holds the request until som"
     },
@@ -5987,9 +6417,9 @@
       "label": "Long polling: a tap is handled as soon as Telegram receives it, and a slow reply",
       "file_type": "rationale",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L91",
+      "source_location": "L64",
       "_origin": "ast",
-      "id": "app_scheduler_rationale_91",
+      "id": "app_scheduler_rationale_64",
       "community": 26,
       "norm_label": "long polling: a tap is handled as soon as telegram receives it, and a slow reply"
     },
@@ -5997,9 +6427,9 @@
       "label": "Run every search that is due. With a budget, stop starting new ones once it is s",
       "file_type": "rationale",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L116",
+      "source_location": "L89",
       "_origin": "ast",
-      "id": "app_scheduler_rationale_116",
+      "id": "app_scheduler_rationale_89",
       "community": 26,
       "norm_label": "run every search that is due. with a budget, stop starting new ones once it is s"
     },
@@ -6057,7 +6487,7 @@
       "label": "SearchUpdate",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L115",
+      "source_location": "L119",
       "_origin": "ast",
       "id": "app_schemas_searchupdate",
       "community": 25,
@@ -6067,7 +6497,7 @@
       "label": "SearchOut",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L140",
+      "source_location": "L148",
       "_origin": "ast",
       "id": "app_schemas_searchout",
       "community": 25,
@@ -6077,7 +6507,7 @@
       "label": "QueryPreview",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L170",
+      "source_location": "L182",
       "_origin": "ast",
       "id": "app_schemas_querypreview",
       "community": 25,
@@ -6087,7 +6517,7 @@
       "label": "RunOut",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L176",
+      "source_location": "L188",
       "_origin": "ast",
       "id": "app_schemas_runout",
       "community": 25,
@@ -6097,7 +6527,7 @@
       "label": "ListingOut",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L194",
+      "source_location": "L206",
       "_origin": "ast",
       "id": "app_schemas_listingout",
       "community": 25,
@@ -6107,7 +6537,7 @@
       "label": "._null_to_default()",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L199",
+      "source_location": "L211",
       "_origin": "ast",
       "id": "app_schemas_listingout_null_to_default",
       "community": 25,
@@ -6117,17 +6547,17 @@
       "label": "ListingCard",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L270",
+      "source_location": "L282",
       "_origin": "ast",
       "id": "app_schemas_listingcard",
-      "community": 25,
+      "community": 15,
       "norm_label": "listingcard"
     },
     {
       "label": "ResultsResponse",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L305",
+      "source_location": "L320",
       "_origin": "ast",
       "id": "app_schemas_resultsresponse",
       "community": 25,
@@ -6137,7 +6567,7 @@
       "label": "PricePoint",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L314",
+      "source_location": "L329",
       "_origin": "ast",
       "id": "app_schemas_pricepoint",
       "community": 25,
@@ -6147,7 +6577,7 @@
       "label": "ListingDetail",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L319",
+      "source_location": "L334",
       "_origin": "ast",
       "id": "app_schemas_listingdetail",
       "community": 25,
@@ -6157,7 +6587,7 @@
       "label": "QuoteRequest",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L327",
+      "source_location": "L342",
       "_origin": "ast",
       "id": "app_schemas_quoterequest",
       "community": 25,
@@ -6167,7 +6597,7 @@
       "label": "QuoteResponse",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L335",
+      "source_location": "L350",
       "_origin": "ast",
       "id": "app_schemas_quoteresponse",
       "community": 25,
@@ -6177,7 +6607,7 @@
       "label": "NegotiationRequest",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L346",
+      "source_location": "L361",
       "_origin": "ast",
       "id": "app_schemas_negotiationrequest",
       "community": 25,
@@ -6187,7 +6617,7 @@
       "label": "BulkNegotiationRequest",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L352",
+      "source_location": "L367",
       "_origin": "ast",
       "id": "app_schemas_bulknegotiationrequest",
       "community": 25,
@@ -6197,7 +6627,7 @@
       "label": "NegotiationOut",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L357",
+      "source_location": "L372",
       "_origin": "ast",
       "id": "app_schemas_negotiationout",
       "community": 25,
@@ -6207,17 +6637,17 @@
       "label": "DashboardKPIs",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L372",
+      "source_location": "L387",
       "_origin": "ast",
       "id": "app_schemas_dashboardkpis",
-      "community": 25,
+      "community": 15,
       "norm_label": "dashboardkpis"
     },
     {
       "label": "DashboardOut",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L379",
+      "source_location": "L394",
       "_origin": "ast",
       "id": "app_schemas_dashboardout",
       "community": 25,
@@ -6227,7 +6657,7 @@
       "label": "ImportResult",
       "file_type": "code",
       "source_file": "backend/app/schemas.py",
-      "source_location": "L387",
+      "source_location": "L402",
       "_origin": "ast",
       "id": "app_schemas_importresult",
       "community": 25,
@@ -6550,7 +6980,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "search_csv_import",
-      "community": 41,
+      "community": 3,
       "norm_label": "csv_import.py"
     },
     {
@@ -6560,7 +6990,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "search_csv_import_resolve",
-      "community": 57,
+      "community": 3,
       "norm_label": "_resolve()"
     },
     {
@@ -6570,7 +7000,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "search_csv_import_parse_price",
-      "community": 57,
+      "community": 3,
       "norm_label": "_parse_price()"
     },
     {
@@ -6580,7 +7010,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "backend_app_search_csv_import_py_any",
-      "community": 57,
+      "community": 3,
       "norm_label": "any"
     },
     {
@@ -6590,7 +7020,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "search_csv_import_import_csv",
-      "community": 57,
+      "community": 3,
       "norm_label": "import_csv()"
     },
     {
@@ -6600,7 +7030,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "backend_app_search_csv_import_py_session",
-      "community": 57,
+      "community": 3,
       "norm_label": "session"
     },
     {
@@ -6610,7 +7040,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "backend_app_search_csv_import_py_settings",
-      "community": 57,
+      "community": 3,
       "norm_label": "settings"
     },
     {
@@ -6620,7 +7050,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "backend_app_search_csv_import_py_search",
-      "community": 57,
+      "community": 3,
       "norm_label": "search"
     },
     {
@@ -6630,7 +7060,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "importbatch",
-      "community": 57,
+      "community": 3,
       "norm_label": "importbatch"
     },
     {
@@ -6650,7 +7080,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "search_query_generator_generatedquery",
-      "community": 50,
+      "community": 3,
       "norm_label": "generatedquery"
     },
     {
@@ -6800,7 +7230,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "search_runner",
-      "community": 50,
+      "community": 3,
       "norm_label": "runner.py"
     },
     {
@@ -6810,7 +7240,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "search_runner_get_settings",
-      "community": 50,
+      "community": 3,
       "norm_label": "get_settings()"
     },
     {
@@ -6820,7 +7250,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "backend_app_search_runner_py_session",
-      "community": 50,
+      "community": 3,
       "norm_label": "session"
     },
     {
@@ -6830,7 +7260,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "backend_app_search_runner_py_settings",
-      "community": 50,
+      "community": 3,
       "norm_label": "settings"
     },
     {
@@ -6840,7 +7270,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "search_runner_find_listing",
-      "community": 50,
+      "community": 3,
       "norm_label": "_find_listing()"
     },
     {
@@ -6850,7 +7280,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "backend_app_search_runner_py_any",
-      "community": 50,
+      "community": 3,
       "norm_label": "any"
     },
     {
@@ -6860,7 +7290,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "backend_app_search_runner_py_listing",
-      "community": 50,
+      "community": 3,
       "norm_label": "listing"
     },
     {
@@ -6870,7 +7300,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "search_runner_known_ratio",
-      "community": 50,
+      "community": 3,
       "norm_label": "_known_ratio()"
     },
     {
@@ -6880,7 +7310,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "search_runner_find_repost",
-      "community": 50,
+      "community": 3,
       "norm_label": "_find_repost()"
     },
     {
@@ -6890,7 +7320,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "search_runner_upsert_ads",
-      "community": 50,
+      "community": 3,
       "norm_label": "upsert_ads()"
     },
     {
@@ -6900,7 +7330,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "backend_app_search_runner_py_search",
-      "community": 50,
+      "community": 3,
       "norm_label": "search"
     },
     {
@@ -6910,18 +7340,48 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "backend_app_search_runner_py_run",
-      "community": 50,
+      "community": 3,
       "norm_label": "run"
+    },
+    {
+      "label": "drop_expired()",
+      "file_type": "code",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L180",
+      "_origin": "ast",
+      "id": "search_runner_drop_expired",
+      "community": 3,
+      "norm_label": "drop_expired()"
+    },
+    {
+      "label": "count_missing()",
+      "file_type": "code",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L193",
+      "_origin": "ast",
+      "id": "search_runner_count_missing",
+      "community": 3,
+      "norm_label": "count_missing()"
     },
     {
       "label": "run_search()",
       "file_type": "code",
       "source_file": "backend/app/search/runner.py",
-      "source_location": "L180",
+      "source_location": "L222",
       "_origin": "ast",
       "id": "search_runner_run_search",
-      "community": 50,
+      "community": 3,
       "norm_label": "run_search()"
+    },
+    {
+      "label": "Ads of this search published inside the time window this scan covered but absent",
+      "file_type": "rationale",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L194",
+      "_origin": "ast",
+      "id": "search_runner_rationale_194",
+      "community": 3,
+      "norm_label": "ads of this search published inside the time window this scan covered but absent"
     },
     {
       "label": "run.py",
@@ -6940,7 +7400,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "scripts_migrate_to_postgres",
-      "community": 59,
+      "community": 57,
       "norm_label": "migrate_to_postgres.py"
     },
     {
@@ -6950,7 +7410,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "scripts_migrate_to_postgres_main",
-      "community": 59,
+      "community": 57,
       "norm_label": "main()"
     },
     {
@@ -6960,7 +7420,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "scripts_migrate_to_postgres_rationale_1",
-      "community": 59,
+      "community": 57,
       "norm_label": "copy the local sqlite database into postgres (supabase).  usage (from backend/):"
     },
     {
@@ -7190,7 +7650,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_test_core",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_core.py"
     },
     {
@@ -7200,7 +7660,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "tests_test_core_client",
-      "community": 19,
+      "community": 26,
       "norm_label": "client()"
     },
     {
@@ -7210,7 +7670,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "tests_test_core_settings",
-      "community": 19,
+      "community": 26,
       "norm_label": "settings()"
     },
     {
@@ -7220,7 +7680,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "tests_test_core_test_specs_gaming_laptop",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_specs_gaming_laptop()"
     },
     {
@@ -7230,7 +7690,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "tests_test_core_test_specs_macbook",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_specs_macbook()"
     },
     {
@@ -7240,7 +7700,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "tests_test_core_test_specs_storage_terabyte",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_specs_storage_terabyte()"
     },
     {
@@ -7250,7 +7710,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "tests_test_core_test_porsay_volumetric",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_porsay_volumetric()"
     },
     {
@@ -7260,7 +7720,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "tests_test_core_test_landed_cost",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_landed_cost()"
     },
     {
@@ -7270,7 +7730,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "tests_test_core_test_api_health",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_api_health()"
     },
     {
@@ -7280,7 +7740,7 @@
       "source_location": "L88",
       "_origin": "ast",
       "id": "tests_test_core_test_api_search_lifecycle",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_api_search_lifecycle()"
     },
     {
@@ -7290,7 +7750,7 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "tests_test_core_test_api_settings_masks_key",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_api_settings_masks_key()"
     },
     {
@@ -7300,7 +7760,7 @@
       "source_location": "L121",
       "_origin": "ast",
       "id": "tests_test_core_test_leboncoin_detects_reader_captcha",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_leboncoin_detects_reader_captcha()"
     },
     {
@@ -7310,7 +7770,7 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "tests_test_core_test_api_results_landed_sort",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_api_results_landed_sort()"
     },
     {
@@ -7320,7 +7780,7 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "tests_test_core_test_csv_import_roundtrip",
-      "community": 19,
+      "community": 26,
       "norm_label": "test_csv_import_roundtrip()"
     },
     {
@@ -7470,7 +7930,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_test_freshness",
-      "community": 2,
+      "community": 27,
       "norm_label": "test_freshness.py"
     },
     {
@@ -7480,7 +7940,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "tests_test_freshness_ad",
-      "community": 2,
+      "community": 27,
       "norm_label": "_ad()"
     },
     {
@@ -7490,7 +7950,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "tests_test_freshness_test_paris_conversion_winter_and_summer",
-      "community": 41,
+      "community": 27,
       "norm_label": "test_paris_conversion_winter_and_summer()"
     },
     {
@@ -7500,7 +7960,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "tests_test_freshness_test_fresh_beats_old_and_sold_wording_hurts",
-      "community": 2,
+      "community": 27,
       "norm_label": "test_fresh_beats_old_and_sold_wording_hurts()"
     },
     {
@@ -7510,7 +7970,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "tests_test_freshness_test_recent_bump_keeps_an_old_ad_alive",
-      "community": 2,
+      "community": 27,
       "norm_label": "test_recent_bump_keeps_an_old_ad_alive()"
     },
     {
@@ -7520,7 +7980,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "tests_test_freshness_test_gone_ad_scores_zero",
-      "community": 2,
+      "community": 27,
       "norm_label": "test_gone_ad_scores_zero()"
     },
     {
@@ -7530,7 +7990,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "tests_test_freshness_test_classify_ad_page",
-      "community": 2,
+      "community": 27,
       "norm_label": "test_classify_ad_page()"
     },
     {
@@ -7710,7 +8170,7 @@
       "source_location": "L188",
       "_origin": "ast",
       "id": "tests_test_live_test_gpu_search_without_gpu_field_uses_the_model_in_its_name",
-      "community": 2,
+      "community": 3,
       "norm_label": "test_gpu_search_without_gpu_field_uses_the_model_in_its_name()"
     },
     {
@@ -8050,7 +8510,7 @@
       "source_location": "L168",
       "_origin": "ast",
       "id": "tests_test_notify_test_quiet_hours_window_wraps_midnight",
-      "community": 41,
+      "community": 27,
       "norm_label": "test_quiet_hours_window_wraps_midnight()"
     },
     {
@@ -8340,7 +8800,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_test_scan",
-      "community": 52,
+      "community": 27,
       "norm_label": "test_scan.py"
     },
     {
@@ -8350,7 +8810,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "tests_test_scan_db",
-      "community": 52,
+      "community": 27,
       "norm_label": "_db()"
     },
     {
@@ -8360,7 +8820,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "tests_test_scan_raw",
-      "community": 52,
+      "community": 27,
       "norm_label": "_raw()"
     },
     {
@@ -8370,7 +8830,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "tests_test_scan_patch",
-      "community": 52,
+      "community": 27,
       "norm_label": "_patch()"
     },
     {
@@ -8380,7 +8840,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "tests_test_scan_test_stops_paging_when_page_is_already_known",
-      "community": 52,
+      "community": 27,
       "norm_label": "test_stops_paging_when_page_is_already_known()"
     },
     {
@@ -8390,7 +8850,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "tests_test_scan_test_repost_is_linked_and_not_alerted_twice",
-      "community": 52,
+      "community": 27,
       "norm_label": "test_repost_is_linked_and_not_alerted_twice()"
     },
     {
@@ -8400,7 +8860,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "tests_test_scan_test_sold_and_broken_ads_skip_the_paid_lookup",
-      "community": 52,
+      "community": 27,
       "norm_label": "test_sold_and_broken_ads_skip_the_paid_lookup()"
     },
     {
@@ -8420,7 +8880,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_test_scheduler",
-      "community": 48,
+      "community": 27,
       "norm_label": "test_scheduler.py"
     },
     {
@@ -8430,7 +8890,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "tests_test_scheduler_now",
-      "community": 48,
+      "community": 27,
       "norm_label": "_now()"
     },
     {
@@ -8440,7 +8900,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "tests_test_scheduler_setup",
-      "community": 48,
+      "community": 27,
       "norm_label": "_setup()"
     },
     {
@@ -8450,7 +8910,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "tests_test_scheduler_search",
-      "community": 48,
+      "community": 27,
       "norm_label": "_search()"
     },
     {
@@ -8460,7 +8920,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "tests_test_scheduler_test_due_searches_run_and_others_wait",
-      "community": 48,
+      "community": 27,
       "norm_label": "test_due_searches_run_and_others_wait()"
     },
     {
@@ -8470,7 +8930,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "tests_test_scheduler_test_global_switch_off_runs_nothing",
-      "community": 48,
+      "community": 27,
       "norm_label": "test_global_switch_off_runs_nothing()"
     },
     {
@@ -8480,7 +8940,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "tests_test_scheduler_test_cadence_stays_close_to_interval",
-      "community": 48,
+      "community": 27,
       "norm_label": "test_cadence_stays_close_to_interval()"
     },
     {
@@ -8490,7 +8950,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_test_screen",
-      "community": 44,
+      "community": 27,
       "norm_label": "test_screen.py"
     },
     {
@@ -8500,7 +8960,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "tests_test_screen_l",
-      "community": 44,
+      "community": 27,
       "norm_label": "_l()"
     },
     {
@@ -8510,7 +8970,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "tests_test_screen_test_sold_pending_broken_and_accessories_are_skipped",
-      "community": 44,
+      "community": 27,
       "norm_label": "test_sold_pending_broken_and_accessories_are_skipped()"
     },
     {
@@ -8520,7 +8980,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "tests_test_screen_test_ship_signal_uses_leboncoin_fields_then_text",
-      "community": 44,
+      "community": 27,
       "norm_label": "test_ship_signal_uses_leboncoin_fields_then_text()"
     },
     {
@@ -8530,7 +8990,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "tests_test_screen_test_flags_and_price_drop_and_scam_price",
-      "community": 44,
+      "community": 27,
       "norm_label": "test_flags_and_price_drop_and_scam_price()"
     },
     {
@@ -8592,6 +9052,156 @@
       "id": "tests_test_search_form_test_intervals",
       "community": 3,
       "norm_label": "test_intervals()"
+    },
+    {
+      "label": "test_target.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "tests_test_target",
+      "community": 27,
+      "norm_label": "test_target.py"
+    },
+    {
+      "label": "_db()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L18",
+      "_origin": "ast",
+      "id": "tests_test_target_db",
+      "community": 27,
+      "norm_label": "_db()"
+    },
+    {
+      "label": "_paris()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "tests_test_target_paris",
+      "community": 27,
+      "norm_label": "_paris()"
+    },
+    {
+      "label": "_world()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "tests_test_target_world",
+      "community": 27,
+      "norm_label": "_world()"
+    },
+    {
+      "label": "_ad()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L36",
+      "_origin": "ast",
+      "id": "tests_test_target_ad",
+      "community": 27,
+      "norm_label": "_ad()"
+    },
+    {
+      "label": "Phone",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L46",
+      "_origin": "ast",
+      "id": "tests_test_target_phone",
+      "community": 27,
+      "norm_label": "phone"
+    },
+    {
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L47",
+      "_origin": "ast",
+      "id": "tests_test_target_phone_init",
+      "community": 27,
+      "norm_label": ".__init__()"
+    },
+    {
+      "label": ".send()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L54",
+      "_origin": "ast",
+      "id": "tests_test_target_phone_send",
+      "community": 27,
+      "norm_label": ".send()"
+    },
+    {
+      "label": "test_rating_against_your_range_with_15_percent_negotiation()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L59",
+      "_origin": "ast",
+      "id": "tests_test_target_test_rating_against_your_range_with_15_percent_negotiation",
+      "community": 2,
+      "norm_label": "test_rating_against_your_range_with_15_percent_negotiation()"
+    },
+    {
+      "label": "test_at_your_price_alerts_go_out_once_cheapest_first()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L73",
+      "_origin": "ast",
+      "id": "tests_test_target_test_at_your_price_alerts_go_out_once_cheapest_first",
+      "community": 27,
+      "norm_label": "test_at_your_price_alerts_go_out_once_cheapest_first()"
+    },
+    {
+      "label": "test_the_bot_opens_a_search_on_the_best_priced_new_offer()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L99",
+      "_origin": "ast",
+      "id": "tests_test_target_test_the_bot_opens_a_search_on_the_best_priced_new_offer",
+      "community": 27,
+      "norm_label": "test_the_bot_opens_a_search_on_the_best_priced_new_offer()"
+    },
+    {
+      "label": "test_ads_older_than_15_days_are_deleted_with_their_messages()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L117",
+      "_origin": "ast",
+      "id": "tests_test_target_test_ads_older_than_15_days_are_deleted_with_their_messages",
+      "community": 27,
+      "norm_label": "test_ads_older_than_15_days_are_deleted_with_their_messages()"
+    },
+    {
+      "label": "test_ads_gone_from_leboncoin_are_found_and_removed()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L138",
+      "_origin": "ast",
+      "id": "tests_test_target_test_ads_gone_from_leboncoin_are_found_and_removed",
+      "community": 27,
+      "norm_label": "test_ads_gone_from_leboncoin_are_found_and_removed()"
+    },
+    {
+      "label": "test_scans_count_ads_missing_from_their_window_and_skip_expired_ones()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L162",
+      "_origin": "ast",
+      "id": "tests_test_target_test_scans_count_ads_missing_from_their_window_and_skip_expired_ones",
+      "community": 27,
+      "norm_label": "test_scans_count_ads_missing_from_their_window_and_skip_expired_ones()"
+    },
+    {
+      "label": "Your good-price range, \"at your price\" alerts, 15-day expiry and removal of ads",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "tests_test_target_rationale_1",
+      "community": 27,
+      "norm_label": "your good-price range, \"at your price\" alerts, 15-day expiry and removal of ads"
     },
     {
       "label": "test_verdict.py",
@@ -9497,7 +10107,7 @@
       "label": "SearchInput",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L43",
+      "source_location": "L47",
       "_origin": "ast",
       "id": "lib_api_searchinput",
       "community": 21,
@@ -9507,7 +10117,7 @@
       "label": "Run",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L53",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "lib_api_run",
       "community": 33,
@@ -9517,7 +10127,7 @@
       "label": "ListingCard",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L70",
+      "source_location": "L74",
       "_origin": "ast",
       "id": "lib_api_listingcard",
       "community": 33,
@@ -9527,7 +10137,7 @@
       "label": "ResultsResponse",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L105",
+      "source_location": "L112",
       "_origin": "ast",
       "id": "lib_api_resultsresponse",
       "community": 33,
@@ -9537,7 +10147,7 @@
       "label": "PricePoint",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L114",
+      "source_location": "L121",
       "_origin": "ast",
       "id": "lib_api_pricepoint",
       "community": 33,
@@ -9547,7 +10157,7 @@
       "label": "LandedCost",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L119",
+      "source_location": "L126",
       "_origin": "ast",
       "id": "lib_api_landedcost",
       "community": 0,
@@ -9557,7 +10167,7 @@
       "label": "NegotiationRecs",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L130",
+      "source_location": "L137",
       "_origin": "ast",
       "id": "lib_api_negotiationrecs",
       "community": 33,
@@ -9567,7 +10177,7 @@
       "label": "ListingDetail",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L138",
+      "source_location": "L145",
       "_origin": "ast",
       "id": "lib_api_listingdetail",
       "community": 33,
@@ -9577,7 +10187,7 @@
       "label": "QuoteResponse",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L204",
+      "source_location": "L211",
       "_origin": "ast",
       "id": "lib_api_quoteresponse",
       "community": 0,
@@ -9587,7 +10197,7 @@
       "label": "NegotiationOut",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L214",
+      "source_location": "L221",
       "_origin": "ast",
       "id": "lib_api_negotiationout",
       "community": 42,
@@ -9597,7 +10207,7 @@
       "label": "EnrichStep",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L228",
+      "source_location": "L235",
       "_origin": "ast",
       "id": "lib_api_enrichstep",
       "community": 33,
@@ -9607,7 +10217,7 @@
       "label": "EnrichItem",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L229",
+      "source_location": "L236",
       "_origin": "ast",
       "id": "lib_api_enrichitem",
       "community": 33,
@@ -9617,7 +10227,7 @@
       "label": "EnrichStatus",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L237",
+      "source_location": "L244",
       "_origin": "ast",
       "id": "lib_api_enrichstatus",
       "community": 33,
@@ -9627,7 +10237,7 @@
       "label": "Settings",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L246",
+      "source_location": "L253",
       "_origin": "ast",
       "id": "lib_api_settings",
       "community": 21,
@@ -9637,7 +10247,7 @@
       "label": "Dashboard",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L285",
+      "source_location": "L292",
       "_origin": "ast",
       "id": "lib_api_dashboard",
       "community": 33,
@@ -9647,7 +10257,7 @@
       "label": "SystemHealth",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L309",
+      "source_location": "L316",
       "_origin": "ast",
       "id": "lib_api_systemhealth",
       "community": 33,
@@ -9657,7 +10267,7 @@
       "label": "LiveRun",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L323",
+      "source_location": "L330",
       "_origin": "ast",
       "id": "lib_api_liverun",
       "community": 6,
@@ -9667,7 +10277,7 @@
       "label": "LiveEvent",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L338",
+      "source_location": "L345",
       "_origin": "ast",
       "id": "lib_api_liveevent",
       "community": 33,
@@ -9677,7 +10287,7 @@
       "label": "LiveStatus",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L346",
+      "source_location": "L353",
       "_origin": "ast",
       "id": "lib_api_livestatus",
       "community": 6,
@@ -9687,7 +10297,7 @@
       "label": "ActNow",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L364",
+      "source_location": "L371",
       "_origin": "ast",
       "id": "lib_api_actnow",
       "community": 33,
@@ -9697,7 +10307,7 @@
       "label": "ConnectionTest",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L370",
+      "source_location": "L377",
       "_origin": "ast",
       "id": "lib_api_connectiontest",
       "community": 21,
@@ -9707,7 +10317,7 @@
       "label": "PriceBookRow",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L377",
+      "source_location": "L384",
       "_origin": "ast",
       "id": "lib_api_pricebookrow",
       "community": 0,
@@ -9717,7 +10327,7 @@
       "label": "PipelineRow",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L393",
+      "source_location": "L400",
       "_origin": "ast",
       "id": "lib_api_pipelinerow",
       "community": 33,
@@ -9727,7 +10337,7 @@
       "label": "PipelineBoard",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L399",
+      "source_location": "L406",
       "_origin": "ast",
       "id": "lib_api_pipelineboard",
       "community": 33,
@@ -9737,7 +10347,7 @@
       "label": "ApiError",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L407",
+      "source_location": "L414",
       "_origin": "ast",
       "id": "lib_api_apierror",
       "community": 33,
@@ -9747,7 +10357,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L409",
+      "source_location": "L416",
       "_origin": "ast",
       "id": "lib_api_apierror_constructor",
       "community": 33,
@@ -9757,7 +10367,7 @@
       "label": "request()",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L415",
+      "source_location": "L422",
       "_origin": "ast",
       "id": "lib_api_request",
       "community": 33,
@@ -9767,7 +10377,7 @@
       "label": "qs()",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L441",
+      "source_location": "L448",
       "_origin": "ast",
       "id": "lib_api_qs",
       "community": 33,
@@ -9777,7 +10387,7 @@
       "label": "api",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L451",
+      "source_location": "L458",
       "_origin": "ast",
       "id": "lib_api_api",
       "community": 21,
@@ -9787,7 +10397,7 @@
       "label": "Verdict",
       "file_type": "code",
       "source_file": "frontend/src/lib/api.ts",
-      "source_location": "L570",
+      "source_location": "L577",
       "_origin": "ast",
       "id": "lib_api_verdict",
       "community": 33,
@@ -10497,7 +11107,7 @@
       "label": "toNumber()",
       "file_type": "code",
       "source_file": "frontend/src/pages/SearchForm.tsx",
-      "source_location": "L33",
+      "source_location": "L37",
       "_origin": "ast",
       "id": "pages_searchform_tonumber",
       "community": 21,
@@ -10507,7 +11117,7 @@
       "label": "SearchForm()",
       "file_type": "code",
       "source_file": "frontend/src/pages/SearchForm.tsx",
-      "source_location": "L39",
+      "source_location": "L43",
       "_origin": "ast",
       "id": "pages_searchform_searchform",
       "community": 21,
@@ -14756,6 +15366,17 @@
       "context": "submodule_import",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/api/searches.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "api_searches",
+      "target": "intelligence_target",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/api/searches.py",
       "source_location": "L16",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -16235,6 +16856,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "app_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_verdict.py",
       "source_location": "L6",
       "weight": 1.0,
@@ -16369,6 +17001,16 @@
       "source_file": "backend/app/models.py",
       "source_location": "L17",
       "weight": 0.8,
+      "source": "app_models_tgmessage",
+      "target": "app_db_base",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/app/models.py",
+      "source_location": "L17",
+      "weight": 0.8,
       "confidence_score": 0.5,
       "source": "backend_app_models_py_datetime",
       "target": "app_db_base"
@@ -16402,6 +17044,16 @@
       "confidence_score": 0.5,
       "source": "tests_test_notify_sink",
       "target": "app_db_base"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L11",
+      "weight": 0.8,
+      "source": "tests_test_target_phone",
+      "target": "app_db_base",
+      "confidence_score": 0.5
     },
     {
       "relation": "calls",
@@ -19235,9 +19887,9 @@
       "source_file": "backend/app/intelligence/dz_market.py",
       "source_location": "L295",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "intelligence_dz_market_rationale_295",
-      "target": "intelligence_dz_market_no_credit",
-      "confidence_score": 1.0
+      "target": "intelligence_dz_market_no_credit"
     },
     {
       "relation": "calls",
@@ -19333,9 +19985,9 @@
       "source_file": "backend/app/intelligence/dz_market.py",
       "source_location": "L327",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "intelligence_dz_market_rationale_327",
-      "target": "intelligence_dz_market_book_row",
-      "confidence_score": 1.0
+      "target": "intelligence_dz_market_book_row"
     },
     {
       "relation": "calls",
@@ -19365,9 +20017,9 @@
       "source_file": "backend/app/intelligence/dz_market.py",
       "source_location": "L359",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "intelligence_dz_market_rationale_359",
-      "target": "intelligence_dz_market_lookup",
-      "confidence_score": 1.0
+      "target": "intelligence_dz_market_lookup"
     },
     {
       "relation": "calls",
@@ -19386,9 +20038,9 @@
       "source_file": "backend/app/intelligence/dz_market.py",
       "source_location": "L385",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "intelligence_dz_market_rationale_385",
-      "target": "intelligence_dz_market_lookup_key",
-      "confidence_score": 1.0
+      "target": "intelligence_dz_market_lookup_key"
     },
     {
       "relation": "calls",
@@ -19407,9 +20059,9 @@
       "source_file": "backend/app/intelligence/dz_market.py",
       "source_location": "L421",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "intelligence_dz_market_rationale_421",
-      "target": "intelligence_dz_market_bundle",
-      "confidence_score": 1.0
+      "target": "intelligence_dz_market_bundle"
     },
     {
       "relation": "rationale_for",
@@ -19417,9 +20069,9 @@
       "source_file": "backend/app/intelligence/dz_market.py",
       "source_location": "L441",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "intelligence_dz_market_rationale_441",
-      "target": "intelligence_dz_market_set_manual_key",
-      "confidence_score": 1.0
+      "target": "intelligence_dz_market_set_manual_key"
     },
     {
       "relation": "calls",
@@ -19438,9 +20090,9 @@
       "source_file": "backend/app/intelligence/dz_market.py",
       "source_location": "L457",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "intelligence_dz_market_rationale_457",
-      "target": "intelligence_dz_market_set_manual",
-      "confidence_score": 1.0
+      "target": "intelligence_dz_market_set_manual"
     },
     {
       "relation": "calls",
@@ -20730,12 +21382,34 @@
       "relation": "imports_from",
       "context": "submodule_import",
       "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "intelligence_freshness",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
       "source_location": "L19",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "notify_deals",
       "target": "intelligence_freshness"
+    },
+    {
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L181",
+      "weight": 1.0,
+      "source": "search_runner",
+      "target": "intelligence_freshness",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -22306,6 +22980,282 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "intelligence_target",
+      "target": "app_models",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "intelligence_target",
+      "target": "app_models_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "intelligence_target",
+      "target": "app_models_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "intelligence_target",
+      "target": "intelligence_target_describe",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "intelligence_target",
+      "target": "intelligence_target_good",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "intelligence_target",
+      "target": "intelligence_target_has_target",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "intelligence_target",
+      "target": "intelligence_target_offer_eur",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "intelligence_target",
+      "target": "intelligence_target_pct",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "intelligence_target",
+      "target": "intelligence_target_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "intelligence_target_rationale_1",
+      "target": "intelligence_target",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "notify_browser",
+      "target": "intelligence_target",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L312",
+      "weight": 1.0,
+      "source": "notify_deals",
+      "target": "intelligence_target",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "intelligence_target_has_target",
+      "target": "backend_app_intelligence_target_py_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "intelligence_target_rate",
+      "target": "intelligence_target_has_target",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "intelligence_target_offer_eur",
+      "target": "backend_app_intelligence_target_py_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "intelligence_target_rate",
+      "target": "backend_app_intelligence_target_py_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "intelligence_target_rate",
+      "target": "intelligence_target_pct",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "intelligence_target_rate",
+      "target": "backend_app_intelligence_target_py_any",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "intelligence_target_rate",
+      "target": "backend_app_intelligence_target_py_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "intelligence_target_rationale_30",
+      "target": "intelligence_target_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "tests_test_target_test_rating_against_your_range_with_15_percent_negotiation",
+      "target": "intelligence_target_rate"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "intelligence_target_offer_eur",
+      "target": "backend_app_intelligence_target_py_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "intelligence_target_describe",
+      "target": "backend_app_intelligence_target_py_any",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "intelligence_target_good",
+      "target": "backend_app_intelligence_target_py_any",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "intelligence_target_rationale_57",
+      "target": "intelligence_target_describe",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/intelligence/target.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "intelligence_target_rationale_70",
+      "target": "intelligence_target_offer_eur",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "backend/app/intelligence/verdict.py",
       "source_location": "L18",
       "weight": 1.0,
@@ -23681,6 +24631,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/models.py",
+      "source_location": "L341",
+      "weight": 1.0,
+      "source": "app_models",
+      "target": "app_models_tgmessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/models.py",
       "source_location": "L20",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -23719,6 +24679,17 @@
       "confidence_score": 1.0,
       "source": "notify_browser",
       "target": "app_models"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "app_models",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -23944,6 +24915,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "app_models",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_verdict.py",
       "source_location": "L8",
       "weight": 1.0,
@@ -24005,6 +24987,17 @@
       "confidence_score": 1.0,
       "source": "notify_browser",
       "target": "app_models_settings"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "app_models_settings",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -24444,6 +25437,27 @@
       "target": "app_models_settings"
     },
     {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L13",
+      "weight": 0.8,
+      "source": "tests_test_target_phone",
+      "target": "app_models_settings",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "tests_test_target_world",
+      "target": "app_models_settings"
+    },
+    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -24825,6 +25839,38 @@
       "target": "app_models_search"
     },
     {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L13",
+      "weight": 0.8,
+      "source": "tests_test_target_phone",
+      "target": "app_models_search",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "tests_test_target_test_rating_against_your_range_with_15_percent_negotiation",
+      "target": "app_models_search"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "tests_test_target_world",
+      "target": "app_models_search"
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -24931,6 +25977,17 @@
       "confidence_score": 1.0,
       "source": "notify_browser",
       "target": "app_models_listing"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "app_models_listing",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -25286,11 +26343,54 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "tests_test_target_ad",
+      "target": "app_models_listing"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L13",
+      "weight": 0.8,
+      "source": "tests_test_target_phone",
+      "target": "app_models_listing",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "tests_test_target_test_rating_against_your_range_with_15_percent_negotiation",
+      "target": "app_models_listing"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/tests/test_verdict.py",
       "source_location": "L22",
       "weight": 1.0,
       "source": "tests_test_verdict_listing",
       "target": "app_models_listing"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "app_models_searchlisting",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -25444,6 +26544,27 @@
       "target": "app_models_searchlisting"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "tests_test_target_ad",
+      "target": "app_models_searchlisting"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L13",
+      "weight": 0.8,
+      "source": "tests_test_target_phone",
+      "target": "app_models_searchlisting",
+      "confidence_score": 0.5
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -25491,11 +26612,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/models.py",
-      "source_location": "L313",
+      "source_location": "L322",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_models_rationale_313",
-      "target": "app_models_dzprice"
+      "source": "app_models_rationale_322",
+      "target": "app_models_dzprice",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -25606,6 +26727,81 @@
       "target": "app_models_dzprice"
     },
     {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/models.py",
+      "source_location": "L342",
+      "weight": 1.0,
+      "source": "app_models_rationale_342",
+      "target": "app_models_tgmessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "app_models_tgmessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L169",
+      "weight": 1.0,
+      "source": "notify_deals",
+      "target": "app_models_tgmessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L173",
+      "weight": 1.0,
+      "source": "notify_deals_remember",
+      "target": "app_models_tgmessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L13",
+      "weight": 0.8,
+      "source": "tests_test_target_phone",
+      "target": "app_models_tgmessage",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L147",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_gone_from_leboncoin_are_found_and_removed",
+      "target": "app_models_tgmessage"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L124",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_older_than_15_days_are_deleted_with_their_messages",
+      "target": "app_models_tgmessage"
+    },
+    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -25615,6 +26811,17 @@
       "confidence_score": 1.0,
       "source": "notify_browser",
       "target": "notify_init"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "notify_init",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -25798,6 +27005,16 @@
       "confidence_score": 1.0,
       "source": "notify_browser",
       "target": "notify_browser_show_one"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "notify_browser",
+      "target": "notify_browser_unseen",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -26022,11 +27239,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L36",
+      "source_location": "L38",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_rationale_36",
-      "target": "notify_browser_search_label"
+      "source": "notify_browser_rationale_38",
+      "target": "notify_browser_search_label",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -26095,6 +27312,17 @@
       "target": "notify_browser_search_label"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L318",
+      "weight": 1.0,
+      "source": "notify_deals_target_message",
+      "target": "notify_browser_search_label",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "references",
       "context": "generic_arg",
       "confidence": "EXTRACTED",
@@ -26126,6 +27354,72 @@
       "confidence_score": 1.0,
       "source": "notify_browser_queue",
       "target": "backend_app_notify_browser_py_search"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "notify_browser_unseen",
+      "target": "backend_app_notify_browser_py_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L97",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "notify_browser_card",
+      "target": "backend_app_notify_browser_py_listing"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L129",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "notify_browser_card_buttons",
+      "target": "backend_app_notify_browser_py_listing"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L172",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "notify_browser_photo",
+      "target": "backend_app_notify_browser_py_listing"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L207",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "notify_browser_position",
+      "target": "backend_app_notify_browser_py_listing"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/browser.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "notify_browser_queue",
+      "target": "backend_app_notify_browser_py_listing"
     },
     {
       "relation": "calls",
@@ -26173,17 +27467,6 @@
     },
     {
       "relation": "references",
-      "context": "generic_arg",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/notify/browser.py",
-      "source_location": "L43",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_queue",
-      "target": "backend_app_notify_browser_py_listing"
-    },
-    {
-      "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/browser.py",
@@ -26208,11 +27491,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L46",
+      "source_location": "L55",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_rationale_46",
-      "target": "notify_browser_queue"
+      "source": "notify_browser_rationale_55",
+      "target": "notify_browser_queue",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -26402,50 +27685,6 @@
       "target": "backend_app_notify_browser_py_settings"
     },
     {
-      "relation": "references",
-      "context": "parameter_type",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/notify/browser.py",
-      "source_location": "L97",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_card",
-      "target": "backend_app_notify_browser_py_listing"
-    },
-    {
-      "relation": "references",
-      "context": "parameter_type",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/notify/browser.py",
-      "source_location": "L129",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_card_buttons",
-      "target": "backend_app_notify_browser_py_listing"
-    },
-    {
-      "relation": "references",
-      "context": "parameter_type",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/notify/browser.py",
-      "source_location": "L172",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_photo",
-      "target": "backend_app_notify_browser_py_listing"
-    },
-    {
-      "relation": "references",
-      "context": "generic_arg",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/notify/browser.py",
-      "source_location": "L207",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_position",
-      "target": "backend_app_notify_browser_py_listing"
-    },
-    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -26493,11 +27732,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L163",
+      "source_location": "L196",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_rationale_163",
-      "target": "notify_browser_put"
+      "source": "notify_browser_rationale_196",
+      "target": "notify_browser_put",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -26613,11 +27852,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L201",
+      "source_location": "L234",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_rationale_201",
-      "target": "notify_browser_open_search"
+      "source": "notify_browser_rationale_234",
+      "target": "notify_browser_open_search",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -26634,11 +27873,462 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/browser.py",
-      "source_location": "L212",
+      "source_location": "L245",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_browser_rationale_212",
-      "target": "notify_browser_handle"
+      "source": "notify_browser_rationale_245",
+      "target": "notify_browser_handle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/scheduler.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "app_scheduler",
+      "target": "notify_cleanup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "app_progress",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "backend_app_notify_cleanup_py_datetime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "notify_cleanup_candidates",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "notify_cleanup_clean",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "notify_cleanup_now",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "notify_cleanup_recheck",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "notify_cleanup_retire_messages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L135",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "notify_cleanup_telegram_escape",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "notify_cleanup_too_old",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "notify_telegram",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "source": "notify_cleanup",
+      "target": "scraping_leboncoin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "notify_cleanup_rationale_1",
+      "target": "notify_cleanup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "notify_cleanup_clean",
+      "target": "notify_cleanup_now",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "notify_cleanup_now",
+      "target": "backend_app_notify_cleanup_py_datetime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "notify_cleanup_recheck",
+      "target": "notify_cleanup_now",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "notify_cleanup_retire_messages",
+      "target": "notify_cleanup_now",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "notify_cleanup_candidates",
+      "target": "backend_app_notify_cleanup_py_datetime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "notify_cleanup_clean",
+      "target": "backend_app_notify_cleanup_py_datetime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "notify_cleanup_recheck",
+      "target": "backend_app_notify_cleanup_py_datetime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "notify_cleanup_retire_messages",
+      "target": "backend_app_notify_cleanup_py_datetime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "notify_cleanup_too_old",
+      "target": "backend_app_notify_cleanup_py_datetime",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "notify_cleanup_candidates",
+      "target": "notify_cleanup_too_old",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "notify_cleanup_clean",
+      "target": "notify_cleanup_too_old",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "notify_cleanup_too_old",
+      "target": "backend_app_notify_cleanup_py_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "notify_cleanup_candidates",
+      "target": "backend_app_notify_cleanup_py_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "notify_cleanup_retire_messages",
+      "target": "backend_app_notify_cleanup_py_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "notify_cleanup_clean",
+      "target": "notify_cleanup_retire_messages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "notify_cleanup_rationale_46",
+      "target": "notify_cleanup_retire_messages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "notify_cleanup_retire_messages",
+      "target": "backend_app_notify_cleanup_py_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "notify_cleanup_retire_messages",
+      "target": "backend_app_notify_cleanup_py_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "notify_cleanup_candidates",
+      "target": "backend_app_notify_cleanup_py_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "notify_cleanup_clean",
+      "target": "backend_app_notify_cleanup_py_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "notify_cleanup_recheck",
+      "target": "backend_app_notify_cleanup_py_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "notify_cleanup_clean",
+      "target": "backend_app_notify_cleanup_py_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "notify_cleanup_recheck",
+      "target": "backend_app_notify_cleanup_py_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "notify_cleanup_rationale_60",
+      "target": "notify_cleanup_clean",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L131",
+      "weight": 1.0,
+      "source": "notify_cleanup_recheck",
+      "target": "notify_cleanup_clean",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "notify_cleanup_recheck",
+      "target": "notify_cleanup_candidates",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "notify_cleanup_rationale_106",
+      "target": "notify_cleanup_recheck",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "notify_cleanup_recheck",
+      "target": "backend_app_notify_cleanup_py_any",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/cleanup.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "source": "notify_cleanup_recheck",
+      "target": "notify_cleanup_telegram_escape",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -26671,6 +28361,16 @@
       "confidence_score": 1.0,
       "source": "notify_deals",
       "target": "notify_deals_alert_buttons"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L152",
+      "weight": 1.0,
+      "source": "notify_deals",
+      "target": "notify_deals_buyable",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -26776,11 +28476,51 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
+      "source_location": "L333",
+      "weight": 1.0,
+      "source": "notify_deals",
+      "target": "notify_deals_notify_targets",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
       "source_location": "L46",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "notify_deals",
       "target": "notify_deals_now"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L399",
+      "weight": 1.0,
+      "source": "notify_deals",
+      "target": "notify_deals_offer_text",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L394",
+      "weight": 1.0,
+      "source": "notify_deals",
+      "target": "notify_deals_photo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L167",
+      "weight": 1.0,
+      "source": "notify_deals",
+      "target": "notify_deals_remember",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -26831,6 +28571,16 @@
       "confidence_score": 1.0,
       "source": "notify_deals",
       "target": "notify_deals_spec_line"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L311",
+      "weight": 1.0,
+      "source": "notify_deals",
+      "target": "notify_deals_target_message",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -26934,6 +28684,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
+      "source_location": "L384",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_esc",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
       "source_location": "L396",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -26963,6 +28724,17 @@
       "target": "notify_deals_esc"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L318",
+      "weight": 1.0,
+      "source": "notify_deals_target_message",
+      "target": "notify_deals_esc",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "references",
       "context": "generic_arg",
       "confidence": "EXTRACTED",
@@ -26989,6 +28761,17 @@
       "context": "generic_arg",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
+      "source_location": "L167",
+      "weight": 1.0,
+      "source": "notify_deals_remember",
+      "target": "backend_app_notify_deals_py_any",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
       "source_location": "L380",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -27005,6 +28788,17 @@
       "confidence_score": 1.0,
       "source": "notify_deals_send_scan_summary",
       "target": "backend_app_notify_deals_py_any"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L311",
+      "weight": 1.0,
+      "source": "notify_deals_target_message",
+      "target": "backend_app_notify_deals_py_any",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -27044,6 +28838,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
+      "source_location": "L321",
+      "weight": 1.0,
+      "source": "notify_deals_target_message",
+      "target": "notify_deals_eur",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
       "source_location": "L100",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -27071,6 +28876,17 @@
       "confidence_score": 1.0,
       "source": "notify_deals_send_scan_summary",
       "target": "notify_deals_signed"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L326",
+      "weight": 1.0,
+      "source": "notify_deals_target_message",
+      "target": "notify_deals_signed",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -27117,6 +28933,17 @@
       "target": "notify_deals_now"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L368",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_now",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "references",
       "context": "return_type",
       "confidence": "EXTRACTED",
@@ -27126,6 +28953,17 @@
       "confidence_score": 1.0,
       "source": "notify_deals_now",
       "target": "backend_app_notify_deals_py_datetime"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L173",
+      "weight": 1.0,
+      "source": "notify_deals_remember",
+      "target": "notify_deals_now",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -27176,6 +29014,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
+      "source_location": "L339",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_in_quiet_hours",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
       "source_location": "L382",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -27192,6 +29041,17 @@
       "confidence_score": 1.0,
       "source": "notify_deals_send_scan_summary",
       "target": "notify_deals_in_quiet_hours"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L152",
+      "weight": 1.0,
+      "source": "notify_deals_buyable",
+      "target": "backend_app_notify_deals_py_settings",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -27236,6 +29096,28 @@
       "confidence_score": 1.0,
       "source": "notify_deals_notify_run",
       "target": "backend_app_notify_deals_py_settings"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L333",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "backend_app_notify_deals_py_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L399",
+      "weight": 1.0,
+      "source": "notify_deals_offer_text",
+      "target": "backend_app_notify_deals_py_settings",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -27293,6 +29175,17 @@
       "target": "backend_app_notify_deals_py_listing"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L320",
+      "weight": 1.0,
+      "source": "notify_deals_target_message",
+      "target": "notify_deals_spec_line",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -27302,6 +29195,17 @@
       "confidence_score": 1.0,
       "source": "notify_deals_alert_buttons",
       "target": "backend_app_notify_deals_py_listing"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L152",
+      "weight": 1.0,
+      "source": "notify_deals_buyable",
+      "target": "backend_app_notify_deals_py_listing",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -27374,11 +29278,55 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
+      "source_location": "L399",
+      "weight": 1.0,
+      "source": "notify_deals_offer_text",
+      "target": "backend_app_notify_deals_py_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L394",
+      "weight": 1.0,
+      "source": "notify_deals_photo",
+      "target": "backend_app_notify_deals_py_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L167",
+      "weight": 1.0,
+      "source": "notify_deals_remember",
+      "target": "backend_app_notify_deals_py_listing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
       "source_location": "L73",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "notify_deals_ship_line",
       "target": "backend_app_notify_deals_py_listing"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L311",
+      "weight": 1.0,
+      "source": "notify_deals_target_message",
+      "target": "backend_app_notify_deals_py_listing",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -27407,11 +29355,33 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
+      "source_location": "L323",
+      "weight": 1.0,
+      "source": "notify_deals_target_message",
+      "target": "notify_deals_ship_line",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
       "source_location": "L250",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "notify_deals_notify_run",
       "target": "notify_deals_alert_buttons"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L375",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_alert_buttons",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
@@ -27444,6 +29414,17 @@
       "confidence_score": 1.0,
       "source": "notify_deals_notify_run",
       "target": "notify_deals_format_message"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L152",
+      "weight": 1.0,
+      "source": "notify_deals_buyable",
+      "target": "backend_app_notify_deals_py_search",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -27483,11 +29464,33 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
+      "source_location": "L333",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "backend_app_notify_deals_py_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
       "source_location": "L360",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "notify_deals_send_scan_summary",
       "target": "backend_app_notify_deals_py_search"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L311",
+      "weight": 1.0,
+      "source": "notify_deals_target_message",
+      "target": "backend_app_notify_deals_py_search",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -27559,6 +29562,39 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
+      "source_location": "L333",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "backend_app_notify_deals_py_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L399",
+      "weight": 1.0,
+      "source": "notify_deals_offer_text",
+      "target": "backend_app_notify_deals_py_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L167",
+      "weight": 1.0,
+      "source": "notify_deals_remember",
+      "target": "backend_app_notify_deals_py_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
       "source_location": "L380",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -27599,6 +29635,17 @@
       "target": "notify_deals_check_online"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L367",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_check_online",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
@@ -27607,6 +29654,59 @@
       "confidence_score": 1.0,
       "source": "notify_deals_rationale_145",
       "target": "notify_deals_check_online"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L347",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_buyable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L153",
+      "weight": 1.0,
+      "source": "notify_deals_rationale_153",
+      "target": "notify_deals_buyable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L281",
+      "weight": 1.0,
+      "source": "notify_deals_notify_run",
+      "target": "notify_deals_remember",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L380",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_remember",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L168",
+      "weight": 1.0,
+      "source": "notify_deals_rationale_168",
+      "target": "notify_deals_remember",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -27633,21 +29733,74 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L182",
+      "source_location": "L177",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_deals_rationale_182",
-      "target": "notify_deals_notify_run"
+      "source": "notify_deals_rationale_177",
+      "target": "notify_deals_gate",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L289",
+      "source_location": "L208",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_deals_rationale_289",
-      "target": "notify_deals_fresh_pairs"
+      "source": "notify_deals_rationale_208",
+      "target": "notify_deals_notify_run",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L375",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_target_message",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L384",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_offer_text",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L375",
+      "weight": 1.0,
+      "source": "notify_deals_notify_targets",
+      "target": "notify_deals_photo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L334",
+      "weight": 1.0,
+      "source": "notify_deals_rationale_334",
+      "target": "notify_deals_notify_targets",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/deals.py",
+      "source_location": "L415",
+      "weight": 1.0,
+      "source": "notify_deals_rationale_415",
+      "target": "notify_deals_fresh_pairs",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -27664,11 +29817,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L320",
+      "source_location": "L446",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_deals_rationale_320",
-      "target": "notify_deals_top_fresh"
+      "source": "notify_deals_rationale_446",
+      "target": "notify_deals_top_fresh",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -27696,21 +29849,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L342",
+      "source_location": "L468",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_deals_rationale_342",
-      "target": "notify_deals_send_scan_summary"
+      "source": "notify_deals_rationale_468",
+      "target": "notify_deals_send_scan_summary",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/deals.py",
-      "source_location": "L359",
+      "source_location": "L485",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_deals_rationale_359",
-      "target": "notify_deals_send_round_digest"
+      "source": "notify_deals_rationale_485",
+      "target": "notify_deals_send_round_digest",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -28716,6 +30869,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/telegram.py",
+      "source_location": "L149",
+      "weight": 1.0,
+      "source": "notify_telegram",
+      "target": "notify_telegram_retire_message",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/telegram.py",
       "source_location": "L49",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -28828,6 +30991,17 @@
       "confidence_score": 1.0,
       "source": "notify_telegram_get_updates",
       "target": "notify_telegram_call"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/telegram.py",
+      "source_location": "L157",
+      "weight": 1.0,
+      "source": "notify_telegram_retire_message",
+      "target": "notify_telegram_call",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -29075,6 +31249,17 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/telegram.py",
+      "source_location": "L149",
+      "weight": 1.0,
+      "source": "notify_telegram_retire_message",
+      "target": "backend_app_notify_telegram_py_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/telegram.py",
       "source_location": "L111",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -29105,21 +31290,42 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/telegram.py",
-      "source_location": "L161",
+      "source_location": "L150",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_telegram_rationale_161",
-      "target": "notify_telegram_set_commands"
+      "source": "notify_telegram_rationale_150",
+      "target": "notify_telegram_retire_message",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/telegram.py",
+      "source_location": "L152",
+      "weight": 1.0,
+      "source": "notify_telegram_retire_message",
+      "target": "notify_telegram_delete_message",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/notify/telegram.py",
-      "source_location": "L166",
+      "source_location": "L180",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "notify_telegram_rationale_166",
-      "target": "notify_telegram_detect_chat"
+      "source": "notify_telegram_rationale_180",
+      "target": "notify_telegram_set_commands",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/notify/telegram.py",
+      "source_location": "L185",
+      "weight": 1.0,
+      "source": "notify_telegram_rationale_185",
+      "target": "notify_telegram_detect_chat",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -29704,16 +31910,6 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L26",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_scheduler",
-      "target": "app_scheduler_recheck_watchlist"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/scheduler.py",
       "source_location": "L119",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -29790,49 +31986,6 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L54",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_scheduler_housekeeping",
-      "target": "app_scheduler_recheck_watchlist"
-    },
-    {
-      "relation": "rationale_for",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/scheduler.py",
-      "source_location": "L30",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_scheduler_rationale_30",
-      "target": "app_scheduler_recheck_watchlist"
-    },
-    {
-      "relation": "references",
-      "context": "parameter_type",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/scheduler.py",
-      "source_location": "L26",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_scheduler_recheck_watchlist",
-      "target": "backend_app_scheduler_py_datetime"
-    },
-    {
-      "relation": "references",
-      "context": "parameter_type",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/scheduler.py",
-      "source_location": "L50",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_scheduler_housekeeping",
-      "target": "backend_app_scheduler_py_datetime"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/app/scheduler.py",
       "source_location": "L89",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -29851,14 +32004,25 @@
       "target": "app_scheduler_polling"
     },
     {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/scheduler.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_scheduler_housekeeping",
+      "target": "backend_app_scheduler_py_datetime"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L54",
+      "source_location": "L26",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_scheduler_rationale_54",
-      "target": "app_scheduler_housekeeping"
+      "source": "app_scheduler_rationale_26",
+      "target": "app_scheduler_housekeeping",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -29886,21 +32050,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L78",
+      "source_location": "L51",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_scheduler_rationale_78",
-      "target": "app_scheduler_poll_telegram"
+      "source": "app_scheduler_rationale_51",
+      "target": "app_scheduler_poll_telegram",
+      "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L91",
+      "source_location": "L64",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_scheduler_rationale_91",
-      "target": "app_scheduler_poll_forever"
+      "source": "app_scheduler_rationale_64",
+      "target": "app_scheduler_poll_forever",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -29917,11 +32081,11 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/scheduler.py",
-      "source_location": "L116",
+      "source_location": "L89",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "app_scheduler_rationale_116",
-      "target": "app_scheduler_check_due_searches"
+      "source": "app_scheduler_rationale_89",
+      "target": "app_scheduler_check_due_searches",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -31490,6 +33654,26 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/search/runner.py",
+      "source_location": "L193",
+      "weight": 1.0,
+      "source": "search_runner",
+      "target": "search_runner_count_missing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L180",
+      "weight": 1.0,
+      "source": "search_runner",
+      "target": "search_runner_drop_expired",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
       "source_location": "L28",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -31578,6 +33762,17 @@
       "confidence_score": 1.0,
       "source": "search_runner_run_search",
       "target": "search_runner_get_settings"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L193",
+      "weight": 1.0,
+      "source": "search_runner_count_missing",
+      "target": "backend_app_search_runner_py_session",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -31683,6 +33878,28 @@
       "context": "generic_arg",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/search/runner.py",
+      "source_location": "L193",
+      "weight": 1.0,
+      "source": "search_runner_count_missing",
+      "target": "backend_app_search_runner_py_any",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L180",
+      "weight": 1.0,
+      "source": "search_runner_drop_expired",
+      "target": "backend_app_search_runner_py_any",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
       "source_location": "L47",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -31779,6 +33996,17 @@
     },
     {
       "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L193",
+      "weight": 1.0,
+      "source": "search_runner_count_missing",
+      "target": "backend_app_search_runner_py_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
       "context": "return_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/search/runner.py",
@@ -31787,6 +34015,38 @@
       "confidence_score": 1.0,
       "source": "search_runner_run_search",
       "target": "backend_app_search_runner_py_run"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L293",
+      "weight": 1.0,
+      "source": "search_runner_run_search",
+      "target": "search_runner_drop_expired",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "search_runner_rationale_194",
+      "target": "search_runner_count_missing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/search/runner.py",
+      "source_location": "L331",
+      "weight": 1.0,
+      "source": "search_runner_run_search",
+      "target": "search_runner_count_missing",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -34377,9 +36637,9 @@
       "source_file": "backend/tests/test_pricing.py",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_pricing",
-      "target": "tests_test_pricing_test_a_recheck_that_finds_nothing_keeps_the_old_price",
-      "confidence_score": 1.0
+      "target": "tests_test_pricing_test_a_recheck_that_finds_nothing_keeps_the_old_price"
     },
     {
       "relation": "contains",
@@ -34449,9 +36709,9 @@
       "source_file": "backend/tests/test_pricing.py",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_pricing_test_a_recheck_that_finds_nothing_keeps_the_old_price",
-      "target": "tests_test_pricing_db",
-      "confidence_score": 1.0
+      "target": "tests_test_pricing_db"
     },
     {
       "relation": "calls",
@@ -34936,6 +37196,366 @@
       "confidence_score": 1.0,
       "source": "tests_test_search_form",
       "target": "tests_test_search_form_test_vendor_terms_and_matching"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_ad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_paris",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_phone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L138",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_test_ads_gone_from_leboncoin_are_found_and_removed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L117",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_test_ads_older_than_15_days_are_deleted_with_their_messages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_test_at_your_price_alerts_go_out_once_cheapest_first",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_test_rating_against_your_range_with_15_percent_negotiation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L162",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_test_scans_count_ads_missing_from_their_window_and_skip_expired_ones",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_test_the_bot_opens_a_search_on_the_best_priced_new_offer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "tests_test_target",
+      "target": "tests_test_target_world",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "tests_test_target_rationale_1",
+      "target": "tests_test_target",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L141",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_gone_from_leboncoin_are_found_and_removed",
+      "target": "tests_test_target_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L118",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_older_than_15_days_are_deleted_with_their_messages",
+      "target": "tests_test_target_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "tests_test_target_test_at_your_price_alerts_go_out_once_cheapest_first",
+      "target": "tests_test_target_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L163",
+      "weight": 1.0,
+      "source": "tests_test_target_test_scans_count_ads_missing_from_their_window_and_skip_expired_ones",
+      "target": "tests_test_target_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L100",
+      "weight": 1.0,
+      "source": "tests_test_target_test_the_bot_opens_a_search_on_the_best_priced_new_offer",
+      "target": "tests_test_target_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "tests_test_target_ad",
+      "target": "tests_test_target_paris",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L168",
+      "weight": 1.0,
+      "source": "tests_test_target_test_scans_count_ads_missing_from_their_window_and_skip_expired_ones",
+      "target": "tests_test_target_paris",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L142",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_gone_from_leboncoin_are_found_and_removed",
+      "target": "tests_test_target_world",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L119",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_older_than_15_days_are_deleted_with_their_messages",
+      "target": "tests_test_target_world",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "tests_test_target_test_at_your_price_alerts_go_out_once_cheapest_first",
+      "target": "tests_test_target_world",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L164",
+      "weight": 1.0,
+      "source": "tests_test_target_test_scans_count_ads_missing_from_their_window_and_skip_expired_ones",
+      "target": "tests_test_target_world",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "tests_test_target_test_the_bot_opens_a_search_on_the_best_priced_new_offer",
+      "target": "tests_test_target_world",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_gone_from_leboncoin_are_found_and_removed",
+      "target": "tests_test_target_ad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_older_than_15_days_are_deleted_with_their_messages",
+      "target": "tests_test_target_ad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "tests_test_target_test_at_your_price_alerts_go_out_once_cheapest_first",
+      "target": "tests_test_target_ad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L165",
+      "weight": 1.0,
+      "source": "tests_test_target_test_scans_count_ads_missing_from_their_window_and_skip_expired_ones",
+      "target": "tests_test_target_ad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "source": "tests_test_target_test_the_bot_opens_a_search_on_the_best_priced_new_offer",
+      "target": "tests_test_target_ad",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "tests_test_target_phone",
+      "target": "tests_test_target_phone_init",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "tests_test_target_phone",
+      "target": "tests_test_target_phone_send",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L149",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_gone_from_leboncoin_are_found_and_removed",
+      "target": "tests_test_target_phone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "source": "tests_test_target_test_ads_older_than_15_days_are_deleted_with_their_messages",
+      "target": "tests_test_target_phone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_target.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "tests_test_target_test_at_your_price_alerts_go_out_once_cheapest_first",
+      "target": "tests_test_target_phone",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -41173,5 +43793,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "7a756614b71a06d79c263ca0c284cd2eb75013c2"
+  "built_at_commit": "13a87ac5bb263c256dc7f9684fa348bccebbe58b"
 }
