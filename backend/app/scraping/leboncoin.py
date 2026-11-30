@@ -267,17 +267,20 @@ def classify_ad_page(status: Optional[int], html: str) -> str:
     """'active' | 'gone' | 'unknown' for a fetched ad page."""
     if status in (404, 410):
         return "gone"
-    lowered = html.lower()
-    if any(marker in lowered for marker in AD_GONE_MARKERS):
-        return "gone"
+    # The ad's own data comes first. Every page embeds the site's error texts ("n'est plus disponible",
+    # "page introuvable"...) in its translation bundle, so those words alone prove nothing.
     match = NEXT_DATA_RE.search(html)
     if match:
         try:
-            ad = (json.loads(match.group(1)).get("props", {}).get("pageProps", {}) or {}).get("ad") or {}
+            props = json.loads(match.group(1)).get("props", {}).get("pageProps", {}) or {}
         except json.JSONDecodeError:
-            ad = {}
+            props = {}
+        ad = props.get("ad") or {}
         if ad:
             return "gone" if str(ad.get("status", "active")).lower() in ("deleted", "expired", "sold", "inactive") else "active"
+    visible = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", " ", html, flags=re.S | re.I).lower()
+    if any(marker in visible for marker in AD_GONE_MARKERS):
+        return "gone"
     if status == 200 and not detect_block(status, html) and len(html) > 2000:
         return "active"
     return "unknown"

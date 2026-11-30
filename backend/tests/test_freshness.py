@@ -47,3 +47,13 @@ def test_classify_ad_page():
     page = '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"ad":{"status":"active"}}}}</script>'
     assert leboncoin.classify_ad_page(200, page) == "active"
     assert leboncoin.classify_ad_page(403, "captcha-delivery") == "unknown"
+
+
+def test_a_live_ad_page_is_not_gone_because_of_the_sites_error_texts():
+    """Every real page embeds strings like "n'est plus disponible" and "page introuvable" in its scripts."""
+    bundle = '<script>{"unavailable":{"error":"Désolé, l’article n’est plus disponible."},"metadata-title":{"text":"404 - Page introuvable"}}</script>'
+    live = bundle + '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"ad":{"status":"active","list_id":1}}}}</script>' + "x" * 3000
+    sold = live.replace('"status":"active"', '"status":"deleted"')
+    assert leboncoin.classify_ad_page(200, live) == "active"
+    assert leboncoin.classify_ad_page(200, sold) == "gone"
+    assert leboncoin.classify_ad_page(200, bundle + "<main>" + "x" * 3000 + "</main>") == "active"
