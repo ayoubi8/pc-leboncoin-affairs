@@ -234,7 +234,8 @@ class Listing(Base):
     profit_ask_eur = Column(Float, nullable=True)  # conservative profit (buying at the asking price)
 
     # deal pipeline (Telegram buttons)
-    pipeline_status = Column(String(20), default="")  # contacted | bought | shipped | sold | skipped
+    pipeline_status = Column(String(20), default="")  # contacted | bought | shipped | sold | skipped | losing | good
+    is_favorite = Column(Boolean, default=False)
     bought_price_eur = Column(Float, nullable=True)
     sold_price_dzd = Column(Float, nullable=True)
     pipeline_updated_at = Column(DateTime, nullable=True)

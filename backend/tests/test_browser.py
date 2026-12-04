@@ -107,8 +107,8 @@ def test_one_card_moves_with_next_prev_and_skip(monkeypatch):
     assert "Best laptop" in phone.last()["text"] and "🆕" not in phone.last()["text"]  # seen now
 
     _tap(db, settings, f"k:{laptops.id}:{ads['best'].id}:g")
-    assert ads["best"].pipeline_status == "skipped" and phone.answers[-1] == "Skipped"
-    assert "Okay laptop" in phone.last()["text"] and "1/1" in phone.last()["text"]  # the skipped ad left the list
+    assert ads["best"].pipeline_status == "skipped" and "Deleted" in phone.answers[-1]
+    assert "Okay laptop" in phone.last()["text"] and "1/1" in phone.last()["text"]  # the deleted ad left the list
 
     _tap(db, settings, f"c:{laptops.id}:{ads['ok'].id}:g")
     assert ads["ok"].pipeline_status == "contacted" and "📨 Contacted ✓" in [b[0] for b in phone.last()["buttons"]]
@@ -128,9 +128,9 @@ def test_losing_ads_are_hidden_until_asked(monkeypatch):
     db.commit()
     _tap(db, settings, f"o:{laptops.id}:g")
     assert "1 losing" in phone.last()["text"] and "1 pickup-only" in phone.last()["text"]
-    assert f"cb:o:{laptops.id}:a" in [b[1] for b in phone.last()["buttons"]]
-    _tap(db, settings, f"o:{laptops.id}:a")
-    assert "Losing laptop" in phone.last()["text"]
+    assert f"cb:o:{laptops.id}:l" in [b[1] for b in phone.last()["buttons"]]
+    _tap(db, settings, f"o:{laptops.id}:l")
+    assert "Losing laptop" in phone.last()["text"] and "1/1" in phone.last()["text"]
 
 
 def test_menu_counts_only_what_you_have_not_seen(monkeypatch):
@@ -175,5 +175,83 @@ def test_price_command_sets_your_own_price_and_reprices_ads(monkeypatch):
 
 def test_card_buttons_fit_telegram_limit():
     listing = Listing(id=123456789, url="u", pipeline_status="")
-    for _, target in browser._card_buttons(listing, 987654, "g"):
+    for _, target in browser._card_buttons(listing, 987654, "g", is_good=True):
         assert len(target.removeprefix("cb:")) <= 64
+
+
+def test_losing_button_moves_good_offer_and_move_to_good_brings_any_offer_up(monkeypatch):
+    db = _db()
+    settings, laptops, _, ads = _world(db)
+    phone = Phone(monkeypatch)
+
+    _tap(db, settings, f"o:{laptops.id}:g")
+    assert "Best laptop" in phone.last()["text"]
+    labels = [b[0] for b in phone.last()["buttons"]]
+    assert "📉 Move to Losing" in labels and "💛 Favorite" in labels and "🗑 Delete" in labels and "✍️ Message" in labels
+
+    _tap(db, settings, f"l:{laptops.id}:{ads['best'].id}:g")
+    assert ads["best"].pipeline_status == "losing"
+    assert phone.answers[-1] == "Moved to Losing list"
+    assert "Okay laptop" in phone.last()["text"] and "1/1" in phone.last()["text"]
+
+    # Moved ad now lives under mode="l" (which always starts at 1/N, never in the middle) and is excluded from pipeline summary.
+    from app.notify import pipeline
+
+    assert pipeline.summary(db, settings)["count"] == 0
+    ads["loss"].tg_seen_at = datetime.utcnow() - timedelta(days=1)
+    ads["best"].tg_seen_at = None
+    db.commit()
+    _tap(db, settings, f"o:{laptops.id}:l")
+    assert "1/2" in phone.last()["text"] and "Best laptop" in phone.last()["text"]
+    assert "📈 Move to Good" in [b[0] for b in phone.last()["buttons"]]
+
+    # Move the demoted ad back to Good -> advances to Losing laptop (1/1).
+    _tap(db, settings, f"g:{laptops.id}:{ads['best'].id}:l")
+    assert ads["best"].pipeline_status == "good"
+    assert phone.answers[-1] == "Moved to Good list"
+    assert "Losing laptop" in phone.last()["text"] and "1/1" in phone.last()["text"]
+
+    # Even a naturally losing ad can be moved to Good deals!
+    _tap(db, settings, f"g:{laptops.id}:{ads['loss'].id}:l")
+    assert ads["loss"].pipeline_status == "good"
+    rows, counts = browser.queue(db, settings, laptops.id, "g")
+    assert counts["good"] == 3 and {ads["best"].id, ads["loss"].id}.issubset({r[0].id for r in rows})
+
+
+def test_favorites_list_and_delete_until_price_change(monkeypatch):
+    db = _db()
+    settings, laptops, _, ads = _world(db)
+    phone = Phone(monkeypatch)
+
+    _tap(db, settings, f"o:{laptops.id}:g")
+    _tap(db, settings, f"f:{laptops.id}:{ads['best'].id}:g")
+    assert ads["best"].is_favorite is True
+    assert "Added to Favorites" in phone.answers[-1]
+    assert "💛 Favorited ✓" in [b[0] for b in phone.last()["buttons"]]
+    assert "💛" in phone.last()["text"]
+
+    _tap(db, settings, "m")
+    assert "💛 Favorites (1)" in [b[0] for b in phone.last()["buttons"]]
+
+    poller._handle_message(db, settings, {"chat": {"id": 1}, "text": "/fav"})
+    assert "Best laptop" in phone.sent[-1]["text"] and "1/1" in phone.sent[-1]["text"]
+
+    # Deleting removes it from Good, Losing, and Favorites until price changes.
+    _tap(db, settings, f"k:{laptops.id}:{ads['best'].id}:g")
+    assert ads["best"].pipeline_status == "skipped" and ads["best"].is_favorite is False
+    assert all(r[0].id != ads["best"].id for r in browser.queue(db, settings, laptops.id, "g")[0])
+    assert all(r[0].id != ads["best"].id for r in browser.queue(db, settings, laptops.id, "l")[0])
+    assert all(r[0].id != ads["best"].id for r in browser.queue(db, settings, 0, "f")[0])
+
+
+def test_negotiation_message_sent_only_on_button_tap(monkeypatch):
+    db = _db()
+    settings, laptops, _, ads = _world(db)
+    phone = Phone(monkeypatch)
+
+    _tap(db, settings, f"o:{laptops.id}:g")
+    sent_before = len(phone.sent)
+    _tap(db, settings, f"msg:{ads['best'].id}")
+    assert phone.answers[-1] == "Negotiation message sent ✍️"
+    assert len(phone.sent) == sent_before + 1
+    assert "Negotiation message" in phone.sent[-1]["text"] and "<code>" in phone.sent[-1]["text"]

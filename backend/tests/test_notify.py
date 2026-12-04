@@ -72,14 +72,19 @@ def test_only_profitable_fresh_deals_are_sent_once(monkeypatch):
 
     stats = deals.notify_run(db, settings, search, [good, bad])
     assert stats["sent"] == 1
-    alert, message = sink.sent[0], sink.sent[1]  # alert + the copy-paste negotiation message
+    assert len(sink.sent) == 1  # negotiation message is NOT auto-sent anymore
+    alert = sink.sent[0]
     assert "&lt;b&gt;laptop&lt;/b&gt;" in alert["text"]  # ad text is HTML-escaped
-    assert "<code>" in message["text"] and message["reply_to"] == 1
     labels = [b[0] for b in alert["buttons"]]
-    assert "Open ad" in labels and "📨 Contacted" in labels and "✅ Bought" in labels
+    assert "Open ad" in labels and "✍️ Message" in labels and "📨 Contacted" in labels and "✅ Bought" in labels and "📉 Losing" in labels
     assert f"cb:p:b:{good.id}" in [b[1] for b in alert["buttons"]]
+    assert f"cb:msg:{good.id}" in [b[1] for b in alert["buttons"]]
     assert good.notified_at is not None and bad.notified_at is None
     assert good.price_alerted_eur == 220.0
+
+    # On-demand negotiation message works when requested
+    deals.send_negotiation_message(db, settings, good, search=search, reply_to=1)
+    assert len(sink.sent) == 2 and "<code>" in sink.sent[1]["text"] and sink.sent[1]["reply_to"] == 1
 
     assert deals.notify_run(db, settings, search, [good, bad])["sent"] == 0  # never alerted twice
 
@@ -277,12 +282,22 @@ def test_manual_scan_summary_and_one_digest_per_auto_round(monkeypatch):
     sink = Sink(monkeypatch)
 
     assert deals.send_scan_summary(db, settings, search, 35, 0) is True
-    assert "35 ads checked, 0 new" in sink.sent[0]["text"] and "Best fresh ad" in sink.sent[0]["text"]
+    assert "35 checked · 0 new" in sink.sent[0]["text"] and "Best:" in sink.sent[0]["text"]
     sink.sent.clear()
 
-    quiet = [Run(new_count=0, status="success", alerts_sent=0)] * 7
-    assert deals.send_round_digest(db, settings, 7, quiet) is False and sink.sent == []  # nothing new: no spam
-    busy = [Run(new_count=12, status="success", alerts_sent=1)] + quiet[:5] + [Run(new_count=0, status="blocked", alerts_sent=0)]
-    assert deals.send_round_digest(db, settings, 7, busy) is True and len(sink.sent) == 1
-    assert "7 searches checked" in sink.sent[0]["text"] and "12 new ads" in sink.sent[0]["text"] and "1 good deal sent" in sink.sent[0]["text"]
-    assert "1 failed" in sink.sent[0]["text"]
+    quiet_search = Search(name="quiet", gpu="gtx 1060")
+    db.add(quiet_search)
+    db.commit()
+
+    quiet = [Run(search_id=quiet_search.id, new_count=0, status="success", alerts_sent=0)] * 2
+    assert deals.send_round_digest(db, settings, 2, quiet) is False and sink.sent == []  # nothing new: no spam
+
+    busy = [
+        Run(search_id=search.id, new_count=12, status="success", alerts_sent=0),
+        Run(search_id=quiet_search.id, new_count=0, status="success", alerts_sent=0),
+        Run(new_count=0, status="blocked", alerts_sent=0),
+    ]
+    assert deals.send_round_digest(db, settings, 3, busy) is True and len(sink.sent) == 1
+    text = sink.sent[0]["text"]
+    assert "3 searches checked" in text and "12 new ads" in text and "1 failed" in text
+    assert search.name in text and "quiet" not in text  # searches with no update are left out

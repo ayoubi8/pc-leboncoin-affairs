@@ -22,10 +22,10 @@ from . import telegram
 
 EXPIRE_DAYS = 15
 KEEP = ("contacted", "bought", "shipped", "sold")
-RECHECK_EVERY = timedelta(hours=12)
+RECHECK_EVERY = timedelta(hours=4)
 MISSING_RECHECK_AFTER = timedelta(hours=1)  # an ad missing from two scans is re-checked at once (at most hourly)
 MISSING_SCANS = 2
-RECHECK_PER_TICK = 3  # ticks are 2 minutes apart: up to 90 checks an hour, about 25 needed
+RECHECK_PER_TICK = 6  # ticks are 2 minutes apart: up to 180 checks an hour
 CLEAN_EVERY_S = 15 * 60
 EXPIRED_NOTE = "⌛ <i>Expired: this ad is more than {days} days old.</i>"
 GONE_NOTE = "❌ <i>No longer on Leboncoin (deleted or sold).</i>"
@@ -124,8 +124,6 @@ def recheck(db: Session, settings: Settings, now: Optional[datetime] = None, lim
         elif state == "gone":
             listing.is_active, listing.gone_at, listing.freshness_score = False, now, 0.0
             stats["gone"] += 1
-            if listing.pipeline_status == "contacted" and settings.telegram_enabled:
-                telegram.send_message(settings, f"❌ The ad you contacted was removed from Leboncoin: <b>{telegram_escape(listing.subject)[:120]}</b>")
     db.commit()
     if stats["gone"]:
         clean(db, settings, now, force=True)

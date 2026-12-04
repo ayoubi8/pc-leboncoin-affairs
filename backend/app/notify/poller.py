@@ -10,12 +10,19 @@ from sqlalchemy.orm import Session
 from ..models import Listing, Settings
 from . import browser, deals, pipeline, system, telegram
 
-ACTIONS = {"c": "contacted", "b": "bought", "s": "skipped"}
-NOTES = {"contacted": "Marked as contacted 📨", "bought": "Marked as bought ✅", "skipped": "Skipped ⏭", "": "Undone"}
+ACTIONS = {"c": "contacted", "b": "bought", "s": "skipped", "l": "losing"}
+NOTES = {
+    "contacted": "Marked as contacted 📨",
+    "bought": "Marked as bought ✅",
+    "skipped": "Skipped ⏭",
+    "losing": "Moved to losing offers 📉",
+    "": "Undone",
+}
 HELP = (
     "Commands:\n"
     "/deals - your searches; tap one to go through its best deals one by one\n"
     "/best - the best deals of all searches\n"
+    "/fav - your favorite offers\n"
     "/price rtx 3070 88000 - set a product's Algerian price yourself (the AI never overwrites it)\n"
     "/paid ID PRICE_EUR  - record what you paid\n"
     "/sold ID PRICE_DZD  - record what you sold it for\n"
@@ -40,7 +47,21 @@ def _handle_callback(db: Session, settings: Settings, query: dict[str, Any]) -> 
         telegram.answer_callback(token, query["id"], "Not allowed")
         return
 
-    alert = re.fullmatch(r"p:([cbs]):(\d+)|u:(\d+)", data)
+    msg_req = re.fullmatch(r"msg:(\d+)", data)
+    if msg_req:
+        from ..models import Search, SearchListing
+
+        listing = db.get(Listing, int(msg_req.group(1)))
+        if listing is None:
+            telegram.answer_callback(token, query["id"], "Ad not found")
+            return
+        telegram.answer_callback(token, query["id"], "Negotiation message sent ✍️")
+        link = db.query(SearchListing).filter(SearchListing.listing_id == listing.id).order_by(SearchListing.id.asc()).first()
+        owner = db.get(Search, link.search_id) if link else None
+        deals.send_negotiation_message(db, settings, listing, search=owner, reply_to=message.get("message_id"))
+        return
+
+    alert = re.fullmatch(r"p:([cbsl]):(\d+)|u:(\d+)", data)
     if alert:  # buttons under an alert message
         listing = db.get(Listing, int(alert.group(2) or alert.group(3)))
         status = ACTIONS[alert.group(1)] if alert.group(1) else ""
@@ -96,6 +117,8 @@ def _handle_message(db: Session, settings: Settings, message: dict[str, Any]) ->
         browser.send_menu(db, settings)
     elif text.startswith("/best"):
         browser.open_search(db, settings, 0, "g")
+    elif text.startswith("/fav"):
+        browser.open_search(db, settings, 0, "f")
     elif text.startswith("/price"):
         _set_price(db, settings, text)
     elif text.startswith("/status"):

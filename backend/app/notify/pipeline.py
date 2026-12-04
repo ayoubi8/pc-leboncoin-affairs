@@ -12,7 +12,7 @@ from ..intelligence import pricebook
 from ..logistics import landed
 from ..models import Listing, Settings
 
-STATUSES = ("contacted", "bought", "shipped", "sold", "skipped")
+STATUSES = ("contacted", "bought", "shipped", "sold", "skipped", "losing", "good")
 MIN_SAMPLES_TO_LEARN = 3
 
 
@@ -77,7 +77,11 @@ def calibrate(db: Session, settings: Settings) -> dict[str, Any]:
 
 
 def summary(db: Session, settings: Settings) -> dict[str, Any]:
-    rows = db.execute(select(Listing).where(Listing.pipeline_status != "").order_by(Listing.pipeline_updated_at.desc())).scalars().all()
+    rows = db.execute(
+        select(Listing)
+        .where(Listing.pipeline_status.notin_(("", "losing", "good")))
+        .order_by(Listing.pipeline_updated_at.desc())
+    ).scalars().all()
     total = 0.0
     sold_count = 0
     for listing in rows:

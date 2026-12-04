@@ -111,3 +111,31 @@ def test_hard_filters_and_gpu_queries():
     queries = query_generator.generate_queries(gpu)
     assert [q.text for q in queries] == ["RTX 3060", "carte graphique RTX 3060"]
     assert all(q.params["category"] == "83" and q.params["price_max"] == 300 for q in queries)
+
+
+def test_deleted_or_losing_ad_returns_when_price_changes(monkeypatch):
+    db = _db()
+    _patch(monkeypatch, {1: [_raw(1, price=300), _raw(2, price=350)]})
+    runner.run_search(db, 1, pages=1)
+    ad1 = db.query(Listing).filter(Listing.list_id == "1").one()
+    ad2 = db.query(Listing).filter(Listing.list_id == "2").one()
+    ad1.pipeline_status = "skipped"
+    ad1.tg_seen_at = datetime(2026, 11, 20, 12, 0)
+    ad2.pipeline_status = "losing"
+    ad2.tg_seen_at = datetime(2026, 11, 20, 12, 0)
+    db.commit()
+
+    # Same price: stays deleted / losing.
+    _patch(monkeypatch, {1: [_raw(1, price=300), _raw(2, price=350)]})
+    runner.run_search(db, 1, pages=1)
+    db.refresh(ad1)
+    db.refresh(ad2)
+    assert ad1.pipeline_status == "skipped" and ad2.pipeline_status == "losing"
+
+    # New price on ad1: returns to the list; ad2 stays losing.
+    _patch(monkeypatch, {1: [_raw(1, price=250), _raw(2, price=350)]})
+    runner.run_search(db, 1, pages=1)
+    db.refresh(ad1)
+    db.refresh(ad2)
+    assert ad1.pipeline_status == "" and ad1.tg_seen_at is None and ad1.price_eur == 250.0
+    assert ad2.pipeline_status == "losing"

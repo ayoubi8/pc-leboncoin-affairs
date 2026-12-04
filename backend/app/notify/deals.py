@@ -76,13 +76,23 @@ def _ship_line(listing: Listing) -> str:
 
 def alert_buttons(listing: Listing) -> list[tuple[str, str]]:
     """Buttons under an alert; once you act on it they show what you did, with an Undo."""
-    links = [("Open ad", listing.url or ""), ("Open in app", f"{APP_URL}/listings/{listing.id}")]
-    done = {"contacted": "📨 Contacted", "bought": "✅ Bought", "skipped": "⏭ Skipped"}.get(listing.pipeline_status or "")
+    links = [
+        ("Open ad", listing.url or ""),
+        ("Open in app", f"{APP_URL}/listings/{listing.id}"),
+        ("✍️ Message", f"cb:msg:{listing.id}"),
+    ]
+    done = {
+        "contacted": "📨 Contacted",
+        "bought": "✅ Bought",
+        "skipped": "⏭ Skipped",
+        "losing": "📉 Losing",
+    }.get(listing.pipeline_status or "")
     if done:
         return links + [(f"{done} · Undo", f"cb:u:{listing.id}")]
     return links + [
         ("📨 Contacted", f"cb:p:c:{listing.id}"),
         ("✅ Bought", f"cb:p:b:{listing.id}"),
+        ("📉 Losing", f"cb:p:l:{listing.id}"),
         ("⏭ Skip", f"cb:p:s:{listing.id}"),
     ]
 
@@ -98,25 +108,31 @@ def format_message(
     label = result["verdict"]
     info = freshness.compute(listing)
     online = {"active": "✅ still online (checked)", "unknown": "⚠️ availability not verified"}.get(verified or "", "")
-    title = "PRICE DROP" if previous_price else f"{label.upper()} DEAL"
+    title = "📉 PRICE DROP" if previous_price else f"{EMOJI.get(label, '')} {label.upper()} DEAL".strip()
     if search is not None:
         from .browser import search_label
 
         title += f" · {search_label(search)}"
     lines = [
-        f"{'📉' if previous_price else EMOJI.get(label, '')} <b>{_esc(title)}</b> · {_esc(listing.subject)[:140]}",
-        _spec_line(listing),
-        f"🕒 {_esc(freshness.age_label(info['age_hours']))} · freshness {info['score']:.0f}/100" + (f" · {online}" if online else ""),
-        _ship_line(listing),
+        f"<b>{_esc(title)}</b>",
         "",
-        f"💶 <b>Leboncoin:</b> {_eur(n['ask_price_eur'])}"
+        f"<b>{_esc(listing.subject)[:140]}</b>",
+    ]
+    spec = _spec_line(listing)
+    if spec:
+        lines.append(spec)
+    lines += [
+        "",
+        f"💰 <b>Ask:</b> {_eur(n['ask_price_eur'])}"
         + (f" (was {_eur(previous_price)})" if previous_price else "")
-        + f" → expected buy ~{_eur(n['buy_price_eur'])}",
-        f"🚚 <b>Landed:</b> {_eur(n['total_cost_eur'])} ({_dzd(n['total_cost_dzd'])}) = price + shipping {_eur(n['shipping_eur'])}",
-        f"🇩🇿 <b>Algeria:</b> {_dzd(n['dz_median_dzd'])} ≈ {_eur(n['dz_median_eur'])} asking"
-        f" → {_eur(n['dz_net_eur'])} after {n['resale_haircut_pct']:.0f}% haircut ({_esc(n['dz_confidence'] or '?')} confidence)",
-        f"📈 <b>Profit:</b> {_signed(n['profit_eur'])} ({n['margin_pct']}%) expected · {_signed(n['profit_ask_eur'])} at asking price",
-        f"🎯 <b>Max to pay:</b> {_eur(result.get('max_buy_price_eur'))}",
+        + f"  ·  <b>Landed:</b> {_eur(n['total_cost_eur'])} ({_dzd(n['total_cost_dzd'])})",
+        f"🇩🇿 <b>Algeria:</b> {_dzd(n['dz_median_dzd'])} ≈ {_eur(n['dz_median_eur'])}"
+        f"  ({n['dz_net_eur']:.0f} € net · {_esc(n['dz_confidence'] or '?')})",
+        f"📈 <b>Profit:</b> {_signed(n['profit_eur'])} ({n['margin_pct']}%) expected"
+        f"  ·  {_signed(n['profit_ask_eur'])} at ask  ·  <b>Max:</b> {_eur(result.get('max_buy_price_eur'))}",
+        "",
+        f"🕒 {_esc(freshness.age_label(info['age_hours']))}  ·  {_ship_line(listing)}"
+        + (f"  ·  {online}" if online else ""),
     ]
     flags = [f for f in (listing.risk_flags or []) if "positive" not in f][:4]
     if flags:
@@ -139,6 +155,36 @@ def negotiation_text(db: Session, settings: Settings, listing: Listing, numbers:
         return built["message_fr"]
     except Exception:
         return f"Bonjour, votre annonce « {listing.subject[:80]} » est-elle toujours disponible ? Je peux vous proposer {offer:.0f} €, paiement rapide. Merci."
+
+
+def send_negotiation_message(
+    db: Session,
+    settings: Settings,
+    listing: Listing,
+    search: Optional[Search] = None,
+    reply_to: Optional[int] = None,
+) -> dict[str, Any]:
+    """Generate and send the French negotiation message only when the user demands it."""
+    from ..intelligence import target
+
+    if target.has_target(search):
+        text = _offer_text(db, settings, listing, target.offer_eur(search, listing))
+    else:
+        numbers = verdict.compute_numbers(settings, listing)
+        if numbers is not None:
+            text = negotiation_text(db, settings, listing, numbers)
+        else:
+            ask = float(listing.price_eur or 0)
+            offer = round(ask * 0.9 / 5) * 5 if ask else 0.0
+            text = _offer_text(db, settings, listing, offer)
+    sent = telegram.send_message(
+        settings,
+        "✍️ <b>Negotiation message</b> (tap to copy):\n<code>" + _esc(text) + "</code>",
+        reply_to=reply_to,
+    )
+    remember(db, listing, sent)
+    db.commit()
+    return sent
 
 
 def _check_online(listing: Listing) -> str:
@@ -178,6 +224,8 @@ def _gate(settings: Settings, listing: Listing, realert: bool, search: Optional[
     if search is not None and match.hard_fail(search, listing):
         return False
     if listing.screen_skip or listing.gone_at is not None or listing.is_active is False:
+        return False
+    if (listing.pipeline_status or "") in ("bought", "shipped", "sold", "skipped", "losing"):
         return False
     if not listing.price_eur or not listing.dz_price_median_dzd:
         return False
@@ -279,13 +327,6 @@ def notify_run(
             print(f"[notify] telegram send failed: {first['error']}")
             break  # bad token/chat: stop spamming errors, retry next run
         remember(db, listing, first)
-        remember(db, listing, telegram.send_message(
-            settings,
-            "✍️ <b>Message to send</b> (tap to copy):\n<code>"
-            + _esc(negotiation_text(db, settings, listing, result["numbers"]))
-            + "</code>",
-            reply_to=telegram.message_id(first),
-        ))
         listing.notified_at = _now()
         listing.tg_seen_at = listing.tg_seen_at or listing.notified_at  # already on your phone: not "new" in /deals
         listing.price_alerted_eur = listing.price_eur
@@ -316,14 +357,24 @@ def target_message(listing: Listing, search: Search, rating: dict[str, Any], ver
     online = {"active": "✅ still online (checked)", "unknown": "⚠️ availability not verified"}.get(verified, "")
     lines = [
         f"<b>{_esc(head)}</b> · {_esc(search_label(search))}",
+        "",
         f"<b>{_esc(listing.subject)[:140]}</b>",
-        _spec_line(listing),
-        f"💶 <b>Asking:</b> {_eur(listing.price_eur)}" + (f" (was {_eur(previous)})" if previous else ""),
+    ]
+    spec = _spec_line(listing)
+    if spec:
+        lines.append(spec)
+    lines += [
+        "",
+        f"💰 <b>Asking:</b> {_eur(listing.price_eur)}" + (f" (was {_eur(previous)})" if previous else ""),
         f"🤝 {_esc(target.describe(rating))}",
-        f"🕒 {_esc(freshness.age_label(freshness.age_hours(listing)))} · {_ship_line(listing)}" + (f" · {online}" if online else ""),
     ]
     if listing.profit_ask_eur is not None:
-        lines.append(f"📈 Resale in Algeria: {_signed(listing.profit_ask_eur)} at asking price")
+        lines.append(f"📈 <b>Algeria resale:</b> {_signed(listing.profit_ask_eur)} at asking price")
+    lines += [
+        "",
+        f"🕒 {_esc(freshness.age_label(freshness.age_hours(listing)))}  ·  {_ship_line(listing)}"
+        + (f"  ·  {online}" if online else ""),
+    ]
     flags = [f for f in (listing.risk_flags or []) if "positive" not in f][:3]
     if flags:
         lines.append("⚠️ " + _esc(" · ".join(flags)))
@@ -344,7 +395,7 @@ def notify_targets(db: Session, settings: Settings, search: Search, limit: Optio
     ).scalars().all()
     pool = []
     for listing in rows:
-        if not _buyable(settings, listing, search) or (listing.pipeline_status or "") in CLOSED_STATUSES:
+        if not _buyable(settings, listing, search) or (listing.pipeline_status or "") in (*CLOSED_STATUSES, "losing"):
             continue
         rating = target.rate(search, listing)
         if not target.good(rating):
@@ -378,12 +429,6 @@ def notify_targets(db: Session, settings: Settings, search: Search, limit: Optio
             print(f"[notify] target alert failed: {first['error']}")
             break
         remember(db, listing, first)
-        offer = target.offer_eur(search, listing)
-        remember(db, listing, telegram.send_message(
-            settings,
-            "✍️ <b>Message to send</b> (tap to copy):\n<code>" + _esc(_offer_text(db, settings, listing, offer)) + "</code>",
-            reply_to=telegram.message_id(first),
-        ))
         listing.target_alerted_at = listing.tg_seen_at = _now()
         listing.target_alerted_eur = listing.price_eur
         stats["sent"] += 1
@@ -466,56 +511,84 @@ def send_scan_summary(
     stats: Optional[dict[str, Any]] = None,
 ) -> bool:
     """A short note after a scan you started yourself."""
-    sent = int((stats or {}).get("sent") or 0)
-    from .browser import search_label
+    from .browser import queue, search_label
 
-    lines = [f"📊 <b>{_esc(search_label(search))}</b>: {checked} ads checked, {new} new, {sent} good deal{'' if sent == 1 else 's'} sent."]
+    _, counts = queue(db, settings, search.id, "g")
+    parts = [f"{checked} checked", f"{new} new"]
+    if counts["new_target"]:
+        parts.append(f"{counts['new_target']} at your price")
+    if counts["new_good"]:
+        parts.append(f"{counts['new_good']} good")
+    lines = [f"📊 <b>{_esc(search_label(search))}</b>", " · ".join(parts)]
     best = top_fresh(db, settings, search, limit=1, order="profit")
     numbers = verdict.compute_numbers(settings, best[0]) if best else None
     if numbers:
-        lines.append(f"Best fresh ad: {_esc(best[0].subject)[:60]} · {_eur(best[0].price_eur)} · {_signed(numbers['profit_ask_eur'])} at asking price")
+        lines += ["", f"⭐ Best: {_esc(best[0].subject)[:60]} · {_eur(best[0].price_eur)} ({_signed(numbers['profit_ask_eur'])})"]
     elif best:
-        lines.append("Fresh ads are waiting for an Algerian price.")
+        lines += ["", "Fresh ads are waiting for an Algerian price."]
     else:
-        lines.append("No fresh ad you could buy right now.")
-    return bool(telegram.send_message(settings, "\n".join(lines), buttons=[("Go through its deals", f"cb:o:{search.id}:g")]).get("ok"))
+        lines += ["", "No fresh ad you could buy right now."]
+    mode = "g" if counts["good"] else "a"
+    return bool(telegram.send_message(settings, "\n".join(lines), buttons=[("Go through its deals", f"cb:o:{search.id}:{mode}")]).get("ok"))
 
 
 def send_round_digest(db: Session, settings: Settings, searched: int, runs: list[Any]) -> bool:
-    """One message for a whole automatic round. Silent when nothing new happened, so hourly scans do not spam."""
+    """One single organized message for the whole cycle, containing only searches with new or good offers."""
     if not settings.telegram_enabled or not (settings.telegram_chat_id or "").strip() or in_quiet_hours(settings):
         return False
     new = sum(int(run.new_count or 0) for run in runs)
-    sent = sum(int(getattr(run, "alerts_sent", 0) or 0) for run in runs)
     failed = searched - sum(1 for run in runs if run.status == "success")
-    if not new and not sent and not failed:
-        return False
-    line = f"🔁 <b>{searched} search{'' if searched == 1 else 'es'} checked</b> · {new} new ad{'' if new == 1 else 's'} · {sent} good deal{'' if sent == 1 else 's'} sent"
-    if failed:
-        line += f" · {failed} failed"
-    lines = [line]
     from .browser import queue, search_label
 
-    buttons: list[tuple[str, str]] = []
     by_search: dict[int, int] = {}
     for run in runs:
         if getattr(run, "search_id", None) is not None:
             by_search[run.search_id] = by_search.get(run.search_id, 0) + int(run.new_count or 0)
+
+    updates: list[tuple[Search, int, dict[str, int]]] = []
     for search_id, new_ads in by_search.items():
         search = db.get(Search, search_id)
         if search is None:
             continue
         _, counts = queue(db, settings, search_id, "g")
-        if not new_ads and not counts["new_good"]:
+        if not (new_ads > 0 or counts["new_good"] > 0 or counts["new_target"] > 0):
             continue
-        fire = "🔥 " if counts["new_good"] else ""
-        lines.append(f"{fire}<b>{_esc(search_label(search))}</b>: {new_ads} new · {counts['good']} good ({counts['new_good']} unseen)")
+        updates.append((search, new_ads, counts))
+
+    if not updates and not new and not failed:
+        return False
+
+    header = f"🔔 <b>Cycle update</b> · {searched} search{'' if searched == 1 else 'es'} checked"
+    if new:
+        header += f" · {new} new ad{'' if new == 1 else 's'}"
+    if failed:
+        header += f" · ⚠️ {failed} failed"
+    lines = [header]
+    buttons: list[tuple[str, str]] = []
+
+    for search, new_ads, counts in updates:
+        fire = "🎯 " if counts["new_target"] else "🔥 " if counts["new_good"] else "• "
+        parts = []
+        if counts["new_target"]:
+            parts.append(f"{counts['new_target']} at your price")
+        if counts["new_good"]:
+            parts.append(f"{counts['new_good']} new good")
+        if new_ads:
+            parts.append(f"{new_ads} new")
         if counts["good"]:
-            buttons += [(f"{fire}{search_label(search)} · {counts['good']} good", f"cb:o:{search_id}:g"), ("", telegram.ROW)]
-    if len(lines) == 1:
+            parts.append(f"{counts['good']} total good")
+        lines.append("")
+        lines.append(f"{fire}<b>{_esc(search_label(search))}</b>")
+        lines.append("  " + " · ".join(parts))
+        mode = "g" if counts["good"] else "a"
+        badge = f"{counts['good']} good" if counts["good"] else f"{new_ads} new"
+        buttons += [(f"{fire.strip()} {search_label(search)} · {badge}", f"cb:o:{search.id}:{mode}"), ("", telegram.ROW)]
+
+    if not updates and (new or failed):
         best = top_fresh(db, settings, limit=1, order="profit")
         numbers = verdict.compute_numbers(settings, best[0]) if best else None
         if numbers:
-            lines.append(f"Best fresh ad: {_esc(best[0].subject)[:60]} · {_eur(best[0].price_eur)} · {_signed(numbers['profit_ask_eur'])} at asking price")
+            lines += ["", f"⭐ Best: {_esc(best[0].subject)[:60]} · {_eur(best[0].price_eur)} ({_signed(numbers['profit_ask_eur'])})"]
+
     buttons.append(("📋 All searches", "cb:m"))
     return bool(telegram.send_message(settings, "\n".join(lines), buttons=buttons).get("ok"))

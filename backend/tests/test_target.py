@@ -82,12 +82,13 @@ def test_at_your_price_alerts_go_out_once_cheapest_first(monkeypatch):
     stats = deals.notify_targets(db, settings, search)
     assert stats["sent"] == 2
     alerts = [m for m in phone.sent if "YOUR PRICE" in m["text"]]
+    assert len(phone.sent) == 2  # negotiation message is on-demand only
     assert "AT YOUR PRICE" in alerts[0]["text"] and "Cheap card" in alerts[0]["text"]
     assert "NEAR YOUR PRICE" in alerts[1]["text"] and "Near card" in alerts[1]["text"]
     assert "Expected after −15% negotiation: 204 €" in alerts[0]["text"]
-    offer_messages = [m for m in phone.sent if "Message to send" in m["text"]]
-    assert len(offer_messages) == 2 and "250" in offer_messages[1]["text"]  # offer at the top of your range
-    assert db.query(TgMessage).count() == 4 and cheap.target_alerted_at and near.tg_seen_at
+    assert db.query(TgMessage).count() == 2 and cheap.target_alerted_at and near.tg_seen_at
+    deals.send_negotiation_message(db, settings, near, search=search, reply_to=102)
+    assert "250" in phone.sent[-1]["text"]  # offer at the top of your range when requested
 
     phone.sent.clear()
     assert deals.notify_targets(db, settings, search)["sent"] == 0  # never twice
@@ -156,7 +157,7 @@ def test_ads_gone_from_leboncoin_are_found_and_removed(monkeypatch):
     assert stats["gone"] == 2
     assert db.get(Listing, gone.id) is None and db.get(Listing, contacted.id) is not None  # your contacted deal stays
     assert phone.retired == [(7, 72, cleanup.GONE_NOTE)]
-    assert any("you contacted was removed" in m["text"] for m in phone.sent)
+    assert phone.sent == []  # gone-ad cleanup never sends extra Telegram notifications
 
 
 def test_scans_count_ads_missing_from_their_window_and_skip_expired_ones():

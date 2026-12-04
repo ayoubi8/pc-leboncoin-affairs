@@ -8,7 +8,7 @@ Button data carries everything needed (search, current ad, mode), so nothing is 
   o:<search>:<mode>    open a search at its first unseen deal (search 0 = all searches)
   n / b:<search>:<ad>:<mode>  next / previous
   k / c / y:<search>:<ad>:<mode>  skip / contacted / bought
-Modes: g = deals with a profit at the asking price, a = every fresh ad.
+Modes: g = good deals, l = losing/other fresh ads, f = favorites, a = all fresh ads.
 """
 
 from __future__ import annotations
@@ -26,8 +26,14 @@ from ..models import Listing, Search, Settings
 from . import deals, pipeline, telegram
 
 ROW = ("", telegram.ROW)
-ACTIONS = {"k": "skipped", "c": "contacted", "y": "bought"}
-STATUS_LINE = {"contacted": "📨 You contacted the seller", "bought": "✅ Marked as bought", "skipped": "⏭ Skipped"}
+ACTIONS = {"k": "skipped", "c": "contacted", "y": "bought", "l": "losing", "g": "good"}
+STATUS_LINE = {
+    "contacted": "📨 You contacted the seller",
+    "bought": "✅ Marked as bought",
+    "skipped": "🗑 Deleted",
+    "losing": "📉 In losing list",
+    "good": "📈 Moved to good deals",
+}
 
 
 def _esc(value: Any) -> str:
@@ -65,34 +71,55 @@ def queue(
     for listing, owner in pairs.values():
         rows.append((listing, owner, verdict.compute_numbers(settings, listing)))
 
+    def demoted(row) -> bool:
+        return (row[0].pipeline_status or "") == "losing"
+
+    def promoted(row) -> bool:
+        return (row[0].pipeline_status or "") == "good"
+
     def in_target(row) -> bool:
         return target.good(target.rate(row[1], row[0]))
 
     def profitable(row) -> bool:
         return row[2] is not None and row[2]["profit_ask_eur"] > 0
 
-    good = [r for r in rows if in_target(r) or profitable(r)]
-    losing = sum(1 for r in rows if r[2] is not None and r[2]["profit_ask_eur"] <= 0 and not in_target(r))
-    unpriced = sum(1 for r in rows if r[2] is None and not in_target(r))
+    def is_good_row(row) -> bool:
+        return not demoted(row) and (promoted(row) or in_target(row) or profitable(row))
+
+    good = [r for r in rows if is_good_row(r)]
+    losing_rows = [r for r in rows if not is_good_row(r)]
+    fav_rows = [r for r in rows if bool(r[0].is_favorite)]
+    losing = sum(1 for r in losing_rows if demoted(r) or (r[2] is not None and r[2]["profit_ask_eur"] <= 0 and not in_target(r)))
+    unpriced = sum(1 for r in losing_rows if not demoted(r) and r[2] is None and not in_target(r))
 
     def rank(row: tuple[Listing, Search, Optional[dict[str, Any]]]) -> tuple[int, int, float, float]:
         listing, owner, numbers = row
         age = freshness.age_hours(listing, now)
         age = age if age is not None else 1e9
+        if demoted(row):
+            return (2, 2, -(numbers["profit_ask_eur"] if numbers is not None else -1e9), age)
         seen = 0 if _unseen(listing, now) else 1
         rating = target.rate(owner, listing)
         if target.good(rating):
             return (seen, 0, rating["expected_eur"], age)
-        if numbers is not None and numbers["profit_ask_eur"] > 0:
-            return (seen, 1, -numbers["profit_ask_eur"], age)
+        if promoted(row) or (numbers is not None and numbers["profit_ask_eur"] > 0):
+            return (seen, 1, -(numbers["profit_ask_eur"] if numbers is not None else 0.0), age)
         if numbers is not None:
             return (2, 2, -numbers["profit_ask_eur"], age)
         return (2, 3, 0.0, age)
 
-    chosen = good if mode == "g" else rows
+    if mode == "g":
+        chosen = good
+    elif mode == "l":
+        chosen = losing_rows
+    elif mode == "f":
+        chosen = fav_rows
+    else:
+        chosen = rows
     chosen.sort(key=rank)
     targeted = [r for r in rows if in_target(r)]
     counts = {"good": len(good), "losing": losing, "unpriced": unpriced, "pickup": pickup,
+              "favorites": len(fav_rows),
               "target": len(targeted), "new_target": sum(1 for r in targeted if r[0].tg_seen_at is None),
               "new_good": sum(1 for r in good if r[0].tg_seen_at is None),
               "new": sum(1 for r in rows if r[0].tg_seen_at is None)}
@@ -118,7 +145,9 @@ def menu(db: Session, settings: Settings) -> tuple[str, list[tuple[str, str]]]:
         buttons += [(f"{fire}{search_label(search)} · {short}{counts['good']} good · {counts['new']} new", f"cb:o:{search.id}:g"), ROW]
     if not searches:
         lines.append("No search yet. Create one in the app.")
+    _, all_counts = queue(db, settings, 0, "f")
     buttons.append((f"⭐ Best of all searches ({total_good})", "cb:o:0:g"))
+    buttons.append((f"💛 Favorites ({all_counts['favorites']})", "cb:o:0:f"))
     lines += ["", "Good = at or near your price, or a profit when you pay the asking price. Pickup-only ads are left out."]
     return "\n".join(lines), buttons
 
@@ -130,27 +159,33 @@ def card(
     if not label and numbers:
         label = verdict.label_for(numbers["margin_pct"], numbers["dz_confidence"])
     new = " · 🆕" if listing.tg_seen_at is None else ""
+    fav = " · 💛" if listing.is_favorite else ""
     rating = target.rate(owner, listing)
     head = target.LABELS[rating["status"]] if target.good(rating) else f"{deals.EMOJI.get(label, '⏳')} {label.upper() or 'NOT PRICED'}"
     lines = [
-        f"<b>{_esc(head)}</b> · {position} · {_esc(search_label(owner))}{new}",
+        f"<b>{_esc(head)}</b> · {position} · {_esc(search_label(owner))}{new}{fav}",
+        "",
         f"<b>{_esc(listing.subject)[:100]}</b>",
     ]
-    if rating:
-        lines.append(f"🤝 {_esc(target.describe(rating))}")
     spec = deals._spec_line(listing)
     if spec:
         lines.append(spec[:160])
+    lines.append("")
+    if rating:
+        lines.append(f"🤝 {_esc(target.describe(rating))}")
     if numbers:
         lines += [
-            f"💶 {deals._eur(listing.price_eur)} → 🚚 landed {deals._eur(numbers['total_cost_ask_eur'])}"
-            f" · 🇩🇿 {deals._dzd(numbers['dz_median_dzd'])} ({_esc(numbers['dz_confidence'] or '?')})",
-            f"📈 <b>{deals._signed(numbers['profit_ask_eur'])}</b> ({numbers['margin_ask_pct']}%) at asking price"
-            f" · 🎯 pay max {deals._eur(numbers['max_buy_for_good_eur'])}",
+            f"💰 <b>Ask:</b> {deals._eur(listing.price_eur)}  ·  <b>Landed:</b> {deals._eur(numbers['total_cost_ask_eur'])}",
+            f"🇩🇿 <b>Algeria:</b> {deals._dzd(numbers['dz_median_dzd'])} ({_esc(numbers['dz_confidence'] or '?')})",
+            f"📈 <b>Profit:</b> {deals._signed(numbers['profit_ask_eur'])} ({numbers['margin_ask_pct']}%) at ask"
+            f"  ·  <b>Max:</b> {deals._eur(numbers['max_buy_for_good_eur'])}",
         ]
     else:
-        lines.append(f"💶 {deals._eur(listing.price_eur)} · no Algerian price for this product yet")
-    lines.append(f"🕒 {_esc(freshness.age_label(freshness.age_hours(listing)))} · {deals._ship_line(listing)}")
+        lines.append(f"💰 <b>Ask:</b> {deals._eur(listing.price_eur)} · no Algerian price yet")
+    lines += [
+        "",
+        f"🕒 {_esc(freshness.age_label(freshness.age_hours(listing)))}  ·  {deals._ship_line(listing)}",
+    ]
     flags = [f for f in (listing.risk_flags or []) if "positive" not in f][:2]
     if flags:
         lines.append("⚠️ " + _esc(" · ".join(flags))[:200])
@@ -159,14 +194,21 @@ def card(
     return "\n".join(lines)[:1020]
 
 
-def _card_buttons(listing: Listing, search_id: int, mode: str) -> list[tuple[str, str]]:
+def _card_buttons(listing: Listing, search_id: int, mode: str, is_good: bool = False) -> list[tuple[str, str]]:
     ref = f"{search_id}:{listing.id}:{mode}"
     status = listing.pipeline_status or ""
-    toggle = ("Show losing ads too", f"cb:o:{search_id}:a") if mode == "g" else ("Good deals only", f"cb:o:{search_id}:g")
+    toggle = ("📉 Losing list", f"cb:o:{search_id}:l") if mode == "g" else ("🔥 Good deals", f"cb:o:{search_id}:g")
+    move_btn = (
+        ("📉 Move to Losing", f"cb:l:{ref}")
+        if (is_good or (mode == "g" and status != "losing"))
+        else ("📈 Move to Good", f"cb:g:{ref}")
+    )
+    fav_btn = ("💛 Favorited ✓" if listing.is_favorite else "💛 Favorite", f"cb:f:{ref}")
     return [
-        ("Open ad", listing.url or ""), ROW,
+        ("Open ad", listing.url or ""), ("✍️ Message", f"cb:msg:{listing.id}"), ROW,
         ("◀ Prev", f"cb:b:{ref}"), ("Next ▶", f"cb:n:{ref}"), ROW,
-        ("⏭ Skip", f"cb:k:{ref}"),
+        move_btn, fav_btn, ROW,
+        ("🗑 Delete", f"cb:k:{ref}"),
         ("📨 Contacted ✓" if status == "contacted" else "📨 Contacted", f"cb:c:{ref}"),
         ("✅ Bought ✓" if status == "bought" else "✅ Bought", f"cb:y:{ref}"), ROW,
         ("↩ Searches", "cb:m"), toggle,
@@ -176,6 +218,16 @@ def _card_buttons(listing: Listing, search_id: int, mode: str) -> list[tuple[str
 def _empty(db: Session, settings: Settings, search_id: int, mode: str) -> tuple[str, list[tuple[str, str]]]:
     _, counts = queue(db, settings, search_id, "a")
     name = search_label(db.get(Search, search_id) if search_id else None)
+    if mode == "f":
+        return (
+            "💛 <b>Favorites</b>: no saved products yet.\nTap <b>💛 Favorite</b> on any offer to add it here.",
+            [("↩ Searches", "cb:m"), ("⭐ Best deals", "cb:o:0:g")],
+        )
+    if mode == "l":
+        return (
+            f"<b>{_esc(name)}</b>: no losing or unpriced ads right now.",
+            [("↩ Searches", "cb:m"), ("🔥 Good deals", f"cb:o:{search_id}:g")],
+        )
     hidden = []
     if counts["losing"]:
         hidden.append(f"{counts['losing']} losing")
@@ -188,7 +240,7 @@ def _empty(db: Session, settings: Settings, search_id: int, mode: str) -> tuple[
         text += "\nLeft out: " + ", ".join(hidden) + " ad(s)."
     buttons = [("↩ Searches", "cb:m")]
     if mode == "g" and (counts["losing"] or counts["unpriced"]):
-        buttons.append(("Show losing ads too", f"cb:o:{search_id}:a"))
+        buttons.append(("📉 Losing list", f"cb:o:{search_id}:l"))
     return text, buttons
 
 
@@ -219,7 +271,17 @@ def show(db: Session, settings: Settings, message: Optional[dict[str, Any]], sea
 
 
 def _show_one(db, settings, message, listing, owner, numbers, position, search_id, mode) -> None:
-    _put(settings, message, card(settings, listing, owner, numbers, position), _photo(listing), _card_buttons(listing, search_id, mode))
+    status = listing.pipeline_status or ""
+    is_good = status != "losing" and (
+        status == "good" or target.good(target.rate(owner, listing)) or (numbers is not None and numbers["profit_ask_eur"] > 0)
+    )
+    _put(
+        settings,
+        message,
+        card(settings, listing, owner, numbers, position),
+        _photo(listing),
+        _card_buttons(listing, search_id, mode, is_good=is_good),
+    )
     if listing.tg_seen_at is None:
         listing.tg_seen_at = deals._now()
         db.commit()
@@ -231,10 +293,10 @@ def send_menu(db: Session, settings: Settings, message: Optional[dict[str, Any]]
 
 
 def open_search(db: Session, settings: Settings, search_id: int, mode: str = "g", message: Optional[dict[str, Any]] = None) -> None:
-    """Start at the first deal you have not seen yet (or the best one when you have seen them all)."""
+    """Start at the first unseen deal for Good Deals; always start at 1/N for Losing, Favorites, and All."""
     rows, _ = queue(db, settings, search_id, mode)
-    first_new = next((i for i, row in enumerate(rows) if row[0].tg_seen_at is None), 0)
-    show(db, settings, message, search_id, mode, first_new)
+    start = next((i for i, row in enumerate(rows) if row[0].tg_seen_at is None), 0) if mode == "g" else 0
+    show(db, settings, message, search_id, mode, start)
 
 
 def _position(rows: list[tuple[Listing, Search, Any]], listing_id: int) -> Optional[int]:
@@ -267,20 +329,48 @@ def handle(db: Session, settings: Settings, data: str, message: Optional[dict[st
         show(db, settings, message, search_id, mode, target)
         return ""
 
+    if kind == "f":
+        listing = db.get(Listing, listing_id)
+        if listing is None:
+            return "Ad not found"
+        listing.is_favorite = not bool(listing.is_favorite)
+        db.commit()
+        if mode == "f" and not listing.is_favorite:
+            show(db, settings, message, search_id, mode, here or 0)
+            return "Removed from Favorites"
+        rows, _ = queue(db, settings, search_id, mode)
+        here = _position(rows, listing_id)
+        numbers = verdict.compute_numbers(settings, listing)
+        owner = db.get(Search, search_id) if search_id else (rows[here][1] if here is not None else None)
+        position = f"{here + 1}/{len(rows)}" if here is not None else "—"
+        _show_one(db, settings, message, listing, owner, numbers, position, search_id, mode)
+        return "Added to Favorites 💛" if listing.is_favorite else "Removed from Favorites"
+
     if kind in ACTIONS:
         listing = db.get(Listing, listing_id)
         if listing is None:
             return "Ad not found"
         status = ACTIONS[kind]
-        if kind != "k" and listing.pipeline_status == status:
-            status = ""  # tapping a ticked button again removes the mark
+        if kind in ("c", "y") and listing.pipeline_status == status:
+            status = ""  # tapping Contacted / Bought again removes the mark
+        if kind == "k":
+            listing.is_favorite = False
         pipeline.set_status(db, settings, listing, status)
         if kind == "k":
-            show(db, settings, message, search_id, mode, here or 0)  # the next ad takes the skipped one's place
-            return "Skipped"
+            show(db, settings, message, search_id, mode, here or 0)
+            return "Deleted (returns if price changes)"
+        if (kind == "l" and mode == "g") or (kind == "g" and mode == "l"):
+            show(db, settings, message, search_id, mode, here or 0)
+            return "Moved to Losing list" if kind == "l" else "Moved to Good list"
+        rows, _ = queue(db, settings, search_id, mode)
+        here = _position(rows, listing_id)
         numbers = verdict.compute_numbers(settings, listing)
         owner = db.get(Search, search_id) if search_id else (rows[here][1] if here is not None else None)
         position = f"{here + 1}/{len(rows)}" if here is not None else "—"
         _show_one(db, settings, message, listing, owner, numbers, position, search_id, mode)
+        if kind == "l":
+            return "Moved to Losing list"
+        if kind == "g":
+            return "Moved to Good list"
         return {"contacted": "Marked as contacted", "bought": "Marked as bought: send /paid to record the price", "": "Mark removed"}[status]
     return "Unknown button"

@@ -63,3 +63,46 @@ def test_cadence_stays_close_to_interval(monkeypatch):
     ran = _setup(monkeypatch, [_search("tight", "1h", 58)])
     scheduler.check_due_searches()
     assert [sid for sid, _ in ran] == [1]
+
+
+def test_auto_cycle_sends_one_digest_and_no_per_ad_spam(monkeypatch):
+    from app.models import Run
+    from app.notify import telegram
+    from app.scraping import leboncoin
+    from app.search import runner
+
+    engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool, future=True)
+    Base.metadata.create_all(engine)
+    Session = sessionmaker(bind=engine, expire_on_commit=False)
+    with Session() as db:
+        db.add(Settings(id=1, auto_check_enabled=True, telegram_enabled=True, telegram_bot_token="t", telegram_chat_id="1", dz_price_enabled=False))
+        s1 = Search(name="rtx 3070", gpu="rtx 3070", interval="1h", auto_check_enabled=True)
+        s2 = Search(name="thinkpad", cpu="i5", interval="1h", auto_check_enabled=True)
+        db.add_all([s1, s2])
+        db.commit()
+        db.add(Run(search_id=s1.id, status="success", started_at=_now(), finished_at=_now()))
+        db.commit()
+
+    monkeypatch.setattr(scheduler, "SessionLocal", Session)
+    monkeypatch.setattr(scheduler.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(runner.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(leboncoin, "make_session", lambda: None)
+
+    now_str = _now().strftime("%Y-%m-%d %H:%M:%S")
+    def fake_fetch(session, text, page=1, **kw):
+        if "3070" in text and page == 1:
+            return leboncoin.ScrapePage(ads=[{
+                "list_id": 101, "subject": "MSI RTX 3070", "price": [210],
+                "first_publication_date": now_str, "index_date": now_str,
+                "url": "/ad/101", "owner": {"user_id": "u1"}, "location": {"city": "Lyon"},
+                "attributes": [], "images": {},
+            }])
+        return leboncoin.ScrapePage(ads=[])
+
+    monkeypatch.setattr(leboncoin, "fetch_page", fake_fetch)
+    sent = []
+    monkeypatch.setattr(telegram, "send_message", lambda s, text, **kw: sent.append(text) or {"ok": True, "result": {"message_id": len(sent)}})
+
+    scheduler.check_due_searches()
+    assert len(sent) == 1
+    assert "RTX 3070" in sent[0] and "thinkpad" not in sent[0]

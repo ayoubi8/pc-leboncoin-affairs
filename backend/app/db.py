@@ -96,6 +96,7 @@ def _add_missing_columns() -> None:
             conn.execute(text("UPDATE listings SET seller_id = '' WHERE seller_id IS NULL"))
             conn.execute(text("UPDATE listings SET fingerprint = '' WHERE fingerprint IS NULL"))
             conn.execute(text("UPDATE listings SET pipeline_status = '' WHERE pipeline_status IS NULL"))
+            conn.execute(text("UPDATE listings SET is_favorite = false WHERE is_favorite IS NULL"))
             conn.execute(text("UPDATE listings SET screen_skip = '' WHERE screen_skip IS NULL"))
         if inspector.has_table("dz_prices"):
             conn.execute(text("UPDATE dz_prices SET manual = false WHERE manual IS NULL"))

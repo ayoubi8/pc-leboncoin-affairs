@@ -257,6 +257,12 @@ AD_GONE_MARKERS = (
     "n’est plus disponible",
     "cette annonce n'existe plus",
     "cette annonce n’existe plus",
+    "cette annonce est désactivée",
+    "cette annonce est desactivee",
+    "annonce désactivée",
+    "annonce desactivee",
+    "est désactivée",
+    "est desactivee",
     "annonce supprimée",
     "annonce expirée",
     "page introuvable",
@@ -277,7 +283,8 @@ def classify_ad_page(status: Optional[int], html: str) -> str:
             props = {}
         ad = props.get("ad") or {}
         if ad:
-            return "gone" if str(ad.get("status", "active")).lower() in ("deleted", "expired", "sold", "inactive") else "active"
+            ad_status = str(ad.get("status") or "active").lower()
+            return "gone" if ad_status != "active" else "active"
     visible = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", " ", html, flags=re.S | re.I).lower()
     if any(marker in visible for marker in AD_GONE_MARKERS):
         return "gone"

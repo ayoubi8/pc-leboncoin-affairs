@@ -139,6 +139,9 @@ def upsert_ads(
                 listing.url = ad.get("url") or ""
             if price_changed(previous, listing.price_eur):
                 changed_listings.append(listing)
+                if (listing.pipeline_status or "") in ("skipped", "losing"):
+                    listing.pipeline_status = ""
+                    listing.tg_seen_at = None
                 db.add(PriceSnapshot(listing_id=listing.id, price_eur=listing.price_eur, run_id=run.id if run else None))
 
         link = db.execute(
@@ -304,27 +307,14 @@ def run_search(
         stats = None
         if settings.telegram_enabled and search.notify_telegram and (fresh_for_search or counts["changed_listings"]):
             try:
-                from ..notify import deals
+                from ..intelligence import enrich
 
                 progress.update_run(run_id, stage="alerting", detail="")
-                stats = deals.notify_run(db, settings, search, fresh_for_search, counts["changed_listings"])
-                run.alerts_sent = int((stats or {}).get("sent") or 0)  # read by the scheduler's digest
-                if stats and stats.get("sent"):
-                    progress.log("alert", f"{stats['sent']} Telegram alert(s) sent for {search.name}", level="success")
-            except Exception as exc:  # alerts must never break a run
-                print(f"[notify] search {search.id}: {type(exc).__name__}: {exc}")
-
-        if settings.telegram_enabled and search.notify_telegram:
-            try:
-                from ..notify import deals
-
-                targeted = deals.notify_targets(db, settings, search)
-                run.alerts_sent = int(run.alerts_sent or 0) + targeted["sent"]
-                if targeted["sent"]:
-                    progress.log("alert", f"{targeted['sent']} 'at your price' alert(s) sent for {search.name}", level="success")
-            except Exception as exc:  # alerts must never break a run
+                enrich.run_for(db, settings, search, fresh_for_search + counts["changed_listings"])
+            except Exception as exc:  # enrichment must never break a run
                 db.rollback()
-                print(f"[notify] target alerts, search {search.id}: {type(exc).__name__}: {exc}")
+                print(f"[enrich] search {search.id}: {type(exc).__name__}: {exc}")
+        run.alerts_sent = 0
 
         if unique and not blocked and not error:
             try:

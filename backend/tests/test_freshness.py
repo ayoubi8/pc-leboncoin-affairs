@@ -44,8 +44,11 @@ def test_gone_ad_scores_zero():
 def test_classify_ad_page():
     assert leboncoin.classify_ad_page(404, "") == "gone"
     assert leboncoin.classify_ad_page(200, "<h1>Cette annonce n'est plus disponible</h1>") == "gone"
+    assert leboncoin.classify_ad_page(200, "<main><h2>Cette annonce est désactivée</h2></main>" + "x" * 2500) == "gone"
     page = '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"ad":{"status":"active"}}}}</script>'
     assert leboncoin.classify_ad_page(200, page) == "active"
+    deactivated = '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"ad":{"status":"deactivated"}}}}</script>'
+    assert leboncoin.classify_ad_page(200, deactivated) == "gone"
     assert leboncoin.classify_ad_page(403, "captcha-delivery") == "unknown"
 
 
