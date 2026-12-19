@@ -74,21 +74,19 @@ def _template(tone: str, context: dict[str, Any]) -> str:
 
     if tone == "direct":
         return (
-            f"Bonjour, je vous propose {offer} € pour votre {subject}{condition_part}, "
-            f"affiché à {ask} €.{extra} Je peux conclure rapidement et venir le chercher. "
-            "Cordialement."
+            f"Bonjour, votre {subject}{condition_part} est-il toujours dispo avec envoi Leboncoin / Mondial Relay ?{extra} "
+            f"Je peux vous le prendre aujourd'hui à {offer:.0f} € (affiché {ask:.0f} €), paiement sécurisé immédiat. Cordialement."
         )
     if tone == "firm":
         return (
-            f"Bonjour, pour votre {subject}{condition_part}, mon offre est de {offer} € et "
-            f"mon budget maximum est de {maximum} €.{extra} Je paie immédiatement et je me "
-            "déplace sans délai. Si cela ne vous convient pas, je comprendrai et passerai à "
-            "une autre annonce. Cordialement."
+            f"Bonjour, pour votre {subject}{condition_part} avec envoi Leboncoin / Mondial Relay, "
+            f"mon offre ferme est de {offer:.0f} €.{extra} Paiement sécurisé immédiat si cela vous convient. "
+            "Merci pour votre retour rapide. Cordialement."
         )
     return (
-        f"Bonjour, votre {subject}{condition_part} m'intéresse beaucoup. "
-        f"Compte tenu de l'état et des prix actuels du marché, seriez-vous ouvert à {offer} € ?{extra} "
-        f"Je peux me déplacer rapidement et régler directement. Merci et bonne journée."
+        f"Bonjour, votre {subject}{condition_part} m'intéresse beaucoup ! "
+        f"Seriez-vous ouvert à un envoi via Leboncoin / Mondial Relay à {offer:.0f} € ?{extra} "
+        "Si c'est OK pour vous, je valide l'achat sécurisé dès aujourd'hui. Merci et bonne journée !"
     )
 
 

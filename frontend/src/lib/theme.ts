@@ -4,7 +4,7 @@ const KEY = "theme";
 
 export function getThemePreference(): ThemePreference {
   const stored = localStorage.getItem(KEY);
-  return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+  return stored === "light" || stored === "dark" || stored === "system" ? stored : "dark";
 }
 
 function systemPrefersDark(): boolean {

@@ -29,6 +29,9 @@ export interface Search {
   shipping_available: boolean;
   include_missing_specs: boolean;
   category: string;
+  tier: "standard" | "sniper";
+  owner_type: "" | "private" | "pro";
+  last_seen_pub_at?: string | null;
   auto_check_enabled: boolean;
   interval: string;
   kind: "laptop" | "gpu";
@@ -41,6 +44,7 @@ export interface Search {
   updated_at: string | null;
   last_run_at: string | null;
   last_run_status: string | null;
+  last_cycle_slot?: string | null;
   result_count: number;
 }
 
@@ -51,6 +55,8 @@ export type SearchInput = Omit<
   | "updated_at"
   | "last_run_at"
   | "last_run_status"
+  | "last_cycle_slot"
+  | "last_seen_pub_at"
   | "result_count"
 >;
 
@@ -68,6 +74,13 @@ export interface Run {
   updated_count: number;
   skipped_count: number;
   datadome_blocked: boolean;
+  alerts_sent?: number;
+  pages_attempted?: number;
+  pages_ok?: number;
+  pages_blocked?: number;
+  pages_failed?: number;
+  fetch_strategy?: string;
+  stop_reason?: string;
   error: string | null;
 }
 
@@ -102,6 +115,7 @@ export interface ListingCard {
   risk_flags: string[];
   screen_skip: string;
   pipeline_status: string;
+  is_favorite?: boolean;
   is_new: boolean;
   found_at: string | null;
   target_status?: "in" | "near" | "above" | null;
@@ -196,6 +210,7 @@ export interface ListingDetail {
   index_date: string;
   repost_count: number;
   pipeline_status: string;
+  is_favorite?: boolean;
   bought_price_eur: number | null;
   sold_price_dzd: number | null;
   first_seen_at: string | null;
@@ -313,6 +328,36 @@ export interface Dashboard {
   }[];
 }
 
+export interface LatencyStats {
+  samples: number;
+  p50_sec: number | null;
+  p90_sec: number | null;
+  min_sec: number | null;
+  max_sec: number | null;
+}
+
+export interface SniperMetrics {
+  window_hours: number;
+  fetch: {
+    runs_total: number;
+    pages_attempted: number;
+    pages_ok: number;
+    pages_blocked: number;
+    pages_failed: number;
+    success_rate_pct: number | null;
+    block_rate_pct: number | null;
+    alerts_sent: number;
+    by_strategy: Record<string, { attempted: number; ok: number; blocked: number; failed: number }>;
+    stop_reasons: Record<string, number>;
+  };
+  latency: {
+    window_hours: number;
+    alert: LatencyStats;
+    discovery: LatencyStats;
+    alert_overhead_p50_sec: number | null;
+  };
+}
+
 export interface SystemHealth {
   ok: boolean;
   problems: { kind: string; severity: "error" | "warning"; message: string }[];
@@ -325,6 +370,7 @@ export interface SystemHealth {
     expected_interval_minutes: number | null;
   };
   dz_lookups_24h: { ok: number; total: number };
+  metrics?: SniperMetrics;
 }
 
 export interface LiveRun {
@@ -365,6 +411,7 @@ export interface LiveStatus {
   openrouter: "ok" | "missing" | "rejected" | "unknown";
   ok: boolean;
   problems: { kind: string; severity: "error" | "warning"; message: string }[];
+  metrics?: SniperMetrics;
   events: LiveEvent[];
 }
 
@@ -551,6 +598,11 @@ export const api = {
     pipeline: () => request<PipelineBoard>("/api/pipeline"),
     setPipeline: (id: number, payload: { status: string; bought_price_eur?: number | null; sold_price_dzd?: number | null }) =>
       request<{ status: string }>(`/api/listings/${id}/pipeline`, { method: "PATCH", body: JSON.stringify(payload) }),
+    toggleFavorite: (id: number, is_favorite?: boolean) =>
+      request<{ id: number; is_favorite: boolean }>(`/api/listings/${id}/favorite`, {
+        method: "PATCH",
+        body: JSON.stringify(is_favorite === undefined ? {} : { is_favorite }),
+      }),
     recheck: (id: number) => request<{ state: string; freshness_score: number | null }>(`/api/listings/${id}/recheck`, { method: "POST" }),
     priceBook: () => request<PriceBookRow[]>("/api/price-book"),
     editPrice: (id: number, median_dzd: number) =>

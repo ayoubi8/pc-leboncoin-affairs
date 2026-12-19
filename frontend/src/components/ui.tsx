@@ -7,10 +7,10 @@ type ButtonSize = "sm" | "md";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-on-primary hover:bg-primary-hover",
+    "bg-primary text-on-primary font-semibold hover:bg-primary-hover hover:shadow-[0_0_18px_-4px_rgba(16,185,129,0.55)]",
   secondary:
-    "border border-border-control bg-surface text-ink-soft hover:bg-surface-hover",
-  ghost: "text-ink-secondary hover:bg-surface-muted",
+    "border border-border-control bg-surface-muted/80 text-ink-soft hover:bg-surface-hover hover:border-border-strong",
+  ghost: "text-ink-muted hover:bg-surface-muted hover:text-ink",
   danger: "bg-danger text-on-danger hover:bg-danger-hover",
 };
 
@@ -42,7 +42,7 @@ export function Card({ className, children }: { className?: string; children: Re
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-surface shadow-sm",
+        "rounded-xl border border-border bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_20px_-10px_rgba(0,0,0,0.65)]",
         className,
       )}
     >
@@ -78,9 +78,9 @@ export function Badge({ className, children }: { className?: string; children: R
 }
 
 export function DealBadge({ label, score }: { label?: string | null; score?: number | null }) {
-  if (!label) return <Badge>Not rated</Badge>;
+  if (!label) return <Badge className="font-mono-num uppercase tracking-wider">N/A</Badge>;
   return (
-    <Badge className={cn("capitalize", DEAL_STYLES[label] || "")}>
+    <Badge className={cn("font-mono-num text-[10px] font-semibold uppercase tracking-wider", DEAL_STYLES[label] || "")}>
       {label}
       {score !== null && score !== undefined ? ` · ${Math.round(score)}` : ""}
     </Badge>
@@ -96,7 +96,7 @@ export function Label({ children, htmlFor, className }: { children: ReactNode; h
 }
 
 const FIELD_CLASS =
-  "w-full rounded-lg border border-border-control bg-surface px-3 py-2 text-sm text-ink placeholder:text-placeholder focus:border-border-strong focus:outline-none focus:ring-2 focus:ring-field-ring";
+  "w-full rounded-lg border border-border-control bg-surface-inset px-3 py-2 text-sm text-ink placeholder:text-placeholder transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-field-ring";
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(FIELD_CLASS, className)} {...props} />;

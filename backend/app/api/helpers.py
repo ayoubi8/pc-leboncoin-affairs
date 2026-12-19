@@ -50,6 +50,13 @@ def run_out(db: Session, run: Run, search_name: Optional[str] = None) -> dict:
         "updated_count": run.updated_count or 0,
         "skipped_count": run.skipped_count or 0,
         "datadome_blocked": bool(run.datadome_blocked),
+        "alerts_sent": int(getattr(run, "alerts_sent", 0) or 0),
+        "pages_attempted": int(getattr(run, "pages_attempted", 0) or 0),
+        "pages_ok": int(getattr(run, "pages_ok", 0) or 0),
+        "pages_blocked": int(getattr(run, "pages_blocked", 0) or 0),
+        "pages_failed": int(getattr(run, "pages_failed", 0) or 0),
+        "fetch_strategy": getattr(run, "fetch_strategy", "") or "",
+        "stop_reason": getattr(run, "stop_reason", "") or "",
         "error": run.error,
     }
     return data
@@ -87,6 +94,7 @@ def listing_card(listing: Listing, found_at: Optional[datetime] = None, is_new: 
         risk_flags=list(listing.risk_flags or []),
         screen_skip=listing.screen_skip or "",
         pipeline_status=listing.pipeline_status or "",
+        is_favorite=bool(listing.is_favorite),
         is_new=is_new,
         found_at=found_at,
     )

@@ -58,10 +58,13 @@ def test_failed_scan_is_logged_as_an_error():
 
 
 def test_live_endpoint_reports_running_scan_and_next_due():
+    from app.scheduler import current_slot
+
     _reset()
     db = _db()
+    now = datetime.utcnow()
     db.add(Settings(id=1, llm_api_key="k"))
-    db.add(Search(name="pc", auto_check_enabled=True, interval="15m", last_run_at=datetime.utcnow() - timedelta(minutes=5)))
+    db.add(Search(name="pc", auto_check_enabled=True, interval="1h", last_run_at=now, last_cycle_slot=current_slot(now, "1h")))
     db.commit()
     progress.start_run(9, 1, "pc", 1, "manual")
 
@@ -73,7 +76,7 @@ def test_live_endpoint_reports_running_scan_and_next_due():
     progress.end_run(9, "success")
     data = _client(db).get("/api/live").json()
     assert data["running"] == []
-    assert 0 < data["next"]["due_in_s"] <= 10 * 60  # 15 min interval, 5 min ago
+    assert 0 < data["next"]["due_in_s"] <= 60 * 60  # aligned to next 1h slot
 
 
 def _listing(**kw):

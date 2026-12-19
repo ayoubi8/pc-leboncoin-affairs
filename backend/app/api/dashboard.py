@@ -31,7 +31,13 @@ def dashboard(db: Session = Depends(get_db)) -> DashboardOut:
 
     best = db.execute(
         select(Listing)
-        .where(Listing.deal_score.is_not(None))
+        .where(
+            Listing.deal_score.is_not(None),
+            Listing.gone_at.is_(None),
+            Listing.is_active.is_not(False),
+            (Listing.screen_skip.is_(None)) | (Listing.screen_skip == ""),
+            (Listing.pipeline_status.is_(None)) | (Listing.pipeline_status.notin_(["skipped", "losing"])),
+        )
         .order_by(Listing.deal_score.desc(), Listing.price_eur.asc())
         .limit(1)
     ).scalar_one_or_none()
@@ -55,7 +61,13 @@ def dashboard(db: Session = Depends(get_db)) -> DashboardOut:
 
     top = db.execute(
         select(Listing)
-        .where(Listing.deal_score.is_not(None))
+        .where(
+            Listing.deal_score.is_not(None),
+            Listing.gone_at.is_(None),
+            Listing.is_active.is_not(False),
+            (Listing.screen_skip.is_(None)) | (Listing.screen_skip == ""),
+            (Listing.pipeline_status.is_(None)) | (Listing.pipeline_status.notin_(["skipped", "losing"])),
+        )
         .order_by(Listing.deal_score.desc(), Listing.price_eur.asc())
         .limit(5)
     ).scalars().all()

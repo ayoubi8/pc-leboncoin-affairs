@@ -24,8 +24,10 @@ const EMPTY: SearchInput = {
   shipping_available: false,
   include_missing_specs: true,
   category: "informatique/ordinateurs",
-  auto_check_enabled: false,
-  interval: "15m",
+  tier: "standard",
+  owner_type: "",
+  auto_check_enabled: true,
+  interval: "1h",
   kind: "laptop",
   notify_telegram: true,
   target_min_eur: null,
@@ -57,15 +59,26 @@ export default function SearchForm() {
 
   useEffect(() => {
     if (existing.data) {
-      const { id: _id, created_at, updated_at, last_run_at, last_run_status, result_count, ...rest } = existing.data;
+      const { id: _id, created_at, updated_at, last_run_at, last_run_status, last_cycle_slot, last_seen_pub_at, result_count, ...rest } = existing.data;
       void _id;
       void created_at;
       void updated_at;
       void last_run_at;
       void last_run_status;
+      void last_cycle_slot;
+      void last_seen_pub_at;
       void result_count;
-      const interval = ["10m", "15m", "30m", "1h", "6h", "12h", "daily"].includes(rest.interval) ? rest.interval : "daily";
-      setForm({ ...rest, interval, category: "informatique/ordinateurs", keyword: "pc portable", location: "" });
+      const allowed = ["5m", "10m", "15m", "30m", "1h", "2h", "4h", "6h", "12h", "daily"];
+      const interval = allowed.includes(rest.interval) ? rest.interval : "1h";
+      setForm({
+        ...rest,
+        interval,
+        tier: rest.tier === "sniper" ? "sniper" : "standard",
+        owner_type: (rest.owner_type === "private" || rest.owner_type === "pro" ? rest.owner_type : ""),
+        category: "informatique/ordinateurs",
+        keyword: "pc portable",
+        location: "",
+      });
     }
   }, [existing.data]);
 
@@ -81,7 +94,8 @@ export default function SearchForm() {
     onSuccess: (saved) => {
       queryClient.invalidateQueries({ queryKey: ["searches"] });
       queryClient.invalidateQueries({ queryKey: ["search", saved.id] });
-      toast(editing ? "Search updated" : "Search created", "success");
+      queryClient.invalidateQueries({ queryKey: ["live"] });
+      toast(editing ? "Search updated" : "Search created — initial scan started", "success");
       navigate(editing ? `/searches/${saved.id}/results` : "/searches");
     },
     onError: (error) => toast(error instanceof Error ? error.message : "Save failed", "error"),
@@ -249,6 +263,18 @@ export default function SearchForm() {
               <option value="parts">For parts</option>
             </Select>
           </div>
+          <div>
+            <Label htmlFor="owner_type">Seller type (Leboncoin filter)</Label>
+            <Select
+              id="owner_type"
+              value={form.owner_type}
+              onChange={(event) => set("owner_type", event.target.value as "" | "private" | "pro")}
+            >
+              <option value="">Any seller</option>
+              <option value="private">Private sellers only</option>
+              <option value="pro">Pro sellers only</option>
+            </Select>
+          </div>
           <div className="sm:col-span-2 lg:col-span-4 flex flex-wrap gap-6 pt-1">
             <Switch checked={form.shipping_available} onChange={(value) => set("shipping_available", value)} label="Seller ships" />
             <Switch checked={form.include_missing_specs} onChange={(value) => set("include_missing_specs", value)} label="Include listings with missing specs" />
@@ -290,30 +316,66 @@ export default function SearchForm() {
       </Card>
 
       <Card>
-        <CardHeader title="Automation" subtitle="Scans Leboncoin again by itself and sends good new deals to Telegram" />
-        <div className="flex flex-wrap items-center gap-6 p-4">
-          <div className="w-48">
-            <Label htmlFor="interval">Auto re-search</Label>
-            <Select
-              id="interval"
-              value={form.auto_check_enabled ? form.interval : "off"}
-              onChange={(event) => {
-                const value = event.target.value;
-                set("auto_check_enabled", value !== "off");
-                if (value !== "off") set("interval", value);
-              }}
-            >
-              <option value="off">Off (manual only)</option>
-              <option value="10m">Every 10 minutes</option>
-              <option value="15m">Every 15 minutes</option>
-              <option value="30m">Every 30 minutes</option>
-              <option value="1h">Every hour</option>
-              <option value="6h">Every 6 hours</option>
-              <option value="12h">Every 12 hours</option>
-              <option value="daily">Once a day</option>
-            </Select>
+        <CardHeader title="Automation &amp; Speed Tier" subtitle="Sniper mode uses 1 lean broad query, structured Leboncoin filters, timestamp stop, and instant Telegram push" />
+        <div className="space-y-4 p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                { id: "standard", label: "Standard (Archive)", desc: "Multi-query sweeps, hourly/daily cycle digest" },
+                { id: "sniper", label: "⚡ Sniper (Fast Alerts)", desc: "1 lean query, page 1–2 watermark stop, instant push" },
+              ] as const
+            ).map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => {
+                  setForm((cur) => ({
+                    ...cur,
+                    tier: option.id,
+                    ...(option.id === "sniper" && !editing
+                      ? { interval: "10m", shipping_available: true, owner_type: cur.owner_type || "private" }
+                      : {}),
+                  }));
+                }}
+                className={`rounded-lg border px-3 py-2 text-left transition-colors ${
+                  form.tier === option.id
+                    ? "border-primary bg-primary/12 text-ink"
+                    : "border-border-control bg-surface-muted/60 text-ink-muted hover:text-ink"
+                }`}
+              >
+                <p className="text-xs font-semibold">{option.label}</p>
+                <p className="text-[11px] text-ink-muted">{option.desc}</p>
+              </button>
+            ))}
           </div>
-          <Switch checked={form.notify_telegram} onChange={(value) => set("notify_telegram", value)} label="Send best new deals to Telegram" />
+
+          <div className="flex flex-wrap items-center gap-6">
+            <div className="w-56">
+              <Label htmlFor="interval">Auto re-search</Label>
+              <Select
+                id="interval"
+                value={form.auto_check_enabled ? form.interval : "off"}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  set("auto_check_enabled", value !== "off");
+                  if (value !== "off") set("interval", value);
+                }}
+              >
+                <option value="off">Off (manual only)</option>
+                <option value="5m">Every 5 min (Sniper)</option>
+                <option value="10m">Every 10 min (Sniper)</option>
+                <option value="15m">Every 15 min (Sniper)</option>
+                <option value="30m">Every 30 min (Sniper)</option>
+                <option value="1h">Every 1 hour</option>
+                <option value="2h">Every 2 hours</option>
+                <option value="4h">Every 4 hours</option>
+                <option value="6h">Every 6 hours</option>
+                <option value="12h">Every 12 hours</option>
+                <option value="daily">Every 1 day</option>
+              </Select>
+            </div>
+            <Switch checked={form.notify_telegram} onChange={(value) => set("notify_telegram", value)} label="Send best new deals to Telegram" />
+          </div>
         </div>
       </Card>
 

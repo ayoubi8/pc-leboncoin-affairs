@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import random
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import progress
+from ..intelligence import freshness
 from ..intelligence.analyze import analyze_listing
 from ..models import Listing, PriceSnapshot, Run, Search, SearchListing, Settings
 from ..processing.dedup import dedupe_ads, listing_fingerprint, price_changed
@@ -42,7 +43,46 @@ def _find_listing(db: Session, ad: dict[str, Any]) -> Optional[Listing]:
     return None
 
 
-KNOWN_STOP_RATIO = 0.7  # stop paging when this share of a page is already in the database
+KNOWN_STOP_RATIO = 0.7  # fallback stop when no timestamp watermark exists yet
+WATERMARK_SKEW_SECONDS = 60  # safety window for same-minute postings
+WATERMARK_CONSECUTIVE = 3  # consecutive non-boosted ads <= cutoff to stop paging
+
+
+def _ad_sort_ts(ad: dict[str, Any]) -> Optional[datetime]:
+    return freshness.parse_paris(ad.get("index_date") or "") or freshness.parse_paris(
+        ad.get("first_publication_date") or ""
+    )
+
+
+def _hit_watermark(page_ads: list[dict[str, Any]], watermark: Optional[datetime]) -> bool:
+    """True when non-boosted ads on this page have reached the previous scan's watermark."""
+    if watermark is None:
+        return False
+    cutoff = watermark - timedelta(seconds=WATERMARK_SKEW_SECONDS)
+    consecutive = 0
+    seen_ts = 0
+    old_ts = 0
+    for ad in page_ads:
+        if ad.get("is_boosted"):
+            continue  # boosted ads are pinned to the top with old timestamps
+        ts = _ad_sort_ts(ad)
+        if ts is None:
+            continue
+        seen_ts += 1
+        if ts <= cutoff:
+            old_ts += 1
+            consecutive += 1
+            if consecutive >= WATERMARK_CONSECUTIVE:
+                return True
+        else:
+            consecutive = 0
+    return seen_ts > 0 and old_ts == seen_ts
+
+
+def _newest_non_boosted_ts(ads: list[dict[str, Any]]) -> Optional[datetime]:
+    timestamps = [_ad_sort_ts(ad) for ad in ads if not ad.get("is_boosted")]
+    valid = [t for t in timestamps if t is not None]
+    return max(valid) if valid else None
 
 
 def _known_ratio(db: Session, ads: list[dict[str, Any]]) -> float:
@@ -115,6 +155,9 @@ def upsert_ads(
                 original.repost_count = (original.repost_count or 0) + 1
                 listing.repost_count = original.repost_count
             db.add(listing)
+            pub_utc = freshness.parse_paris(listing.first_publication_date or "")
+            if pub_utc is not None:
+                listing.first_seen_latency_sec = round(max(0.0, (now - pub_utc).total_seconds()), 1)
             db.flush()
             new_listings.append(listing)
             db.add(PriceSnapshot(listing_id=listing.id, price_eur=listing.price_eur, run_id=run.id if run else None))
@@ -226,12 +269,15 @@ def run_search(
     db: Session,
     search_id: int,
     trigger: str = "manual",
-    pages: int = 3,
-    delay: float = 1.5,
+    pages: Optional[int] = None,
+    delay: float = 3.5,
 ) -> Run:
     search = db.get(Search, search_id)
     if search is None:
         raise ValueError(f"search {search_id} not found")
+
+    is_sniper = getattr(search, "tier", "standard") == "sniper"
+    max_pages = max(1, int(pages)) if pages is not None else (2 if is_sniper else 3)
 
     settings = get_settings(db)
     run = Run(search_id=search.id, trigger=trigger, status="running", started_at=datetime.now(timezone.utc).replace(tzinfo=None))
@@ -249,12 +295,21 @@ def run_search(
     ads: list[dict[str, Any]] = []
     blocked = False
     error: Optional[str] = None
+    pages_attempted = 0
+    pages_ok = 0
+    pages_blocked = 0
+    pages_failed = 0
+    strategies_seen: set[str] = set()
+    stop_reason = ""
     session = leboncoin.make_session()
+    watermark = search.last_seen_pub_at
 
     try:
         for index, query in enumerate(queries):
-            for page in range(1, max(1, pages) + 1):
+            query_stop = ""
+            for page in range(1, max_pages + 1):
                 progress.update_run(run_id, page=page, detail=f"query {index + 1}/{len(queries)}, page {page}")
+                pages_attempted += 1
                 result = leboncoin.fetch_page(
                     session,
                     query.text,
@@ -262,28 +317,57 @@ def run_search(
                     category=query.params.get("category", ""),
                     price_min=query.params.get("price_min"),
                     price_max=query.params.get("price_max"),
+                    shippable=bool(query.params.get("shippable")),
+                    owner_type=query.params.get("owner_type", ""),
                 )
+                if getattr(result, "strategy", ""):
+                    strategies_seen.add(result.strategy)
                 if result.blocked:
                     blocked = True
+                    pages_blocked += 1
                     error = result.error
+                    query_stop = "blocked"
                     break
                 if result.error:
+                    pages_failed += 1
                     error = result.error
+                    query_stop = "error"
                     break
+                pages_ok += 1
                 if not result.ads:
+                    query_stop = "empty"
                     break
                 page_ads = [leboncoin.normalize_ad(raw) for raw in result.ads]
                 ads.extend(page_ads)
                 progress.update_run(run_id, ads_found=len(ads))
-                if page < pages:
+                if watermark is not None and _hit_watermark(page_ads, watermark):
+                    query_stop = "watermark"
+                    break
+                if page < max_pages:
                     if _known_ratio(db, page_ads) >= KNOWN_STOP_RATIO:
-                        break  # sorted newest-first: the remaining pages are old news
+                        query_stop = "known_ratio"
+                        break  # sorted newest-first: the remaining pages are already in DB
                     time.sleep(delay * random.uniform(0.7, 1.4))
+                else:
+                    query_stop = "page_limit"
+            if query_stop:
+                stop_reason = query_stop
             progress.update_run(run_id, queries_done=index + 1)
             if blocked:
                 break
             if index < len(queries) - 1:
                 time.sleep(delay * random.uniform(0.7, 1.4))
+
+        run.pages_attempted = pages_attempted
+        run.pages_ok = pages_ok
+        run.pages_blocked = pages_blocked
+        run.pages_failed = pages_failed
+        run.fetch_strategy = (
+            next(iter(strategies_seen))
+            if len(strategies_seen) == 1
+            else ("mixed" if strategies_seen else "")
+        )
+        run.stop_reason = stop_reason
 
         # local price filters
         if search.price_min is not None:
@@ -301,20 +385,68 @@ def run_search(
         run.updated_count = counts["updated"]
         run.skipped_count = counts["skipped"]
 
+        # Advance the high-water mark only on a clean fetch (never after a block/error).
+        if not blocked and not error and pages_ok > 0:
+            newest_ts = _newest_non_boosted_ts(unique)
+            if newest_ts is not None:
+                if search.last_seen_pub_at is None or newest_ts > search.last_seen_pub_at:
+                    search.last_seen_pub_at = newest_ts
+
         # Ads new to this search count for alerts even if the database already knew them; the alert gate
         # still drops anything stale or already alerted.
         fresh_for_search = counts["new_listings"] + counts["linked_listings"]
-        stats = None
-        if settings.telegram_enabled and search.notify_telegram and (fresh_for_search or counts["changed_listings"]):
-            try:
-                from ..intelligence import enrich
+        alerts_sent = 0
+        if settings.telegram_enabled and search.notify_telegram:
+            from ..notify import deals
 
-                progress.update_run(run_id, stage="alerting", detail="")
-                enrich.run_for(db, settings, search, fresh_for_search + counts["changed_listings"])
-            except Exception as exc:  # enrichment must never break a run
+            progress.update_run(run_id, stage="alerting", detail="")
+            # Phase A — Instant 0ms pass before any LLM enrichment call
+            try:
+                t_stats = deals.notify_targets(db, settings, search)
+                alerts_sent += int(t_stats.get("sent", 0))
+            except Exception as exc:
                 db.rollback()
-                print(f"[enrich] search {search.id}: {type(exc).__name__}: {exc}")
-        run.alerts_sent = 0
+                print(f"[notify] target alerts search {search.id}: {type(exc).__name__}: {exc}")
+
+            if fresh_for_search or counts["changed_listings"]:
+                try:
+                    i_stats = deals.notify_run(
+                        db,
+                        settings,
+                        search,
+                        fresh_for_search,
+                        counts["changed_listings"],
+                        enrich_first=False,
+                    )
+                    alerts_sent += int(i_stats.get("sent", 0))
+                except Exception as exc:
+                    db.rollback()
+                    print(f"[notify] instant alerts search {search.id}: {type(exc).__name__}: {exc}")
+
+                # Phase B — Enrich unpriced ads, then alert newly priced winners
+                try:
+                    from ..intelligence import enrich
+
+                    enrich.run_for(db, settings, search, fresh_for_search + counts["changed_listings"])
+                except Exception as exc:  # enrichment must never break a run
+                    db.rollback()
+                    print(f"[enrich] search {search.id}: {type(exc).__name__}: {exc}")
+
+                try:
+                    p_stats = deals.notify_run(
+                        db,
+                        settings,
+                        search,
+                        fresh_for_search,
+                        counts["changed_listings"],
+                        enrich_first=False,
+                    )
+                    alerts_sent += int(p_stats.get("sent", 0))
+                except Exception as exc:
+                    db.rollback()
+                    print(f"[notify] post-enrich alerts search {search.id}: {type(exc).__name__}: {exc}")
+
+        run.alerts_sent = alerts_sent
 
         if unique and not blocked and not error:
             try:
@@ -334,7 +466,7 @@ def run_search(
             try:
                 from ..notify import deals
 
-                deals.send_scan_summary(db, settings, search, len(unique), len(fresh_for_search), stats)
+                deals.send_scan_summary(db, settings, search, len(unique), len(fresh_for_search), None)
             except Exception as exc:  # a summary must never break a run
                 print(f"[notify] summary for search {search.id}: {type(exc).__name__}: {exc}")
     except Exception as exc:  # keep the run row for the UI

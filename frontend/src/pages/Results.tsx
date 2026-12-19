@@ -154,8 +154,8 @@ export default function Results() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold">{search.data?.name || `Search #${searchId}`}</h1>
-            <p className="text-xs text-ink-muted">
+            <h1 className="text-lg font-bold tracking-tight text-ink">{search.data?.name || `Search #${searchId}`}</h1>
+            <p className="font-mono-num text-xs text-ink-muted">
               {results.data ? `${results.data.total} listings` : "Loading…"}
               {search.data?.last_run_at ? ` · last check ${new Date(search.data.last_run_at + "Z").toLocaleString("en-GB")}` : ""}
             </p>
@@ -396,7 +396,7 @@ export default function Results() {
           />
         </Card>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((card) => (
             <ListingCard
               key={card.id}

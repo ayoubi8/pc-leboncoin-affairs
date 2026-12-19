@@ -126,6 +126,17 @@ def _handle_message(db: Session, settings: Settings, message: dict[str, Any]) ->
         lines = ["✅ All good" if health["ok"] else "🚨 Problems:"] + [f"• {p['message']}" for p in health["problems"]]
         scan = health["scan"]
         lines.append(f"Last good scan: {scan['minutes_since_success']} min ago" if scan["minutes_since_success"] is not None else "No successful scan yet")
+        m = health.get("metrics") or {}
+        fetch = m.get("fetch") or {}
+        if fetch.get("pages_attempted"):
+            lines.append(
+                f"Fetch 24h: {fetch['success_rate_pct']}% OK ({fetch['pages_ok']}/{fetch['pages_attempted']}, {fetch['pages_blocked']} blocked)"
+            )
+        lat = ((m.get("latency") or {}).get("alert") or {})
+        if lat.get("samples"):
+            p50 = f"{lat['p50_sec'] / 60:.1f} min" if lat["p50_sec"] >= 60 else f"{lat['p50_sec']:.0f}s"
+            p90 = f"{lat['p90_sec'] / 60:.1f} min" if lat["p90_sec"] >= 60 else f"{lat['p90_sec']:.0f}s"
+            lines.append(f"Alert latency ({m['latency']['window_hours']}h): p50 {p50} · p90 {p90} ({lat['samples']} alerts)")
         _reply(settings, "\n".join(lines))
     elif text.startswith(("/paid", "/sold")):
         parts = text.replace(",", ".").split()

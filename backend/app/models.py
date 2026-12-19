@@ -121,8 +121,11 @@ class Search(Base):
     kind = Column(String(10), default="laptop")  # laptop | gpu
 
     # behaviour
+    tier = Column(String(20), default="standard")  # standard | sniper
+    owner_type = Column(String(20), default="")  # "" | private | pro
+    last_seen_pub_at = Column(DateTime, nullable=True)  # UTC high-water mark of newest non-boosted ad
     auto_check_enabled = Column(Boolean, default=False)
-    interval = Column(String(20), default="daily")  # 1h | 6h | 12h | daily
+    interval = Column(String(20), default="daily")  # 5m | 10m | 15m | 30m | 1h | 2h | 4h | 6h | 12h | daily
     notify_telegram = Column(Boolean, default=True)
     # your own good-price range for this search (EUR, after negotiation); see intelligence/target.py
     target_min_eur = Column(Float, nullable=True)
@@ -133,6 +136,7 @@ class Search(Base):
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
     last_run_at = Column(DateTime, nullable=True)
     last_run_status = Column(String(30), nullable=True)
+    last_cycle_slot = Column(DateTime, nullable=True)
 
     runs = relationship("Run", back_populates="search", cascade="all, delete-orphan")
     links = relationship("SearchListing", back_populates="search", cascade="all, delete-orphan")
@@ -153,6 +157,13 @@ class Run(Base):
     updated_count = Column(Integer, default=0)
     skipped_count = Column(Integer, default=0)
     datadome_blocked = Column(Boolean, default=False)
+    alerts_sent = Column(Integer, default=0)
+    pages_attempted = Column(Integer, default=0)
+    pages_ok = Column(Integer, default=0)
+    pages_blocked = Column(Integer, default=0)
+    pages_failed = Column(Integer, default=0)
+    fetch_strategy = Column(String(30), default="")
+    stop_reason = Column(String(40), default="")
     error = Column(Text, nullable=True)
 
     search = relationship("Search", back_populates="runs")
@@ -215,6 +226,8 @@ class Listing(Base):
     tg_seen_at = Column(DateTime, nullable=True)  # its card was shown in Telegram (alert or browser)
     target_alerted_at = Column(DateTime, nullable=True)  # "at / near your price" alert sent
     target_alerted_eur = Column(Float, nullable=True)  # its price then (a later drop alerts again)
+    first_seen_latency_sec = Column(Float, nullable=True)  # first_seen_at - ad_published_at
+    alert_latency_sec = Column(Float, nullable=True)  # alert_sent_at - ad_published_at
     missing_scans = Column(Integer, default=0)  # scans in a row where it should have appeared but did not
     price_alerted_eur = Column(Float, nullable=True)  # price when the last alert went out (price-drop re-alert)
 

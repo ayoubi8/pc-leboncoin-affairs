@@ -7,7 +7,9 @@ returns the full HTML (including the Next.js ``__NEXT_DATA__`` payload).
 from __future__ import annotations
 
 import json
+import random
 import re
+import string
 import time
 import urllib.parse
 from dataclasses import dataclass, field
@@ -20,6 +22,11 @@ from ..config import JINA_HEADERS, JINA_READER, LEBONCOIN_BASE_URL, PROXY_URL, R
 NEXT_DATA_RE = re.compile(
     r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', re.S
 )
+SESSION_PARAM_RE = re.compile(r"_session-[A-Za-z0-9]{8}")
+_SESSION_CHARS = string.ascii_lowercase + string.digits
+IMPERSONATE_PROFILES = ("safari17_0", "firefox133", "chrome")
+_active_proxy_url = PROXY_URL
+_active_impersonate = IMPERSONATE_PROFILES[0]
 BLOCK_MARKERS = (
     "captcha-delivery",
     "geo.captcha-delivery",
@@ -66,7 +73,15 @@ def normalize_category(value: Any) -> str:
     return CATEGORY_IDS.get(text.lower().rstrip("/"), "")
 
 
-def build_url(text: str, page: int = 1, category: str = "", price_min=None, price_max=None) -> str:
+def build_url(
+    text: str,
+    page: int = 1,
+    category: str = "",
+    price_min=None,
+    price_max=None,
+    shippable: bool = False,
+    owner_type: str = "",
+) -> str:
     params: dict[str, str] = {
         "text": text,
         "sort": "time",
@@ -79,6 +94,11 @@ def build_url(text: str, page: int = 1, category: str = "", price_min=None, pric
         lo = int(price_min) if price_min is not None else ""
         hi = int(price_max) if price_max is not None else ""
         params["price"] = f"{lo}-{hi}"
+    if shippable:
+        params["shippable"] = "1"
+    owner = str(owner_type or "").strip().lower()
+    if owner in ("private", "pro"):
+        params["owner_type"] = owner
     query = urllib.parse.urlencode(params)
     return f"{LEBONCOIN_BASE_URL}?{query}"
 
@@ -134,10 +154,12 @@ def _fetch_reader(
     category: str = "",
     price_min=None,
     price_max=None,
+    shippable: bool = False,
+    owner_type: str = "",
     retries: int = 3,
     backoff: float = 5.0,
 ) -> ScrapePage:
-    target_url = build_url(text, page, category, price_min, price_max)
+    target_url = build_url(text, page, category, price_min, price_max, shippable=shippable, owner_type=owner_type)
     url = reader_url(target_url)
     last_error: Optional[str] = None
 
@@ -152,7 +174,21 @@ def _fetch_reader(
             return ScrapePage(error=last_error)
 
         html = response.content.decode("utf-8", "replace")
-        if response.status_code in (403, 429, 503):
+        if response.status_code == 429:
+            retry_after = 0.0
+            try:
+                retry_after = float(response.headers.get("Retry-After", "0") or 0)
+            except (TypeError, ValueError):
+                retry_after = 0.0
+            wait_s = max(10.0, min(30.0, retry_after or backoff * attempt))
+            if attempt < min(retries, 2):
+                time.sleep(wait_s)
+                continue
+            return ScrapePage(
+                blocked=True,
+                error="HTTP 429: reader rate-limited (slowing down)",
+            )
+        if response.status_code in (403, 503):
             return ScrapePage(
                 blocked=True,
                 error=f"HTTP {response.status_code}: page looks blocked (DataDome/reader)",
@@ -208,6 +244,34 @@ def _fetch_reader(
     return ScrapePage(error=last_error or "unknown error")
 
 
+def rotate_proxy_url(proxy_url: Optional[str], session_id: Optional[str] = None) -> Optional[str]:
+    """Return the proxy URL with a fresh sticky-session id so the provider picks a new exit IP."""
+    if not proxy_url:
+        return proxy_url
+    sid = session_id or "".join(random.choices(_SESSION_CHARS, k=8))
+    if SESSION_PARAM_RE.search(proxy_url):
+        return SESSION_PARAM_RE.sub(f"_session-{sid}", proxy_url)
+    if "@" in proxy_url:
+        head, tail = proxy_url.rsplit("@", 1)
+        return f"{head}_session-{sid}@{tail}"
+    return proxy_url
+
+
+def rotate_proxy() -> Optional[str]:
+    global _active_proxy_url
+    if not _active_proxy_url:
+        return None
+    _active_proxy_url = rotate_proxy_url(_active_proxy_url)
+    return _active_proxy_url
+
+
+def rotate_impersonate() -> str:
+    global _active_impersonate
+    index = IMPERSONATE_PROFILES.index(_active_impersonate) if _active_impersonate in IMPERSONATE_PROFILES else -1
+    _active_impersonate = IMPERSONATE_PROFILES[(index + 1) % len(IMPERSONATE_PROFILES)]
+    return _active_impersonate
+
+
 def _fetch_direct(
     session: requests.Session,
     text: str,
@@ -215,32 +279,63 @@ def _fetch_direct(
     category: str = "",
     price_min=None,
     price_max=None,
+    shippable: bool = False,
+    owner_type: str = "",
+    retries: int = 3,
     **_: Any,
 ) -> ScrapePage:
-    """Fetch Leboncoin directly with a browser-like TLS fingerprint (works from some home IPs)."""
-    url = build_url(text, page, category, price_min, price_max)
-    try:
-        response = session.get(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "fr-FR,fr;q=0.9"}, timeout=REQUEST_TIMEOUT)
-    except Exception as exc:
-        return ScrapePage(error=f"connection error: {exc}")
-    html = response.content.decode("utf-8", "replace")
-    if response.status_code in (403, 429, 503):
-        return ScrapePage(blocked=True, error=f"HTTP {response.status_code}: direct fetch blocked (DataDome)")
-    if response.status_code != 200:
-        return ScrapePage(error=f"HTTP {response.status_code}")
-    try:
-        ads, total = parse_ads(html)
-    except ScrapeError as exc:
-        return ScrapePage(error=str(exc))
-    if ads or NEXT_DATA_RE.search(html):
-        return ScrapePage(ads=ads, total=total)
-    if detect_block(200, html):
-        return ScrapePage(blocked=True, error="HTTP 200: direct fetch shows a challenge page")
-    return ScrapePage(error="no ad payload in direct response")
+    """Fetch Leboncoin directly with a browser-like TLS fingerprint, rotating the proxy exit on blocks."""
+    url = build_url(text, page, category, price_min, price_max, shippable=shippable, owner_type=owner_type)
+    headers = {"User-Agent": USER_AGENT, "Accept-Language": "fr-FR,fr;q=0.9"}
+    last_error: Optional[str] = None
+
+    for attempt in range(1, retries + 1):
+        if _active_proxy_url:
+            session = make_session()
+        try:
+            response = session.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
+        except Exception as exc:
+            last_error = f"connection error: {exc}"
+            if attempt < retries and _active_proxy_url:
+                rotate_proxy()
+                rotate_impersonate()
+                time.sleep(1.5 * attempt)
+                continue
+            return ScrapePage(error=last_error)
+
+        html = response.content.decode("utf-8", "replace")
+        if response.status_code in (403, 429, 503):
+            last_error = f"HTTP {response.status_code}: direct fetch blocked (DataDome)"
+            if attempt < retries and _active_proxy_url:
+                rotate_proxy()
+                rotate_impersonate()
+                time.sleep(1.5 * attempt)
+                continue
+            return ScrapePage(blocked=True, error=last_error)
+        if response.status_code != 200:
+            return ScrapePage(error=f"HTTP {response.status_code}")
+        try:
+            ads, total = parse_ads(html)
+        except ScrapeError as exc:
+            return ScrapePage(error=str(exc))
+        if ads or NEXT_DATA_RE.search(html):
+            return ScrapePage(ads=ads, total=total)
+        if detect_block(200, html):
+            last_error = "HTTP 200: direct fetch shows a challenge page"
+            if attempt < retries and _active_proxy_url:
+                rotate_proxy()
+                rotate_impersonate()
+                time.sleep(1.5 * attempt)
+                continue
+            return ScrapePage(blocked=True, error=last_error)
+        return ScrapePage(error="no ad payload in direct response")
+
+    return ScrapePage(error=last_error or "direct fetch failed")
 
 
 def fetch_page(session: requests.Session, text: str, page: int = 1, **kwargs: Any) -> ScrapePage:
     """Try each configured strategy (default: reader, then direct) until one returns ads."""
+    first_reader: Optional[ScrapePage] = None
     last = ScrapePage(error="no scrape strategy configured")
     for name in SCRAPE_STRATEGIES:
         func = _fetch_direct if name == "direct" else _fetch_reader
@@ -248,7 +343,14 @@ def fetch_page(session: requests.Session, text: str, page: int = 1, **kwargs: An
         result.strategy = name
         if not (result.blocked or result.error):
             return result
+        if name == "reader":
+            first_reader = result
+            if result.error and "HTTP 429" in result.error:
+                return result  # reader rate-limited: do not hammer Leboncoin directly
         last = result
+    # Preserve the reader's error instead of masking it behind an expected datacenter direct 403.
+    if first_reader is not None and last.strategy == "direct" and last.error and "HTTP 403" in last.error:
+        return first_reader
     return last
 
 
@@ -404,7 +506,9 @@ def normalize_ad(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def make_session() -> requests.Session:
-    if PROXY_URL:
-        return requests.Session(impersonate="chrome", proxies={"http": PROXY_URL, "https": PROXY_URL})
-    return requests.Session(impersonate="chrome")
+def make_session(proxy_url: Optional[str] = None, impersonate: Optional[str] = None) -> requests.Session:
+    proxy = _active_proxy_url if proxy_url is None else proxy_url
+    profile = impersonate or _active_impersonate
+    if proxy:
+        return requests.Session(impersonate=profile, proxies={"http": proxy, "https": proxy})
+    return requests.Session(impersonate=profile)

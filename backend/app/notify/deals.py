@@ -43,6 +43,27 @@ def _dzd(value: Optional[float]) -> str:
     return "—" if value is None else f"{value:,.0f} DA".replace(",", " ")
 
 
+def _record_alert_latency(listing: Listing, sent_at: datetime) -> Optional[float]:
+    """Compute and store alert_sent_at - ad_published_at (seconds) on the first alert."""
+    pub = freshness.parse_paris(listing.first_publication_date or "")
+    if pub is None:
+        return listing.alert_latency_sec
+    latency = round(max(0.0, (sent_at - pub).total_seconds()), 1)
+    if listing.alert_latency_sec is None:
+        listing.alert_latency_sec = latency
+    return listing.alert_latency_sec
+
+
+def _latency_badge(seconds: Optional[float]) -> str:
+    if seconds is None:
+        return ""
+    if seconds < 90:
+        return f"⚡ {max(1, round(seconds))}s after posting"
+    if seconds < 3600:
+        return f"⚡ {round(seconds / 60)} min after posting"
+    return f"⚡ {seconds / 3600:.1f} h after posting"
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
@@ -131,7 +152,9 @@ def format_message(
         f"📈 <b>Profit:</b> {_signed(n['profit_eur'])} ({n['margin_pct']}%) expected"
         f"  ·  {_signed(n['profit_ask_eur'])} at ask  ·  <b>Max:</b> {_eur(result.get('max_buy_price_eur'))}",
         "",
-        f"🕒 {_esc(freshness.age_label(info['age_hours']))}  ·  {_ship_line(listing)}"
+        f"🕒 {_esc(freshness.age_label(info['age_hours']))}"
+        + (f" ({_esc(_latency_badge(info['age_hours'] * 3600))})" if info.get("age_hours") is not None and info["age_hours"] < 1 else "")
+        + f"  ·  {_ship_line(listing)}"
         + (f"  ·  {online}" if online else ""),
     ]
     flags = [f for f in (listing.risk_flags or []) if "positive" not in f][:4]
@@ -252,6 +275,7 @@ def notify_run(
     search: Search,
     new_listings: list[Listing],
     changed_listings: Optional[list[Listing]] = None,
+    enrich_first: bool = True,
 ) -> dict[str, int]:
     """Send the best fresh deals of a run. A listing is alerted once, plus once more if its price drops."""
     stats = {"candidates": 0, "verdicts": 0, "sent": 0, "gone": 0, "quiet": 0}
@@ -261,14 +285,15 @@ def notify_run(
     pool = [(listing, False) for listing in new_listings] + [
         (listing, True) for listing in (changed_listings or []) if listing.notified_at is not None
     ]
-    # An alert needs an Algerian price and an AI verdict, so the freshest new ads (max 5) get both first.
-    # Ads of a product already in the price book only cost the verdict call.
-    from ..intelligence import enrich
+    if enrich_first:
+        # An alert needs an Algerian price and an AI verdict, so the freshest new ads (max 5) get both first.
+        # Ads of a product already in the price book only cost the verdict call.
+        from ..intelligence import enrich
 
-    try:
-        stats["ai_checked"] = enrich.run_for(db, settings, search, [listing for listing, _ in pool])
-    except Exception as exc:  # alerts still go out for ads that were already priced
-        print(f"[notify] AI step failed: {type(exc).__name__}: {exc}")
+        try:
+            stats["ai_checked"] = enrich.run_for(db, settings, search, [listing for listing, _ in pool])
+        except Exception as exc:  # alerts still go out for ads that were already priced
+            print(f"[notify] AI step failed: {type(exc).__name__}: {exc}")
     candidates = [(l, r) for l, r in pool if _gate(settings, l, r, search)]
     stats["candidates"] = len(candidates)
 
@@ -327,9 +352,12 @@ def notify_run(
             print(f"[notify] telegram send failed: {first['error']}")
             break  # bad token/chat: stop spamming errors, retry next run
         remember(db, listing, first)
-        listing.notified_at = _now()
-        listing.tg_seen_at = listing.tg_seen_at or listing.notified_at  # already on your phone: not "new" in /deals
+        sent_at = _now()
+        listing.notified_at = sent_at
+        listing.tg_seen_at = listing.tg_seen_at or sent_at  # already on your phone: not "new" in /deals
         listing.price_alerted_eur = listing.price_eur
+        if not realert:
+            _record_alert_latency(listing, sent_at)
         sent += 1
     stats["sent"] = sent
     db.commit()
@@ -429,8 +457,11 @@ def notify_targets(db: Session, settings: Settings, search: Search, limit: Optio
             print(f"[notify] target alert failed: {first['error']}")
             break
         remember(db, listing, first)
-        listing.target_alerted_at = listing.tg_seen_at = _now()
+        sent_at = _now()
+        listing.target_alerted_at = listing.tg_seen_at = sent_at
         listing.target_alerted_eur = listing.price_eur
+        if not dropped:
+            _record_alert_latency(listing, sent_at)
         stats["sent"] += 1
     db.commit()
     return stats

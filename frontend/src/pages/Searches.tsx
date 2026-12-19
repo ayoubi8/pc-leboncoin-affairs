@@ -19,12 +19,66 @@ import { Badge, Button, Card, EmptyState, Skeleton } from "../components/ui";
 import { RunningScan } from "../components/LivePanel";
 import { useLive } from "../lib/useLive";
 
-const INTERVAL_MIN: Record<string, number> = { "10m": 10, "15m": 15, "30m": 30, "1h": 60, "6h": 360, "12h": 720, daily: 1440, weekly: 10080 };
+const INTERVAL_MINUTES: Record<string, number> = {
+  "5m": 5,
+  "10m": 10,
+  "15m": 15,
+  "30m": 30,
+  "1h": 60,
+  "2h": 120,
+  "4h": 240,
+  "6h": 360,
+  "12h": 720,
+  daily: 1440,
+};
+const INTERVAL_LABEL: Record<string, string> = {
+  "5m": "5m",
+  "10m": "10m",
+  "15m": "15m",
+  "30m": "30m",
+  "1h": "1h",
+  "2h": "2h",
+  "4h": "4h",
+  "6h": "6h",
+  "12h": "12h",
+  daily: "1 day",
+};
+const DAILY_HOUR_UTC = 7;
+
+function nextCycleTimestamp(interval: string, nowMs: number): number {
+  const now = new Date(nowMs);
+  if (interval === "daily") {
+    const slot = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), DAILY_HOUR_UTC, 0, 0, 0);
+    return nowMs >= slot ? slot + 24 * 3600000 : slot;
+  }
+  const mins = INTERVAL_MINUTES[interval] ?? 1440;
+  if (mins < 60) {
+    const currentMin = Math.floor(now.getUTCMinutes() / mins) * mins;
+    const slot = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), now.getUTCHours(), currentMin, 0, 0);
+    return slot + mins * 60000;
+  }
+  const hours = mins / 60;
+  const currentHour = Math.floor(now.getUTCHours() / hours) * hours;
+  const slot = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), currentHour, 0, 0, 0);
+  return slot + hours * 3600000;
+}
 
 function nextScan(search: Search): string {
-  if (!search.last_run_at) return "due now";
-  const stamp = search.last_run_at.endsWith("Z") ? search.last_run_at : `${search.last_run_at}Z`;
-  const left = Math.round((new Date(stamp).getTime() + (INTERVAL_MIN[search.interval] ?? 1440) * 60000 - Date.now()) / 60000);
+  const nowMs = Date.now();
+  const nextCycleMs = nextCycleTimestamp(search.interval, nowMs);
+  if (
+    (search.last_run_status === "failed" || search.last_run_status === "blocked") &&
+    search.last_run_at
+  ) {
+    const stamp = search.last_run_at.endsWith("Z") ? search.last_run_at : `${search.last_run_at}Z`;
+    const retryMinutes = search.tier === "sniper" ? 15 : 60;
+    const retryMs = new Date(stamp).getTime() + retryMinutes * 60000;
+    if (retryMs < nextCycleMs) {
+      const left = Math.round((retryMs - nowMs) / 60000);
+      return left <= 0 ? "retry due now" : `retry in ${left} min`;
+    }
+  }
+  const left = Math.round((nextCycleMs - nowMs) / 60000);
   if (left <= 0) return "due now";
   return left < 60 ? `next in ${left} min` : `next in ${Math.floor(left / 60)} h ${left % 60} min`;
 }
@@ -33,7 +87,7 @@ function IntervalBadge({ search }: { search: Search }) {
   if (!search.auto_check_enabled) return <Badge>Manual only</Badge>;
   return (
     <Badge className="border-success-border bg-success-bg text-success-ink">
-      Auto · every {search.interval} · {nextScan(search)}
+      Auto · every {INTERVAL_LABEL[search.interval] ?? search.interval} · {nextScan(search)}
     </Badge>
   );
 }
@@ -110,7 +164,7 @@ export default function Searches() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="text-xl font-semibold">Searches</h1>
+          <h1 className="text-lg font-bold tracking-tight text-ink">Searches</h1>
           <p className="text-xs text-ink-muted">What to hunt. Each search scans Leboncoin on its own schedule and can alert you on Telegram.</p>
         </div>
         <Link to="/searches/new">
@@ -155,7 +209,14 @@ export default function Searches() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-sm font-semibold">{search.name}</h2>
+                    {search.tier === "sniper" ? (
+                      <Badge className="font-mono-num border-primary bg-primary/15 text-primary uppercase tracking-wider">
+                        ⚡ Sniper
+                      </Badge>
+                    ) : null}
                     <IntervalBadge search={search} />
+                    {search.owner_type === "private" ? <Badge>Private only</Badge> : search.owner_type === "pro" ? <Badge>Pro only</Badge> : null}
+                    {search.shipping_available ? <Badge>Ships</Badge> : null}
                     {search.last_run_status ? (
                       <Badge className="capitalize">last: {search.last_run_status}</Badge>
                     ) : null}
@@ -176,6 +237,7 @@ export default function Searches() {
                   </p>
                   <p className="mt-1 text-[11px] text-ink-faint">
                     Last run {timeAgo(search.last_run_at)}
+                    {search.last_seen_pub_at ? ` · watermark ${timeAgo(search.last_seen_pub_at)}` : ""}
                     {search.created_at ? ` · created ${dateShort(search.created_at)}` : ""}
                   </p>
                 </div>

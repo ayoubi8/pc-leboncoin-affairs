@@ -24,7 +24,7 @@ from ..schemas import (
     SearchOut,
     SearchUpdate,
 )
-from ..search.query_generator import generate_queries
+from ..search.query_generator import generate_queries, wanted_gpu
 from ..search.runner import run_search
 from ..scraping.leboncoin import build_url
 from .helpers import get_settings, listing_card, run_out, search_out
@@ -50,6 +50,73 @@ def _get_search(db: Session, search_id: int) -> Search:
     return search
 
 
+def _norm_token(value: Optional[str]) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (value or "").lower())
+
+
+def search_signature(search: Search) -> tuple:
+    """Canonical identity of what a search hunts, ignoring formatting differences like 'i5-13420h' vs 'i5 13420h'."""
+    gpu_val = _norm_token(wanted_gpu(search) or search.gpu)
+    core = (
+        (search.kind or "laptop").lower(),
+        _norm_token(search.cpu),
+        _norm_token(search.cpu_family),
+        gpu_val,
+        search.ram_min,
+        search.storage_min,
+        _norm_token(search.brand),
+        _norm_token(search.condition),
+        search.price_min,
+        search.price_max,
+        search.screen_min,
+        search.screen_max,
+    )
+    if any(core[1:]):
+        return core
+    queries = tuple(_norm_token(q.text) for q in generate_queries(search))
+    return core + (queries,)
+
+
+def find_duplicate_search(db: Session, candidate: Search, exclude_id: Optional[int] = None) -> Optional[Search]:
+    """Return an existing search with active cycles that hunts the same product/criteria, if any."""
+    sig = search_signature(candidate)
+    query = select(Search).where(Search.auto_check_enabled.is_(True)).order_by(Search.id)
+    if exclude_id is not None:
+        query = query.where(Search.id != exclude_id)
+    for existing in db.execute(query).scalars().all():
+        if search_signature(existing) == sig:
+            return existing
+    return None
+
+
+def _spawn_initial_run(db: Session, search_id: int) -> bool:
+    """Kick off a background initial scan for a newly created search without blocking the HTTP response."""
+    import threading
+
+    from .. import progress
+    from ..config import SERVERLESS
+    from ..db import SessionLocal
+
+    if SERVERLESS:
+        return False
+    bind = db.get_bind()
+    url = getattr(bind, "url", None)
+    if url is not None and str(getattr(url, "database", "") or "") in ("", ":memory:"):
+        return False
+    if any(r["search_id"] == search_id for r in progress.running()):
+        return False
+
+    def work() -> None:
+        with SessionLocal() as session:
+            try:
+                run_search(session, search_id, trigger="initial", pages=2, delay=3.5)
+            except Exception as exc:
+                print(f"[initial-run] search {search_id}: {type(exc).__name__}: {exc}")
+
+    threading.Thread(target=work, daemon=True, name=f"initial-run-{search_id}").start()
+    return True
+
+
 @router.get("", response_model=list[SearchOut])
 def list_searches(db: Session = Depends(get_db)) -> list[SearchOut]:
     searches = db.execute(select(Search).order_by(Search.created_at.desc())).scalars().all()
@@ -57,11 +124,30 @@ def list_searches(db: Session = Depends(get_db)) -> list[SearchOut]:
 
 
 @router.post("", response_model=SearchOut, status_code=201)
-def create_search(payload: SearchCreate, db: Session = Depends(get_db)) -> SearchOut:
+def create_search(
+    payload: SearchCreate,
+    force: bool = Query(False),
+    run_now: bool = Query(True),
+    db: Session = Depends(get_db),
+) -> SearchOut:
+    from ..scheduler import current_slot
+
     search = Search(**payload.model_dump())
+    if not force:
+        existing = find_duplicate_search(db, search)
+        if existing is not None:
+            raise HTTPException(
+                status_code=409,
+                detail=f'Duplicate search: "{existing.name}" (#{existing.id}) is already running on a {existing.interval} cycle.',
+            )
+    if search.auto_check_enabled:
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        search.last_cycle_slot = current_slot(now, search.interval)
     db.add(search)
     db.commit()
     db.refresh(search)
+    if run_now:
+        _spawn_initial_run(db, search.id)
     return search_out(db, search)
 
 
@@ -72,9 +158,17 @@ def read_search(search_id: int, db: Session = Depends(get_db)) -> SearchOut:
 
 @router.patch("/{search_id}", response_model=SearchOut)
 def update_search(search_id: int, payload: SearchUpdate, db: Session = Depends(get_db)) -> SearchOut:
+    from ..scheduler import current_slot
+
     search = _get_search(db, search_id)
-    for field, value in payload.model_dump(exclude_unset=True).items():
+    changes = payload.model_dump(exclude_unset=True)
+    interval_changed = "interval" in changes and changes["interval"] != search.interval
+    just_enabled = changes.get("auto_check_enabled") is True and not search.auto_check_enabled
+    for field, value in changes.items():
         setattr(search, field, value)
+    if search.auto_check_enabled and (interval_changed or just_enabled):
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        search.last_cycle_slot = current_slot(now, search.interval)
     db.commit()
     db.refresh(search)
     return search_out(db, search)
@@ -358,6 +452,8 @@ def preview_queries(search_id: int, db: Session = Depends(get_db)) -> QueryPrevi
                 query.params.get("category", ""),
                 query.params.get("price_min"),
                 query.params.get("price_max"),
+                shippable=bool(query.params.get("shippable")),
+                owner_type=query.params.get("owner_type", ""),
             )
             for query in queries
         ],

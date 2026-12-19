@@ -89,6 +89,16 @@ def _add_missing_columns() -> None:
         if inspector.has_table("searches"):
             conn.execute(text("UPDATE searches SET kind = 'laptop' WHERE kind IS NULL OR kind = ''"))
             conn.execute(text("UPDATE searches SET notify_telegram = false WHERE notify_telegram IS NULL"))
+            conn.execute(text("UPDATE searches SET tier = 'standard' WHERE tier IS NULL OR tier = ''"))
+            conn.execute(text("UPDATE searches SET owner_type = '' WHERE owner_type IS NULL"))
+        if inspector.has_table("runs"):
+            conn.execute(text("UPDATE runs SET alerts_sent = 0 WHERE alerts_sent IS NULL"))
+            conn.execute(text("UPDATE runs SET pages_attempted = 0 WHERE pages_attempted IS NULL"))
+            conn.execute(text("UPDATE runs SET pages_ok = 0 WHERE pages_ok IS NULL"))
+            conn.execute(text("UPDATE runs SET pages_blocked = 0 WHERE pages_blocked IS NULL"))
+            conn.execute(text("UPDATE runs SET pages_failed = 0 WHERE pages_failed IS NULL"))
+            conn.execute(text("UPDATE runs SET fetch_strategy = '' WHERE fetch_strategy IS NULL"))
+            conn.execute(text("UPDATE runs SET stop_reason = '' WHERE stop_reason IS NULL"))
         if inspector.has_table("listings"):
             conn.execute(text("UPDATE listings SET is_active = true WHERE is_active IS NULL"))
             conn.execute(text("UPDATE listings SET repost_count = 0 WHERE repost_count IS NULL"))

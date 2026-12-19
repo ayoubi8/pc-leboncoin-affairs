@@ -55,6 +55,81 @@ function ScanCard({ run }: { run: LiveRun }) {
   );
 }
 
+function formatLatency(seconds: number | null | undefined): string {
+  if (seconds === null || seconds === undefined) return "—";
+  if (seconds < 90) return `${Math.round(seconds)}s`;
+  if (seconds < 3600) return `${(seconds / 60).toFixed(1)} min`;
+  return `${(seconds / 3600).toFixed(1)} h`;
+}
+
+function TelemetryCard({ metrics }: { metrics: NonNullable<import("../lib/api").LiveStatus["metrics"]> }) {
+  const f = metrics.fetch;
+  const lat = metrics.latency;
+  const topStop = Object.entries(f.stop_reasons || {}).sort((a, b) => b[1] - a[1])[0];
+
+  return (
+    <Card>
+      <CardHeader
+        title="Sniper Telemetry (24h)"
+        subtitle={`Fetch health (${f.runs_total} runs) & end-to-end alert latency (${lat.window_hours}h window)`}
+      />
+      <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-lg border border-border-subtle bg-surface-sunken p-3">
+          <p className="text-[11px] text-ink-muted">Fetch Success Rate</p>
+          <p
+            className={cn(
+              "font-mono-num mt-1 text-xl font-bold",
+              f.success_rate_pct === null
+                ? "text-ink-faint"
+                : f.success_rate_pct >= 90
+                  ? "text-success-ink"
+                  : f.success_rate_pct >= 60
+                    ? "text-warning-ink"
+                    : "text-danger-ink",
+            )}
+          >
+            {f.success_rate_pct !== null ? `${f.success_rate_pct}%` : "—"}
+          </p>
+          <p className="font-mono-num mt-1 text-[10px] text-ink-faint">
+            {f.pages_ok}/{f.pages_attempted} ok · {f.pages_blocked} blocked
+            {f.block_rate_pct !== null ? ` (${f.block_rate_pct}%)` : ""}
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-border-subtle bg-surface-sunken p-3">
+          <p className="text-[11px] text-ink-muted">Alert Latency (p50)</p>
+          <p className="font-mono-num mt-1 text-xl font-bold text-ink">
+            {formatLatency(lat.alert.p50_sec)}
+          </p>
+          <p className="font-mono-num mt-1 text-[10px] text-ink-faint">
+            p90: {formatLatency(lat.alert.p90_sec)} · {lat.alert.samples} alerted
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-border-subtle bg-surface-sunken p-3">
+          <p className="text-[11px] text-ink-muted">Discovery vs Overhead</p>
+          <p className="font-mono-num mt-1 text-xl font-bold text-ink">
+            {formatLatency(lat.discovery.p50_sec)}
+          </p>
+          <p className="font-mono-num mt-1 text-[10px] text-ink-faint">
+            alert overhead: {formatLatency(lat.alert_overhead_p50_sec)}
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-border-subtle bg-surface-sunken p-3">
+          <p className="text-[11px] text-ink-muted">Alerts Sent (24h)</p>
+          <p className="font-mono-num mt-1 text-xl font-bold text-primary">
+            {f.alerts_sent}
+          </p>
+          <p className="font-mono-num mt-1 text-[10px] text-ink-faint">
+            {topStop ? `top stop: ${topStop[0]} (${topStop[1]})` : "no completed runs yet"}
+          </p>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 function CheckRow({ tone, title, detail, action }: { tone: "ok" | "bad" | "warn" | "idle"; title: string; detail: string; action?: React.ReactNode }) {
   return (
     <li className="flex items-start gap-3 px-4 py-3">
@@ -97,7 +172,7 @@ export default function Live() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold">Live activity</h1>
+        <h1 className="text-lg font-bold tracking-tight text-ink">Live Activity</h1>
         <p className="text-xs text-ink-muted">What the backend is doing right now. This page updates by itself every few seconds.</p>
       </div>
 
@@ -108,6 +183,8 @@ export default function Live() {
         />
       ) : (
         <>
+          {live.metrics ? <TelemetryCard metrics={live.metrics} /> : null}
+
           <Card>
             <CardHeader title="Scans" subtitle={live.running.length ? `${live.running.length} running now` : "Nothing running right now"} />
             <div className="space-y-3 p-4">

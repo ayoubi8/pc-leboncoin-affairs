@@ -45,6 +45,22 @@ class PipelineUpdate(BaseModel):
     sold_price_dzd: Optional[float] = None
 
 
+class FavoriteUpdate(BaseModel):
+    is_favorite: Optional[bool] = None
+
+
+@router.patch("/listings/{listing_id}/favorite")
+def toggle_favorite(
+    listing_id: int,
+    payload: FavoriteUpdate = FavoriteUpdate(),
+    db: Session = Depends(get_db),
+) -> dict:
+    listing = _listing(db, listing_id)
+    listing.is_favorite = (not bool(listing.is_favorite)) if payload.is_favorite is None else bool(payload.is_favorite)
+    db.commit()
+    return {"id": listing.id, "is_favorite": bool(listing.is_favorite)}
+
+
 @router.patch("/listings/{listing_id}/pipeline")
 def update_pipeline(listing_id: int, payload: PipelineUpdate, db: Session = Depends(get_db)) -> dict:
     settings = get_settings(db)
@@ -158,17 +174,28 @@ def live(db: Session = Depends(get_db)) -> dict:
     import time
 
     from ..config import SERVERLESS
-    from ..scheduler import INTERVAL_MINUTES, TICK_MINUTES
+    from ..scheduler import TICK_MINUTES, next_due
 
     settings = get_settings(db)
     now = _now()
-    searches = db.execute(select(Search).where(Search.auto_check_enabled.is_(True))).scalars().all()
+    searches = db.execute(
+        select(Search).where(
+            Search.auto_check_enabled.is_(True)
+            | Search.last_run_status.in_(("failed", "blocked"))
+        )
+    ).scalars().all()
 
     upcoming = []
     for search in searches:
-        minutes = INTERVAL_MINUTES.get(search.interval, 24 * 60)
-        due = (search.last_run_at + timedelta(minutes=minutes)) if search.last_run_at else now
-        upcoming.append({"search_id": search.id, "name": search.name, "due_in_s": max(0, int((due - now).total_seconds()))})
+        due, is_retry = next_due(search, now)
+        if not search.auto_check_enabled and not is_retry:
+            continue
+        upcoming.append({
+            "search_id": search.id,
+            "name": search.name,
+            "due_in_s": max(0, int((due - now).total_seconds())),
+            "is_retry": is_retry,
+        })
     upcoming.sort(key=lambda item: item["due_in_s"])
 
     running = progress.running()
@@ -201,6 +228,7 @@ def live(db: Session = Depends(get_db)) -> dict:
         "openrouter": health["openrouter_key"],
         "ok": health["ok"],
         "problems": health["problems"],
+        "metrics": health["metrics"],
         "events": progress.events(25),
     }
 
@@ -239,7 +267,7 @@ def act_now(limit: int = 6, db: Session = Depends(get_db)) -> dict:
         scored.append((age, listing))
     scored.sort(key=lambda item: item[0])
     return {
-        "items": [listing_card(listing) for _, listing in scored[: max(1, min(limit, 20))]],
+        "items": [listing_card(listing) for _, listing in scored[: max(1, min(limit, 30))]],
         "unpriced_fresh": unpriced,
         "max_age_hours": max_age,
     }

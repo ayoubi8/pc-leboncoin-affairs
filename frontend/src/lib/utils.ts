@@ -111,3 +111,50 @@ export function specsSummary(specs: Record<string, any>): string {
   if (specs.screen_inches) parts.push(`${specs.screen_inches}"`);
   return parts.join(" \u00b7 ");
 }
+
+export function compactDzd(value?: number | null): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return "—";
+  const abs = Math.abs(value);
+  const sign = value < 0 ? "−" : "";
+  if (abs >= 1_000_000) {
+    return `${sign}${(abs / 1_000_000).toFixed(2).replace(/\.?0+$/, "")}M DA`;
+  }
+  if (abs >= 1_000) {
+    return `${sign}${Math.round(abs / 1_000)}k DA`;
+  }
+  return `${sign}${Math.round(abs)} DA`;
+}
+
+export function recommendedOfferEur(
+  ask?: number | null,
+  targetExpected?: number | null,
+  maxBuy?: number | null,
+): number | null {
+  if (!ask || ask <= 0) return null;
+  const round5 = (n: number) => Math.max(5, Math.round(n / 5) * 5);
+  const floor = ask * 0.75;
+  let candidate = ask * 0.9;
+  if (targetExpected && targetExpected > 0) {
+    candidate = Math.min(ask, targetExpected);
+  } else if (maxBuy && maxBuy > 0) {
+    candidate = Math.min(ask * 0.92, maxBuy * 0.95);
+  }
+  const clamped = Math.min(ask, Math.max(floor, candidate));
+  return round5(clamped);
+}
+
+export function quickFrenchOffer(
+  subject: string,
+  offerEur: number | null,
+  tone: "direct" | "friendly" | "firm" = "direct",
+): string {
+  const shortTitle = (subject || "article").trim().slice(0, 80);
+  const pricePart = offerEur ? ` à ${Math.round(offerEur)} €` : "";
+  if (tone === "friendly") {
+    return `Bonjour, votre « ${shortTitle} » m'intéresse beaucoup ! Seriez-vous ouvert à un envoi via Leboncoin / Mondial Relay${pricePart} ? Si c'est OK pour vous, je valide l'achat sécurisé dès aujourd'hui. Merci et bonne journée !`;
+  }
+  if (tone === "firm") {
+    return `Bonjour, pour votre « ${shortTitle} » avec envoi Leboncoin / Mondial Relay, mon offre ferme est de ${offerEur ? `${Math.round(offerEur)} €` : "votre meilleur prix"}. Paiement sécurisé immédiat si cela vous convient. Cordialement.`;
+  }
+  return `Bonjour, votre « ${shortTitle} » est-il toujours dispo avec envoi Leboncoin / Mondial Relay ? Je peux vous le prendre aujourd'hui${pricePart} paiement immédiat. Cordialement.`;
+}

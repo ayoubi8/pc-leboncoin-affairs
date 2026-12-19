@@ -47,7 +47,12 @@ FRONTEND_ORIGINS = [o.strip() for o in os.getenv(
 
 LEBONCOIN_BASE_URL = "https://www.leboncoin.fr/recherche"
 JINA_READER = "https://r.jina.ai/"
-JINA_HEADERS = {"x-return-format": "html", "Accept": "*/*"}
+JINA_API_KEY = os.getenv("JINA_API_KEY", "").strip()
+JINA_HEADERS = {
+    "x-return-format": "html",
+    "Accept": "*/*",
+    **({"Authorization": f"Bearer {JINA_API_KEY}"} if JINA_API_KEY else {}),
+}
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"

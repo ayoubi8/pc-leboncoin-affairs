@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import progress
-from ..models import DzPrice, Run, Search, Settings
+from ..models import DzPrice, Listing, Run, Search, Settings
 from . import telegram
 
 BLOCKED_STREAK = 3
@@ -44,6 +44,120 @@ def _key_state(db: Session, settings: Settings) -> str:
     if any(("401" in (r.note or "") or "User not found" in (r.note or "") or "No auth" in (r.note or "")) for r in rows):
         return "rejected"
     return "unknown"
+
+
+def _percentile(values: list[float], pct: float) -> Optional[float]:
+    if not values:
+        return None
+    ordered = sorted(values)
+    idx = min(len(ordered) - 1, max(0, int(round((pct / 100.0) * (len(ordered) - 1)))))
+    return round(float(ordered[idx]), 1)
+
+
+def _latency_stats(values: list[float]) -> dict[str, Any]:
+    if not values:
+        return {"samples": 0, "p50_sec": None, "p90_sec": None, "min_sec": None, "max_sec": None}
+    return {
+        "samples": len(values),
+        "p50_sec": _percentile(values, 50),
+        "p90_sec": _percentile(values, 90),
+        "min_sec": round(float(min(values)), 1),
+        "max_sec": round(float(max(values)), 1),
+    }
+
+
+def compute_metrics(db: Session, hours: int = 24) -> dict[str, Any]:
+    """Fetch success rate and end-to-end alert latency metrics."""
+    now = _now()
+    cutoff = now - timedelta(hours=hours)
+
+    runs = db.execute(select(Run).where(Run.started_at >= cutoff)).scalars().all()
+    pages_attempted = 0
+    pages_ok = 0
+    pages_blocked = 0
+    pages_failed = 0
+    alerts_sent = 0
+    by_strategy: dict[str, dict[str, int]] = {}
+    stop_reasons: dict[str, int] = {}
+
+    for run in runs:
+        att = int(getattr(run, "pages_attempted", 0) or 0)
+        ok = int(getattr(run, "pages_ok", 0) or 0)
+        blk = int(getattr(run, "pages_blocked", 0) or 0)
+        fld = int(getattr(run, "pages_failed", 0) or 0)
+        pages_attempted += att
+        pages_ok += ok
+        pages_blocked += blk
+        pages_failed += fld
+        alerts_sent += int(getattr(run, "alerts_sent", 0) or 0)
+        strat = getattr(run, "fetch_strategy", "") or "unknown"
+        if att > 0:
+            bucket = by_strategy.setdefault(strat, {"attempted": 0, "ok": 0, "blocked": 0, "failed": 0})
+            bucket["attempted"] += att
+            bucket["ok"] += ok
+            bucket["blocked"] += blk
+            bucket["failed"] += fld
+        reason = getattr(run, "stop_reason", "") or ""
+        if reason:
+            stop_reasons[reason] = stop_reasons.get(reason, 0) + 1
+
+    success_rate = round(pages_ok / pages_attempted * 100.0, 1) if pages_attempted > 0 else None
+    block_rate = round(pages_blocked / pages_attempted * 100.0, 1) if pages_attempted > 0 else None
+
+    alert_rows = db.execute(
+        select(Listing).where(
+            Listing.alert_latency_sec.is_not(None),
+            (Listing.notified_at >= cutoff) | (Listing.target_alerted_at >= cutoff),
+        )
+    ).scalars().all()
+    latency_window = hours
+    if not alert_rows:
+        week_cutoff = now - timedelta(days=7)
+        alert_rows = db.execute(
+            select(Listing).where(
+                Listing.alert_latency_sec.is_not(None),
+                (Listing.notified_at >= week_cutoff) | (Listing.target_alerted_at >= week_cutoff),
+            )
+        ).scalars().all()
+        if alert_rows:
+            latency_window = 24 * 7
+
+    alert_latencies = [float(r.alert_latency_sec) for r in alert_rows if r.alert_latency_sec is not None]
+    overheads = [
+        max(0.0, float(r.alert_latency_sec) - float(r.first_seen_latency_sec))
+        for r in alert_rows
+        if r.alert_latency_sec is not None and r.first_seen_latency_sec is not None
+    ]
+
+    disc_rows = db.execute(
+        select(Listing.first_seen_latency_sec).where(
+            Listing.first_seen_latency_sec.is_not(None),
+            Listing.first_seen_at >= cutoff,
+        )
+    ).scalars().all()
+    disc_latencies = [float(v) for v in disc_rows if v is not None]
+
+    return {
+        "window_hours": hours,
+        "fetch": {
+            "runs_total": len(runs),
+            "pages_attempted": pages_attempted,
+            "pages_ok": pages_ok,
+            "pages_blocked": pages_blocked,
+            "pages_failed": pages_failed,
+            "success_rate_pct": success_rate,
+            "block_rate_pct": block_rate,
+            "alerts_sent": alerts_sent,
+            "by_strategy": by_strategy,
+            "stop_reasons": stop_reasons,
+        },
+        "latency": {
+            "window_hours": latency_window,
+            "alert": _latency_stats(alert_latencies),
+            "discovery": _latency_stats(disc_latencies),
+            "alert_overhead_p50_sec": _percentile(overheads, 50),
+        },
+    }
 
 
 def compute_health(db: Session, settings: Settings) -> dict[str, Any]:
@@ -100,6 +214,7 @@ def compute_health(db: Session, settings: Settings) -> dict[str, Any]:
             "expected_interval_minutes": expected,
         },
         "dz_lookups_24h": {"ok": sum(1 for r in lookups if r.ok), "total": len(lookups)},
+        "metrics": compute_metrics(db, 24),
     }
 
 

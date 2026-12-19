@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -24,8 +24,9 @@ def _db():
 
 
 def _raw(i, subject="Laptop i5 16Go", seller="u1", price=300, **extra):
-    return {"list_id": i, "subject": subject, "price": [price], "first_publication_date": "2026-11-20 10:00:00",
-            "index_date": "2026-11-20 10:00:00", "url": f"/ad/{i}", "owner": {"user_id": seller, "type": "private"},
+    recent = (datetime.now(timezone.utc) - timedelta(hours=2)).strftime("%Y-%m-%d %H:%M:%S")
+    return {"list_id": i, "subject": subject, "price": [price], "first_publication_date": recent,
+            "index_date": recent, "url": f"/ad/{i}", "owner": {"user_id": seller, "type": "private"},
             "location": {"city": "Paris"}, "attributes": [], "images": {}, **extra}
 
 

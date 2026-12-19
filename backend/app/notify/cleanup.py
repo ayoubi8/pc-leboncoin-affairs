@@ -25,7 +25,8 @@ KEEP = ("contacted", "bought", "shipped", "sold")
 RECHECK_EVERY = timedelta(hours=4)
 MISSING_RECHECK_AFTER = timedelta(hours=1)  # an ad missing from two scans is re-checked at once (at most hourly)
 MISSING_SCANS = 2
-RECHECK_PER_TICK = 6  # ticks are 2 minutes apart: up to 180 checks an hour
+RECHECK_PER_TICK = 2  # keep gentle so background rechecks never starve scheduled scans
+RECHECK_SCAN_COOLDOWN = timedelta(minutes=2)
 CLEAN_EVERY_S = 15 * 60
 EXPIRED_NOTE = "⌛ <i>Expired: this ad is more than {days} days old.</i>"
 GONE_NOTE = "❌ <i>No longer on Leboncoin (deleted or sold).</i>"
@@ -105,12 +106,16 @@ def _candidates(db: Session, now: datetime, limit: int) -> list[Listing]:
 def recheck(db: Session, settings: Settings, now: Optional[datetime] = None, limit: int = RECHECK_PER_TICK) -> dict[str, Any]:
     """Look at a few ads' pages on Leboncoin. Gone ones are marked (and removed by ``clean``)."""
     from .. import progress
+    from ..models import Run
     from ..scraping import leboncoin
 
     stats: dict[str, Any] = {"checked": 0, "gone": 0}
     if progress.running():  # never compete with a scan for the reader
         return stats
     now = now or _now()
+    last_run_end = db.execute(select(Run.finished_at).where(Run.finished_at.is_not(None)).order_by(Run.finished_at.desc()).limit(1)).scalar_one_or_none()
+    if last_run_end is not None and now - last_run_end < RECHECK_SCAN_COOLDOWN:
+        return stats
     due = _candidates(db, now, limit)
     if not due:
         return stats

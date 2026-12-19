@@ -87,6 +87,11 @@ class SettingsUpdate(BaseModel):
     auto_check_enabled: Optional[bool] = None
 
 
+INTERVAL_LITERAL = Literal["5m", "10m", "15m", "30m", "1h", "2h", "4h", "6h", "12h", "daily"]
+TIER_LITERAL = Literal["standard", "sniper"]
+OWNER_LITERAL = Literal["", "private", "pro"]
+
+
 # ---------------------------------------------------------------- searches
 class SearchCreate(BaseModel):
     name: str = Field(min_length=1, max_length=200)
@@ -106,8 +111,10 @@ class SearchCreate(BaseModel):
     shipping_available: bool = False
     include_missing_specs: bool = True
     category: str = ""
+    tier: TIER_LITERAL = "standard"
+    owner_type: OWNER_LITERAL = ""
     auto_check_enabled: bool = False
-    interval: Literal["10m", "15m", "30m", "1h", "6h", "12h", "daily"] = "daily"
+    interval: INTERVAL_LITERAL = "1h"
     kind: Literal["laptop", "gpu"] = "laptop"
     notify_telegram: bool = True
     target_min_eur: Optional[float] = Field(default=None, ge=0)
@@ -135,8 +142,10 @@ class SearchUpdate(BaseModel):
     shipping_available: Optional[bool] = None
     include_missing_specs: Optional[bool] = None
     category: Optional[str] = None
+    tier: Optional[TIER_LITERAL] = None
+    owner_type: Optional[OWNER_LITERAL] = None
     auto_check_enabled: Optional[bool] = None
-    interval: Optional[str] = None
+    interval: Optional[INTERVAL_LITERAL] = None
     kind: Optional[str] = None
     notify_telegram: Optional[bool] = None
     target_min_eur: Optional[float] = Field(default=None, ge=0)
@@ -164,6 +173,9 @@ class SearchOut(ORMModel):
     shipping_available: bool = False
     include_missing_specs: bool = True
     category: str = ""
+    tier: str = "standard"
+    owner_type: str = ""
+    last_seen_pub_at: Optional[datetime] = None
     auto_check_enabled: bool = False
     interval: str = "daily"
     target_min_eur: Optional[float] = None
@@ -176,6 +188,7 @@ class SearchOut(ORMModel):
     updated_at: Optional[datetime] = None
     last_run_at: Optional[datetime] = None
     last_run_status: Optional[str] = None
+    last_cycle_slot: Optional[datetime] = None
     result_count: int = 0
 
 
@@ -199,6 +212,13 @@ class RunOut(ORMModel):
     updated_count: int = 0
     skipped_count: int = 0
     datadome_blocked: bool = False
+    alerts_sent: int = 0
+    pages_attempted: int = 0
+    pages_ok: int = 0
+    pages_blocked: int = 0
+    pages_failed: int = 0
+    fetch_strategy: str = ""
+    stop_reason: str = ""
     error: Optional[str] = None
 
 
@@ -272,8 +292,11 @@ class ListingOut(ORMModel):
     index_date: str = ""
     repost_count: int = 0
     pipeline_status: str = ""
+    is_favorite: bool = False
     bought_price_eur: Optional[float] = None
     sold_price_dzd: Optional[float] = None
+    first_seen_latency_sec: Optional[float] = None
+    alert_latency_sec: Optional[float] = None
     first_seen_at: Optional[datetime] = None
     last_seen_at: Optional[datetime] = None
     last_analyzed_at: Optional[datetime] = None
@@ -310,6 +333,7 @@ class ListingCard(BaseModel):
     risk_flags: list[str] = Field(default_factory=list)
     screen_skip: str = ""
     pipeline_status: str = ""
+    is_favorite: bool = False
     is_new: bool = False
     found_at: Optional[datetime] = None
     target_status: Optional[str] = None  # in | near | above (only when the search has a good-price range)
