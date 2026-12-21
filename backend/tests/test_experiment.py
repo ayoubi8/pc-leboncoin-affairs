@@ -233,6 +233,36 @@ def test_keep_at_3_robust_deals_drop_at_3_days_and_baseline_separation():
     assert len(state["seen_profitable_listing_ids"]) == 3  # deduplicated across 3 days
 
 
+def test_legacy_openrouter_prices_are_ignored():
+    state = analyze_day.init_empty_state()
+    state["categories"] = [
+        {
+            "id": "cat-gpu",
+            "name": "Generic GPU",
+            "group": "experiment",
+            "status": "active",
+            "kind": "gpu",
+            "search_id": 6,
+            "model_key": "generic gpu",
+            "days_checked": 0,
+            "profitable_count": 0,
+            "robust_count": 0,
+            "missing_price_count": 0,
+            "avg_longevity_hours": None,
+            "required_tokens": [],
+            "forbidden_tokens": [],
+        }
+    ]
+    # Legacy non-gemini, non-manual PriceBook row must be ignored
+    pb = [{"key": "generic gpu", "ok": True, "median_dzd": 340000, "source": "", "manual": False}]
+    # Legacy listing dz_price_median_dzd must also be ignored
+    results = {6: [{"id": 251, "subject": "MSI RTX 3070 Ti", "price_eur": 435.0, "dz_price_median_dzd": 340000.0}]}
+    day = analyze_day.evaluate_day(state, [{"id": 1, "name": "Old"}], results, pb, "2026-12-21", include_baseline=False)
+    assert day["deals"] == []
+    assert day["missing_price_count"] == 1
+    assert len(state["categories"]) == 1  # baseline NOT seeded when include_baseline=False
+
+
 def test_run_daily_idempotency_and_missing_proposals(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     class FakeClient:
         def __init__(self, base_url=None): pass

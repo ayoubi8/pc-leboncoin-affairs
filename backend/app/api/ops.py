@@ -155,7 +155,7 @@ def upsert_price(payload: PriceBookUpsert, db: Session = Depends(get_db)) -> dic
         row = DzPrice(cache_key=key)
         db.add(row)
     row.query = payload.query or row.query or key
-    row.kind = payload.kind if payload.kind in ("laptop", "gpu") else (row.kind or "laptop")
+    row.kind = payload.kind if payload.kind in ("laptop", "gpu", "phone", "tablet") else (row.kind or "laptop")
     row.low_dzd = round(payload.low_dzd) if payload.low_dzd is not None else None
     row.median_dzd = round(payload.median_dzd) if payload.median_dzd is not None else None
     row.high_dzd = round(payload.high_dzd) if payload.high_dzd is not None else None

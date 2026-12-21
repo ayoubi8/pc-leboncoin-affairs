@@ -115,7 +115,7 @@ class SearchCreate(BaseModel):
     owner_type: OWNER_LITERAL = ""
     auto_check_enabled: bool = False
     interval: INTERVAL_LITERAL = "1h"
-    kind: Literal["laptop", "gpu"] = "laptop"
+    kind: Literal["laptop", "gpu", "phone", "tablet"] = "laptop"
     notify_telegram: bool = True
     target_min_eur: Optional[float] = Field(default=None, ge=0)
     target_max_eur: Optional[float] = Field(default=None, ge=0)

@@ -82,6 +82,8 @@ def _params(search: Search) -> dict[str, Any]:
 
 
 GPU_CATEGORY_ID = "83"  # Leboncoin "Accessoires informatique" (graphics cards are listed there)
+PHONE_CATEGORY_ID = "17"  # Leboncoin "Téléphones & Objets connectés"
+TABLET_CATEGORY_ID = "82"  # Leboncoin "Tablettes & Liseuses"
 
 
 GPU_MODEL_RE = re.compile(r"\b(rtx|gtx|gt|rx|arc)\s*-?\s*(\d{3,4})\s*(ti|super|xt|xtx)?\b", re.I)
@@ -145,8 +147,14 @@ def generate_queries(search: Search, limit: int = 3) -> list[GeneratedQuery]:
     titles are never filtered out on Leboncoin; local match.py enforces exact specs.
     With no inputs at all the text falls back to "pc portable" so the search is not empty.
     """
-    if getattr(search, "kind", "laptop") == "gpu":
+    kind = (getattr(search, "kind", "laptop") or "laptop").lower()
+    if kind == "gpu":
         return _gpu_queries(search)[:limit]
+    if kind in ("phone", "tablet"):
+        cat = _clean(search.category) or (PHONE_CATEGORY_ID if kind == "phone" else TABLET_CATEGORY_ID)
+        text = _clean(search.keyword) or _clean(search.name)
+        params = _apply_structured_filters({"category": cat}, search)
+        return [GeneratedQuery(text=text, params=dict(params))] if text else []
     params = _params(search)
     if getattr(search, "tier", "standard") == "sniper":
         text = " ".join(" ".join(_sniper_terms(search)).split()) or DEFAULT_BASE
@@ -155,7 +163,7 @@ def generate_queries(search: Search, limit: int = 3) -> list[GeneratedQuery]:
     seen: set[str] = set()
 
     for full in (True, False):
-        text = " ".join(" ".join(_spec_terms(search, full=full)).split()) or DEFAULT_BASE
+        text = " ".join(" ".join(_spec_terms(search, full=full)).split()) or _clean(search.keyword) or DEFAULT_BASE
         if text.lower() not in seen:
             seen.add(text.lower())
             queries.append(GeneratedQuery(text=text, params=dict(params)))

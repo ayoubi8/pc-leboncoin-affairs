@@ -34,7 +34,7 @@ export interface Search {
   last_seen_pub_at?: string | null;
   auto_check_enabled: boolean;
   interval: string;
-  kind: "laptop" | "gpu";
+  kind: "laptop" | "gpu" | "phone" | "tablet";
   notify_telegram: boolean;
   target_min_eur: number | null;
   target_max_eur: number | null;
@@ -670,7 +670,7 @@ export interface ExperimentCategory {
   name: string;
   group: "baseline" | "experiment";
   status: "baseline" | "active" | "kept" | "dropped";
-  kind: "laptop" | "gpu";
+  kind: "laptop" | "gpu" | "phone" | "tablet";
   search_id: number | null;
   keywords: string;
   price_max_eur: number | null;
