@@ -59,6 +59,7 @@ def search_signature(search: Search) -> tuple:
     gpu_val = _norm_token(wanted_gpu(search) or search.gpu)
     core = (
         (search.kind or "laptop").lower(),
+        _norm_token(search.keyword),
         _norm_token(search.cpu),
         _norm_token(search.cpu_family),
         gpu_val,
