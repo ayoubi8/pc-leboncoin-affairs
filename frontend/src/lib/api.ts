@@ -615,6 +615,11 @@ export const api = {
       }),
   },
 
+  experiment: {
+    state: () => request<ExperimentState>("/api/experiment/state"),
+    run: (day: number) => request<ExperimentRun>(`/api/experiment/runs/${day}`),
+  },
+
   settings: {
     get: () => request<Settings>("/api/settings"),
     update: (payload: Partial<Settings>) =>
@@ -658,4 +663,108 @@ export interface Verdict {
     margin_pct: number;
     max_buy_for_good_eur: number;
   };
+}
+
+export interface ExperimentCategory {
+  id: string;
+  name: string;
+  group: "baseline" | "experiment";
+  status: "baseline" | "active" | "kept" | "dropped";
+  kind: "laptop" | "gpu";
+  search_id: number | null;
+  keywords: string;
+  price_max_eur: number | null;
+  model_key: string;
+  added_day: number;
+  days_checked: number;
+  profitable_count: number;
+  robust_count: number;
+  missing_price_count: number;
+  avg_longevity_hours: number | null;
+  drop_reason: string | null;
+}
+
+export interface ExperimentDeal {
+  listing_id: number | null;
+  category_id: string;
+  model: string;
+  group: string;
+  subject: string;
+  url: string;
+  buy_eur: number;
+  total_cost_eur: number;
+  dz_median_dzd: number;
+  dz_p25_dzd: number | null;
+  dz_p75_dzd: number | null;
+  confidence: string;
+  price_source: string;
+  margin_pct: number;
+  conservative_margin_pct: number;
+  profitable: boolean;
+  robust: boolean;
+  is_active: boolean;
+  listed_hours: number | null;
+}
+
+export interface ExperimentDecision {
+  day: number;
+  timestamp: string;
+  action: string;
+  category_id: string;
+  reason: string;
+  metrics: Record<string, any>;
+}
+
+export interface DzResearchItem {
+  model_key: string;
+  name: string;
+  n: number;
+  p25_dzd?: number | null;
+  median_dzd?: number | null;
+  p75_dzd?: number | null;
+  confidence: string;
+  status: "ok" | "insufficient_data";
+  day: number;
+  reason?: string;
+}
+
+export interface ExperimentState {
+  schema_version: number;
+  status: "not_started" | "running" | "completed";
+  current_day: number;
+  max_days: number;
+  exploration_cutoff_day: number;
+  last_run_date: string | null;
+  last_run_at: string | null;
+  last_gemini_run_date: string | null;
+  exchange_rate_dzd_per_eur: number;
+  shipping_eur: number;
+  extra_fees_eur: number;
+  min_margin_pct: number;
+  conservative_factor: number;
+  categories: ExperimentCategory[];
+  kept_categories: string[];
+  dropped_categories: { id: string; name?: string; reason: string; dropped_day?: number }[];
+  seen_profitable_listing_ids: string[];
+  dz_research: DzResearchItem[];
+  latest_deals: ExperimentDeal[];
+  missing_price_count: number;
+  decision_log: ExperimentDecision[];
+}
+
+export interface ExperimentRun {
+  day: number;
+  date: string;
+  executed_at: string;
+  categories_checked: number;
+  deals: ExperimentDeal[];
+  profitable_count: number;
+  robust_count: number;
+  missing_price_count: number;
+  excluded_count: number;
+  kept_today: string[];
+  dropped_today: { id: string; name?: string; reason: string }[];
+  added_today: { id: string; name?: string; n?: number; price_max_eur?: number | null }[];
+  skipped_proposals: { name?: string; reason?: string }[];
+  summary_lines?: string[];
 }

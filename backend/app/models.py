@@ -349,6 +349,10 @@ class DzPrice(Base):
     ok = Column(Boolean, default=False)
     manual = Column(Boolean, default=False)  # user-entered price: never overwritten by Gemini
     kind = Column(String(10), default="laptop")
+    source = Column(String(40), default="")
+    sample_count = Column(Integer, nullable=True)
+    asof_date = Column(String(20), default="")
+    label = Column(String(30), default="")
     fetched_at = Column(DateTime, default=utcnow)
 
 

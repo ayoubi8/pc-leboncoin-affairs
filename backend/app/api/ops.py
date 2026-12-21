@@ -120,8 +120,59 @@ def _row(row: DzPrice) -> dict:
     return {
         "id": row.id, "key": row.cache_key, "query": row.query, "kind": row.kind, "manual": bool(row.manual), "ok": bool(row.ok),
         "low_dzd": row.low_dzd, "median_dzd": row.median_dzd, "high_dzd": row.high_dzd, "confidence": row.confidence,
+        "source": row.source or "", "sample_count": row.sample_count, "asof_date": row.asof_date or "", "label": row.label or "",
         "note": row.note, "sources": row.sources or [], "fetched_at": row.fetched_at.isoformat() if row.fetched_at else None,
     }
+
+
+class PriceBookUpsert(BaseModel):
+    cache_key: str
+    query: str = ""
+    kind: str = "laptop"
+    low_dzd: Optional[float] = None
+    median_dzd: Optional[float] = None
+    high_dzd: Optional[float] = None
+    confidence: str = "low"
+    sources: list[str] = []
+    note: str = ""
+    source: str = "gemini_search"
+    sample_count: Optional[int] = None
+    asof_date: str = ""
+    label: str = "estimate"
+    force: bool = False
+
+
+@router.post("/price-book/upsert")
+def upsert_price(payload: PriceBookUpsert, db: Session = Depends(get_db)) -> dict:
+    """Upsert a PriceBook row by cache_key (used by experiment scripts; preserves manual rows unless force=True)."""
+    key = payload.cache_key.strip()
+    if not key:
+        raise HTTPException(status_code=422, detail="cache_key is required")
+    row = db.execute(select(DzPrice).where(DzPrice.cache_key == key)).scalar_one_or_none()
+    if row is not None and row.manual and not payload.force:
+        return {**_row(row), "skipped_manual": True}
+    if row is None:
+        row = DzPrice(cache_key=key)
+        db.add(row)
+    row.query = payload.query or row.query or key
+    row.kind = payload.kind if payload.kind in ("laptop", "gpu") else (row.kind or "laptop")
+    row.low_dzd = round(payload.low_dzd) if payload.low_dzd is not None else None
+    row.median_dzd = round(payload.median_dzd) if payload.median_dzd is not None else None
+    row.high_dzd = round(payload.high_dzd) if payload.high_dzd is not None else None
+    row.confidence = payload.confidence if payload.confidence in ("low", "medium", "high") else "low"
+    row.sources = list(payload.sources or [])
+    row.note = payload.note or ""
+    row.source = payload.source or ""
+    row.sample_count = payload.sample_count
+    row.asof_date = payload.asof_date or ""
+    row.label = payload.label or ""
+    row.ok = bool(row.median_dzd is not None and row.median_dzd > 0)
+    row.fetched_at = _now()
+    if payload.force and payload.source == "manual":
+        row.manual = True
+    db.commit()
+    db.refresh(row)
+    return _row(row)
 
 
 @router.get("/price-book")

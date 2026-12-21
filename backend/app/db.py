@@ -111,3 +111,6 @@ def _add_missing_columns() -> None:
         if inspector.has_table("dz_prices"):
             conn.execute(text("UPDATE dz_prices SET manual = false WHERE manual IS NULL"))
             conn.execute(text("UPDATE dz_prices SET kind = 'laptop' WHERE kind IS NULL OR kind = ''"))
+            conn.execute(text("UPDATE dz_prices SET source = '' WHERE source IS NULL"))
+            conn.execute(text("UPDATE dz_prices SET asof_date = '' WHERE asof_date IS NULL"))
+            conn.execute(text("UPDATE dz_prices SET label = '' WHERE label IS NULL"))

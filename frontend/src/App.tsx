@@ -3,6 +3,7 @@ import AuthGate from "./components/AuthGate";
 import Layout from "./components/Layout";
 import BestDeals from "./pages/BestDeals";
 import Dashboard from "./pages/Dashboard";
+import Experiment from "./pages/Experiment";
 import ListingDetail from "./pages/ListingDetail";
 import Live from "./pages/Live";
 import Pipeline from "./pages/Pipeline";
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="deals" element={<BestDeals />} />
         <Route path="pipeline" element={<Pipeline />} />
         <Route path="price-book" element={<PriceBook />} />
+        <Route path="experiment" element={<Experiment />} />
         <Route path="searches" element={<Searches />} />
         <Route path="searches/new" element={<SearchForm />} />
         <Route path="searches/:id/edit" element={<SearchForm />} />
